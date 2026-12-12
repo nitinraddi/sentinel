@@ -55,3 +55,14 @@ def test_api_keeps_labels_out_and_lists_saved_results(config, tmp_path):
     assert set(stored["reviews"]) == {"c17", "c7552"}
     assert client.get("/api/results").json() == {"evaluation": None, "scalability": None, "synthetic": None, "layers": None}
     assert client.get("/api/figures/unlisted").status_code == 404
+
+
+def test_local_report_covers_estimates(config, tmp_path):
+    circuit = tmp_path / "local.bench"
+    circuit.write_text("INPUT(a)\nOUTPUT(z)\nz=NOT(a)\n")
+    output = tmp_path / "local.html"
+    write_static_report(str(circuit), output, config)
+    report = output.read_text(encoding="utf-8")
+    assert "Region power share" in report and "Critical delay" in report
+    assert "Functional influence not checked" in report
+    assert "Not a measurement of a physical chip" in report

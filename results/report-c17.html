@@ -12,8 +12,53 @@ th{font-family:monospace;font-weight:400;background:#eceee8}.scroll{overflow:aut
 <p>6 gates screened · 6 gates shortlisted</p></header>
 <section><h2>Ranked gates</h2><div class="scroll"><table><thead><tr><th>Net</th><th>Score</th><th>Probability method</th><th>Reasons</th></tr></thead>
 <tbody><tr><td>10</td><td>0.1469</td><td>exact</td><td>Minority-state probability 0.25 (exact). The output minority state is rarer than the minority states of inputs with two nonzero estimates. The nearest primary output is 1 gate step away.</td></tr><tr><td>11</td><td>0.1437</td><td>exact</td><td>Minority-state probability 0.25 (exact). The output minority state is rarer than the minority states of inputs with two nonzero estimates. The nearest primary output is 2 gate steps away.</td></tr><tr><td>16</td><td>0.0350</td><td>exact</td><td>Minority-state probability 0.375 (exact). The nearest primary output is 1 gate step away.</td></tr><tr><td>19</td><td>0.0350</td><td>exact</td><td>Minority-state probability 0.375 (exact). The nearest primary output is 1 gate step away.</td></tr><tr><td>22</td><td>0.0181</td><td>exact</td><td>Minority-state probability 0.4375 (exact). The gate drives a primary output.</td></tr><tr><td>23</td><td>0.0181</td><td>exact</td><td>Minority-state probability 0.4375 (exact). The gate drives a primary output.</td></tr></tbody></table></div></section>
+<section><h2>Combined review</h2><p>Relative-unit model from the netlist. Not a measurement of a physical chip.</p>
+<p>Critical delay 3.20 relative units · 6 near-critical paths</p></section>
+<section><h2>Region 1 · 10 (NAND)</h2>
+<p>Region 1 contains a near-critical path segment. Minority-state probability 0.25 (exact).</p>
+<p>Minority probability 0.25 (exact) · rarity gain 1 bits</p>
+<p>Region power share 100.00% · dynamic 100.00% · leakage 100.00%
+· dormant but powered False · outlier score 4.05</p>
+<p>Slack 1.15 · region delay 3.20 · timing outlier False</p>
+<p>Region members 10, 11, 16, 19, 22, 23 · 2 upstream nets · 1 reachable outputs.
+Functional influence not checked.</p></section><section><h2>Region 1 · 11 (NAND)</h2>
+<p>Region 1 contains a near-critical path segment. Minority-state probability 0.25 (exact).</p>
+<p>Minority probability 0.25 (exact) · rarity gain 1 bits</p>
+<p>Region power share 100.00% · dynamic 100.00% · leakage 100.00%
+· dormant but powered False · outlier score 4.13</p>
+<p>Slack 0.00 · region delay 3.20 · timing outlier False</p>
+<p>Region members 10, 11, 16, 19, 22, 23 · 2 upstream nets · 2 reachable outputs.
+Functional influence not checked.</p></section><section><h2>Region 1 · 16 (NAND)</h2>
+<p>Region 1 contains a near-critical path segment. Minority-state probability 0.375 (exact).</p>
+<p>Minority probability 0.375 (exact) · rarity gain 0 bits</p>
+<p>Region power share 100.00% · dynamic 100.00% · leakage 100.00%
+· dormant but powered False · outlier score 0.04</p>
+<p>Slack 0.00 · region delay 3.20 · timing outlier False</p>
+<p>Region members 10, 11, 16, 19, 22, 23 · 4 upstream nets · 2 reachable outputs.
+Functional influence not checked.</p></section><section><h2>Region 1 · 19 (NAND)</h2>
+<p>Region 1 contains a near-critical path segment. Minority-state probability 0.375 (exact).</p>
+<p>Minority probability 0.375 (exact) · rarity gain 0 bits</p>
+<p>Region power share 100.00% · dynamic 100.00% · leakage 100.00%
+· dormant but powered False · outlier score 0.04</p>
+<p>Slack 0.05 · region delay 3.20 · timing outlier False</p>
+<p>Region members 10, 11, 16, 19, 22, 23 · 4 upstream nets · 1 reachable outputs.
+Functional influence not checked.</p></section><section><h2>Region 1 · 22 (NAND)</h2>
+<p>Region 1 contains a near-critical path segment. Minority-state probability 0.4375 (exact).</p>
+<p>Minority probability 0.4375 (exact) · rarity gain 0 bits</p>
+<p>Region power share 100.00% · dynamic 100.00% · leakage 100.00%
+· dormant but powered False · outlier score 1.01</p>
+<p>Slack 0.00 · region delay 3.20 · timing outlier False</p>
+<p>Region members 10, 11, 16, 19, 22, 23 · 7 upstream nets · 1 reachable outputs.
+Functional influence not checked.</p></section><section><h2>Region 1 · 23 (NAND)</h2>
+<p>Region 1 contains a near-critical path segment. Minority-state probability 0.4375 (exact).</p>
+<p>Minority probability 0.4375 (exact) · rarity gain 0 bits</p>
+<p>Region power share 100.00% · dynamic 100.00% · leakage 100.00%
+· dormant but powered False · outlier score 1.01</p>
+<p>Slack 0.00 · region delay 3.20 · timing outlier False</p>
+<p>Region members 10, 11, 16, 19, 22, 23 · 7 upstream nets · 1 reachable outputs.
+Functional influence not checked.</p></section>
 <section><h2>Explicit-vector verification</h2><ul><li>all-zero-inputs · passed · 22=0, 23=0</li><li>first-output-high · passed · 22=1, 23=0</li><li>second-output-high · passed · 22=0, 23=1</li><li>both-outputs-high · passed · 22=1, 23=1</li></ul></section>
 <section><h2>Clean-benchmark evaluation</h2><p>Rules raised alarms on 2 of 11 clean circuits. The cutoff reached the score ceiling for 9 circuits.</p></section>
 <section><h2>Limitations</h2><p>Ranks prioritize review. Estimates assume uniform independent primary inputs. An unobserved sampled state has a rough resolution of 1/N.</p>
-<p>This review covers combinational digital netlists and supplied input vectors. Positive-case detection performance remains unmeasured.</p></section>
+<p>This review covers combinational digital netlists and supplied input vectors. Screening aid. Not a proof of malicious intent. No independent Trojan benchmark has been evaluated.</p></section>
 </body></html>

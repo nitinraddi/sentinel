@@ -1,11 +1,11 @@
 # Three-minute walkthrough
 
-Start `sentinel demo` from the checkout and open `http://127.0.0.1:8000`. The initial page opens **Analysis** with c17.
+Start `sentinel demo --port 8017` and open `http://127.0.0.1:8017`. The prepared checkout works offline.
 
-1. In **Ranked gates**, click **11**. Point out its reason, probability method, and place in the shortlisted subgraph. Explain that this is a known clean circuit and that an interesting signal still deserves context.
-2. Scroll to **Verification evidence**. Point to the row for **all-zero-inputs** and compare the expected outputs with the scalar and packed results. The row shows an explicit functional check.
-3. Select **c7552** under **Circuit**, then click **Run analysis**. Show the limited graph and a gate with a propagated estimate. **Fit view** resets the graph framing.
-4. Click **Results**. Show the clean alarm table, the score-ceiling column, and the scalability chart. Then point out the separate synthetic-fixture table: the rules ranker has a top-5 hit in 2 of 6 fixtures, but its clean-calibrated threshold detects none of the 28 inserted gates. Explain that these simple fixtures are not independent Trojan benchmarks and do not establish real-attack performance. The [synthetic report](../results/SYNTHETIC_REPORT.md) gives group intervals and per-case details.
-5. Return to **Analysis**, open **Mode**, and select **Cached replay**. Point to the recording timestamp. Choose **c17** and click **Replay circuit** to repeat the review from disk.
+**First minute.** In Work, open the circuit map for c17. Select net 11 from Ranked gates. Show the probability method and explain why a clean gate can rank highly. In the region panel compare rarity, relative power share, slack and reachable outputs. Emphasize that a structural route alone cannot prove a change at an output.
 
-**Offline fallback.** Open [results/report-c17.html](../results/report-c17.html) in a browser. The file contains the ranking, verification evidence, clean evaluation summary, and limits. It works without the local server or a package install. `sentinel report c17` regenerates it when Python is available.
+**Second minute.** Open Vector evidence and compare the all-zero-inputs row across both simulators. Select c7552, which refreshes automatically. Use Fit view to show the shortlist. Switch to Cached replay and point out the timestamp. Both [recordings](../results/demo-cache.json) come from real runs.
+
+**Final minute.** Open Results. Show the [clean cutoffs](../results/REPORT.md) and [layer comparison](../results/layers.json). Rules and combined each reached the top 10 in 3 of 6 synthetic cases. Neither flagged any of the 28 added gates at the cutoff. There are no independent Trojan results. End with the scalability chart and distinguish measured software time from estimated circuit delays.
+
+**Fallback.** If live analysis fails, choose Cached replay. If the server is unavailable, open [the self-contained c17 report](../results/report-c17.html) directly.

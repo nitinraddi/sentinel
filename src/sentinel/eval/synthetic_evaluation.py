@@ -225,7 +225,7 @@ def synthetic_markdown(report: dict) -> str:
     lines = [
         "# Synthetic evaluation results",
         "",
-        "These measurements use only generated `synthetic-evaluation` fixtures. They are separate from the independent benchmark results in [REPORT.md](REPORT.md). The detector scores circuits before this evaluator reads the separate label files.",
+        "These measurements use only generated `synthetic-evaluation` fixtures. They are separate from the clean benchmark results in [REPORT.md](REPORT.md). The evaluator validates sidecar files. The detector receives only the observed circuit and settings.",
         "",
         f"Cases: {report['summary']['cases']} · base circuits: {', '.join(report['summary']['base_circuits'])} · equivalence groups: {len(report['summary']['equivalence_groups'])}.",
         "Thresholds are calibrated on clean circuits from training groups only. Intervals resample whole base equivalence groups; small group counts make them wide or unavailable.",

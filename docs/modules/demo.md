@@ -4,11 +4,11 @@
 
 ## Key idea
 
-The server constructs a short graph from the highest-ranked gates and their immediate neighbors. The browser displays the result with Cytoscape and keeps the detailed ranking available as a keyboard-accessible table. The server also serves dated replay records from `results/demo-cache.json` and bundles all required browser assets in the checkout. The results view reads measured results from disk.
+The server constructs a short graph from the highest-ranked gates and their immediate neighbors. The browser displays the result with Cytoscape and keeps the detailed ranking available as a keyboard-accessible table. The server also serves dated replay records from `results/demo-cache.json` and bundles all required browser assets in the checkout. The Results view reads saved reports from disk. If live c17 fails, the browser opens the cached recording and identifies it.
 
 ## c17 worked example
 
-Use **Analysis** to select c17 and inspect a ranked NAND gate. Compare its exact probability with its sampled cross-check. Open the c17 evidence table to see each input assignment and both output maps. The same review is available in the [static report](../../results/report-c17.html).
+Use **Work** to select c17 and inspect a ranked NAND gate. Compare its exact probability with its sampled cross-check. Open the c17 evidence table to see each input assignment and both output maps. The same review is available in the [static report](../../results/report-c17.html).
 
 ## Rebuild and test
 

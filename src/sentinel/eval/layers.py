@@ -106,6 +106,7 @@ def evaluate_layers(config, output=Path("results"), resamples=2000):
                            "synthetic": summarize_detection(held, resamples=resamples, seed=config.seed)}
     report = run_metadata(seed=config.seed, config={"detector": config.model_dump(), "term_weight": cfg.TERM_WEIGHT,
                                                   "resamples": resamples, "training_alarm_target": .2})
+    report["config"]["model_assumptions"] = {k: v for k, v in vars(cfg).items() if k.isupper()}
     report.update({"methods": methods, "power_units": UNITS, "independent_cases": 0,
                    "comparison_label": "ground-truth comparison (evaluation mode only)",
                    "comparison": [comparison(f, observed[f["case_id"]], clean) for f in fixtures],

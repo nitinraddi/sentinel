@@ -127,6 +127,14 @@ function Gallery({ review, results, onAnalysis, onResults, onLimitations }) {
   </section>;
 }
 
+class PanelBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    return this.state.failed ? <p className="panel empty" role="alert">{this.props.title} unavailable. Reload to try again.</p> : this.props.children;
+  }
+}
+
 function Analysis({ review, selected, choose, openResults }) {
   if (!review) return <p className="panel empty">No review available. Run analysis or choose cached replay.</p>;
   if (!review.detection.flagged.length) return <><p className="panel empty">No gates shortlisted.</p><Evidence evidence={review.evidence} /></>;
@@ -141,9 +149,9 @@ function Analysis({ review, selected, choose, openResults }) {
       </a>
       <div className="deck-front">
         <div className="analysis-grid">
-          <Suspense fallback={<p className="panel empty muted" role="status">Loading subgraph…</p>}>
+          <PanelBoundary title="Graph"><Suspense fallback={<p className="panel empty muted" role="status">Loading subgraph…</p>}>
             <GateGraph graph={review.graph} selected={selected} onSelect={choose} />
-          </Suspense>
+          </Suspense></PanelBoundary>
           <Inspector gate={ranked.find(({ net }) => net === selected)} />
         </div>
         <dl className="metrics" aria-label="Analysis summary">
@@ -154,7 +162,7 @@ function Analysis({ review, selected, choose, openResults }) {
         </dl>
       </div>
     </div>
-    <Review detection={review.detection} selected={selected} choose={choose} />
+    <PanelBoundary title="Region review"><Review detection={review.detection} selected={selected} choose={choose} /></PanelBoundary>
     <Ranking ranked={ranked} selected={selected} choose={choose} />
     <Evidence evidence={review.evidence} />
   </>;
@@ -231,7 +239,7 @@ function Results({ results }) {
     {!synthetic && <p className="panel empty">No saved synthetic evaluation.</p>}
     {synthetic && <section className="panel">
       <div className="panel-head"><h2>Supplementary synthetic fixtures</h2><span className="tag">Not independent cases</span></div>
-      <p className="empty muted">The detector scored these fixtures before their separate labels were used. The simple textbook pattern does not estimate performance on real Trojans. See results/SYNTHETIC_REPORT.md for per-case details and rarity bins.</p>
+      <p className="empty muted">The evaluator checks separate labels. The detector sees only the circuit and its settings. The simple textbook pattern does not estimate performance on real Trojans. See results/SYNTHETIC_REPORT.md for per-case details and rarity bins.</p>
       <div className="table-scroll"><table>
         <thead><tr><th>Method</th><th>Top 5</th><th>Top 10</th><th>Top 20</th><th>Threshold precision</th><th>Threshold recall</th><th>Threshold F1</th><th>Average precision</th></tr></thead>
         <tbody>{Object.entries(synthetic.methods ?? {}).map(([method, result]) => {
@@ -266,6 +274,7 @@ function Limitations() {
     <li>The analysis covers combinational digital gate-level netlists. Sequential behavior, analog circuits, physical chips, and side channels are outside this scope.</li>
     <li>A shortlist describes review priorities. Rare behavior and structural paths occur in clean designs.</li>
     <li>Probabilities assume independent, uniformly distributed primary inputs. Treat propagated values as approximate, especially when logic shares inputs.</li>
+    <li>Power and delay estimates use assumed relative units. Physical power and timing are unmeasured.</li>
     <li>Verification evidence covers the supplied vectors and asserted primary outputs.</li>
     <li>Synthetic fixture metrics are exploratory and do not establish performance on real Trojans. Independent gate-labeled cases and supervised comparisons remain unavailable.</li>
   </ul></section>;
@@ -295,7 +304,9 @@ function App() {
 
   useEffect(() => {
     request('/api/circuits').then(rows => { setCircuits(rows); if (!rows.length) setCatalogError('Circuit catalog is empty.'); }).catch((failure) => setCatalogError(failure.message));
-    analyse('c17').then(showReview).catch((failure) => setError(failure.message)).finally(() => setBusy(false));
+    analyse('c17').then(showReview).catch(async (failure) => {
+      await runReview('c17', 'cached', failure.message);
+    }).finally(() => setBusy(false));
     request('/api/results').then(setResults).catch((failure) => setResultError(failure.message));
     const updateClock = () => setClock(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()));
     updateClock();
@@ -307,7 +318,7 @@ function App() {
     return () => { clearInterval(timer); window.removeEventListener('online', onlineOn); window.removeEventListener('offline', onlineOff); window.removeEventListener('scroll', progress); };
   }, []);
 
-  async function runReview(name = circuit, source = mode) {
+  async function runReview(name = circuit, source = mode, fallback = null) {
     setBusy(true);
     setReview(null);
     setCircuit(name);
@@ -324,8 +335,9 @@ function App() {
         showReview(await analyse(name));
       }
       setMode(source);
+      if (fallback) setError('Live analysis unavailable. Showing a saved review. ' + fallback);
     } catch (failure) {
-      setError(failure.message);
+      setError([fallback, failure.message].filter(Boolean).join(" "));
     } finally {
       setBusy(false);
     }
@@ -374,7 +386,7 @@ function App() {
           </section>
         </div>
       </div>}
-      {page === 'Results' && <section className="secondary-page"><div className="page-head"><span className="eyebrow">SENTINEL / MEASUREMENTS</span><h1>Results</h1><p>Clean ISCAS’85 benchmarks plus a supplementary synthetic fixture set.</p></div>{resultError ? <p role="alert" className="error">Saved measurements unavailable. {resultError}</p> : <Results results={results} />}</section>}
+      {page === 'Results' && <section className="secondary-page"><div className="page-head"><span className="eyebrow">SENTINEL / MEASUREMENTS</span><h1>Results</h1><p>Clean ISCAS’85 benchmarks plus a supplementary synthetic fixture set.</p></div>{resultError ? <p role="alert" className="error">Saved measurements unavailable. {resultError}</p> : <PanelBoundary title="Saved results"><Results results={results} /></PanelBoundary>}</section>}
       {page === 'Limitations' && <section className="secondary-page"><div className="page-head"><span className="eyebrow">SENTINEL / SCOPE</span><h1>Review scope</h1><p>What the current screening can and cannot establish.</p></div><Limitations /></section>}
       <footer className="site-footer">Screening aid. Not a proof of malicious intent. No independent Trojan benchmark has been evaluated.</footer>
     </main>

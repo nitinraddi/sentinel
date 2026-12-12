@@ -8,4 +8,8 @@
 
 **Is simulation evidence independently checked?** Each specified vector runs through the scalar and bit-parallel implementations. The evidence records the two output maps and mismatches for the supplied assertions. [c17 verification](../results/verification-c17.json)
 
-**What gets slower on larger designs?** The saved chart breaks out parse, packed evaluation, sampling, and ranking so the added time and tracked allocations can be compared on the same suite. [Scalability measurements](../results/scalability.json)
+**What gets slower on larger designs?** The saved chart breaks out parse, packed evaluation, sampling, full review, power and timing so the added time and tracked allocations can be compared on the same suite. [Scalability measurements](../results/scalability.json)
+
+**Did the extra layers help?** Rules and the combined variant both found an added gate in the top 10 for 3 of 6 fixtures. Average precision went from 0.01523 to 0.01585. Rarity alone scored 0.08496. These results provide little support for a ranking benefit. [Layer comparison](../results/LAYERS.md)
+
+**Can we measure power and speed?** The netlist supplies connectivity. We assume gate costs and estimate switching and delay in relative units. Measured software runtime is a separate quantity. [Model example](../results/detection-c17.json) and [runtime chart](../results/scalability.svg)

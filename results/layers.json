@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "9cf3ed537f5f56129e274ef686c34f8ad12dd518",
+  "git_commit": "76a0f5ae8f42b9fe83f95b8c105f32822d923332",
   "seed": 2026,
   "config": {
     "detector": {
@@ -18,7 +18,67 @@
     },
     "term_weight": 0.05,
     "resamples": 2000,
-    "training_alarm_target": 0.2
+    "training_alarm_target": 0.2,
+    "model_assumptions": {
+      "POWER": {
+        "AND": [
+          1.1,
+          0.55
+        ],
+        "OR": [
+          1.1,
+          0.55
+        ],
+        "NAND": [
+          1.0,
+          0.5
+        ],
+        "NOR": [
+          1.0,
+          0.5
+        ],
+        "XOR": [
+          1.5,
+          0.8
+        ],
+        "XNOR": [
+          1.5,
+          0.8
+        ],
+        "BUFF": [
+          0.8,
+          0.7
+        ],
+        "NOT": [
+          0.7,
+          0.6
+        ]
+      },
+      "FANOUT_LOAD": 0.2,
+      "MAX_ACTIVITY": 0.01,
+      "MIN_CONE": 4,
+      "MIN_LEAKAGE": 1.0,
+      "DISAGREEMENT": 0.025,
+      "MAD_SCALE": 1.4826,
+      "OUTLIER_Z": 3.0,
+      "TERM_WEIGHT": 0.05,
+      "TICKS": 20,
+      "DELAY": {
+        "AND": 20,
+        "NAND": 20,
+        "OR": 20,
+        "NOR": 20,
+        "XOR": 20,
+        "XNOR": 20,
+        "NOT": 20,
+        "BUFF": 20
+      },
+      "LOAD_TICKS": 1,
+      "NEAR_FRACTION": 0.05,
+      "RARE_INPUT": 0.01,
+      "SMALL_FRACTION": 0.1,
+      "PEER_MULTIPLE": 1.5
+    }
   },
   "methods": {
     "rules": {

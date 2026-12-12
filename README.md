@@ -2,6 +2,10 @@
 
 SENTINEL reviews combinational gate-level netlists for the METANOIA 2026 hardware security challenge. Its premise is simple: *a suspicious circuit should be investigated, explained and tested, not just flagged.*
 
+[Project status](docs/STATUS.md) · [Offline investigation](results/report-c17.html) · [Power and timing comparison](results/LAYERS.md)
+
+Screening aid. Not a proof of malicious intent. No independent Trojan benchmark has been evaluated.
+
 ## Start here
 
 Run these commands from the project root with Python 3.11 or newer.
@@ -43,7 +47,7 @@ sentinel analyse c7552 --top 10
 sentinel analyse c7552 --method rarity
 ```
 
-`analyse` prints the shortlist and reasons. The JSON includes probability methods, structural features, score contributions, and connected regions. The scores are review priorities. See the [detector module](docs/modules/detect.md) for the rules and how to read them.
+`analyse` prints the shortlist and reasons. The JSON includes probability methods, structural features, score contributions, connected regions and a combined review for every shortlisted gate. [Power](docs/modules/power.md) and [timing](docs/modules/timing.md) use assumed relative units. The original ranking stays separate from the experimental variants. The scores are review priorities. See the [detector module](docs/modules/detect.md) for the rules and how to read them.
 
 ## Evaluate clean-circuit alarms
 
@@ -61,6 +65,8 @@ For supplementary synthetic-only measurements, `sentinel synthetic-build c17 --t
 
 Run `sentinel profile` for the [clean-circuit scalability measurements](results/scalability.json) and [chart](results/scalability.svg). The [profiling notes](docs/modules/scalability.md) define what is timed and what the memory values include.
 
+Run `sentinel eval-layers` to regenerate [grouped layer comparisons](results/LAYERS.md) and all ablations. The [status page](docs/STATUS.md) distinguishes top-K hits from alarms.
+
 ## Check primary outputs against expected values
 
 ```text
@@ -75,7 +81,7 @@ The verifier runs each supplied vector through both simulators and records the p
 sentinel demo
 ```
 
-Open `http://127.0.0.1:8000` after starting the server. The checkout includes the dashboard bundle and recorded runs. Choose **Cached replay** to use the saved analyses or open the [standalone c17 report](results/report-c17.html) directly in a browser. `sentinel cache-demo` refreshes the recorded reviews. `sentinel report c17` regenerates the standalone report. GNU Make users can start the server with `make demo`.
+Open `http://127.0.0.1:8000` after starting the server. Use `sentinel demo --port 8017` if that port is occupied. When live c17 is unavailable the dashboard opens the saved recording automatically. The checkout includes the dashboard bundle and recorded runs. Choose **Cached replay** to use the saved analyses or open the [standalone c17 report](results/report-c17.html) directly in a browser. `sentinel cache-demo` refreshes the recorded reviews. `sentinel report c17` regenerates the standalone report. For a local netlist, use `sentinel report path/to/circuit.bench` or `sentinel report path/to/circuit.v`. GNU Make users can start the server with `make demo`.
 
 See the [demo walkthrough](docs/DEMO_SCRIPT.md), [architecture](docs/ARCHITECTURE.md), [threat model](docs/THREAT_MODEL.md), [limitations](docs/LIMITATIONS.md), and [judge Q&A](docs/JUDGE_QA.md).
 

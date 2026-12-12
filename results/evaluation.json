@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
-  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "git_commit": "76a0f5ae8f42b9fe83f95b8c105f32822d923332",
   "seed": 2026,
   "config": {
     "scope": "all",
     "dataset": {
       "benchmark_dir": "data/iscas85",
       "review_dir": null,
+      "external_feature_dir": null,
+      "netlist_dir": null,
       "split": "leave_one_equivalence_group_out"
     },
     "detector": {

@@ -38,6 +38,8 @@ An alarm requires a score strictly greater than the cutoff. A cutoff at the scor
 
 Not run. This evaluation contains no independently reviewed circuits.
 
+See [project status](../docs/STATUS.md) and the separate [power and timing comparison](LAYERS.md) on synthetic fixtures.
+
 ## Not run
 
 - **Node precision recall f1 ap.** Requires adjudicated positive cases and gate labels.

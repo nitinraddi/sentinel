@@ -97,6 +97,9 @@ try {
 
   await page.setViewportSize({ width: 320, height: 720 });
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  await page.goto(base);
+  await page.getByText(/Live analysis unavailable. Showing a saved review/).waitFor();
+  await page.getByRole('heading', { name: 'Power by region' }).waitFor();
   await page.context().setOffline(true);
   await page.goto(pathToFileURL(resolve(root, 'results', 'report-c17.html')).href);
   await page.getByRole('heading', { name: 'c17 circuit review' }).waitFor();

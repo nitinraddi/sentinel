@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "git_commit": "76a0f5ae8f42b9fe83f95b8c105f32822d923332",
   "seed": 2026,
   "config": {
     "dataset_kind": "synthetic-evaluation",
     "synthetic_dir": "data/synthetic-eval",
     "clean_calibration": "leave-one-equivalence-group-out; clean training cases only",
-    "bootstrap_resamples": 1000,
+    "bootstrap_resamples": 2000,
     "independent_benchmarks_mixed_in": false
   },
   "summary": {

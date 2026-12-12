@@ -148,7 +148,7 @@ def _markdown(report: dict) -> str:
 
     lines.extend(_external_markdown(methods))
     lines.extend(_netlist_provenance(report["cases"]))
-    lines.extend(["", "## Not run", ""])
+    lines.extend(["", "See [project status](../docs/STATUS.md) and the separate [power and timing comparison](LAYERS.md) on synthetic fixtures.", "", "## Not run", ""])
     for metric, reason in report["not_run"].items():
         lines.append(f"- **{metric.replace('_', ' ').capitalize()}.** {reason}")
     lines.extend(["", "See [evaluation methods and limitations](../docs/EVALUATION.md).", ""])

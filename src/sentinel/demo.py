@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .benchmarks import DATA_DIR, catalog
 from .detect import analyse
-from .netlist import NetlistGraph, parse_bench
+from .netlist import NetlistGraph, parse_bench, parse_structural_verilog
 from .runs import run_metadata, write_json, write_text
 from .schemas import DetectorConfig
 
@@ -118,15 +118,37 @@ th{font-family:monospace;font-weight:400;background:#eceee8}.scroll{overflow:aut
 
 def write_static_report(name: str, output: Path, config: DetectorConfig) -> None:
     """Export a standalone HTML snapshot with no server, JavaScript, or web fonts."""
-    review = review_circuit(name, config)
-    detection = review["detection"]
+    path = Path(name)
+    if path.suffix.lower() in (".bench", ".v"):
+        if output.resolve() == path.resolve():
+            raise ValueError("choose an output separate from the netlist")
+        parse = parse_structural_verilog if path.suffix.lower() == ".v" else parse_bench
+        circuit = parse(path.read_text(encoding="utf-8-sig"), name=path.stem)
+        detection = analyse(circuit, config).model_dump(mode="json")
+        evidence = None
+    else:
+        review = review_circuit(name, config)
+        detection, evidence = review["detection"], review["evidence"]
+    combined = []
     gates = []
     for row in detection["flagged"]:
         feature = row["features"]
         probability = feature["probability"]["method"]
         reasons = escape(" ".join(row["reasons"]))
         gates.append(f"<tr><td>{escape(row['net'])}</td><td>{row['score']:.4f}</td><td>{probability}</td><td>{reasons}</td></tr>")
-    evidence = review["evidence"]
+        r = detection["review"][row["net"]]
+        region = detection["power"]["regions"][r["region"] - 1]
+        dynamic = region["dynamic_share"]
+        dynamic_text = "undefined" if dynamic is None else f"{dynamic:.2%}"
+        slack = "no output path" if r["slack"] is None else f"{r['slack']:.2f}"
+        combined.append(f"""<section><h2>Region {r['region']} · {escape(row['net'])} ({r['type']})</h2>
+<p>{escape(r['why'])}</p>
+<p>Minority probability {r['minority_probability']:.5g} ({r['method']}) · rarity gain {r['gain_bits']:.3g} bits</p>
+<p>Region power share {r['region_share']:.2%} · dynamic {dynamic_text} · leakage {region['leakage_share']:.2%}
+· dormant but powered {r['dormant']} · outlier score {r['power_outlier']:.2f}</p>
+<p>Slack {slack} · region delay {r['region_delay']:.2f} · timing outlier {r['timing_outlier']}</p>
+<p>Region members {escape(', '.join(r['members']))} · {r['cone']} upstream nets · {r['reachable_outputs']} reachable outputs.
+Functional influence {r['functional_influence']}.</p></section>""")
     cases = "<p>No saved explicit-vector evidence is available for this circuit.</p>"
     if evidence is not None:
         cases = "<ul>" + "".join(
@@ -150,9 +172,12 @@ def write_static_report(name: str, output: Path, config: DetectorConfig) -> None
 <p>{detection['gates_examined']} gates screened · {len(gates)} gates shortlisted</p></header>
 <section><h2>Ranked gates</h2><div class="scroll"><table><thead><tr><th>Net</th><th>Score</th><th>Probability method</th><th>Reasons</th></tr></thead>
 <tbody>{''.join(gates)}</tbody></table></div></section>
+<section><h2>Combined review</h2><p>Relative-unit model from the netlist. Not a measurement of a physical chip.</p>
+<p>Critical delay {detection['timing']['critical_delay']:.2f} relative units · {detection['timing']['near_paths']} near-critical paths</p></section>
+{''.join(combined)}
 <section><h2>Explicit-vector verification</h2>{cases}</section>
 <section><h2>Clean-benchmark evaluation</h2>{clean_results}</section>
 <section><h2>Limitations</h2><p>Ranks prioritize review. Estimates assume uniform independent primary inputs. An unobserved sampled state has a rough resolution of 1/N.</p>
-<p>This review covers combinational digital netlists and supplied input vectors. Positive-case detection performance remains unmeasured.</p></section>
+<p>This review covers combinational digital netlists and supplied input vectors. Screening aid. Not a proof of malicious intent. No independent Trojan benchmark has been evaluated.</p></section>
 </body></html>
 """)
