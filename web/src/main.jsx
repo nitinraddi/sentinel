@@ -67,7 +67,7 @@ function Ranking({ ranked, selected, choose }) {
 function Evidence({ evidence }) {
   return <section className="panel" aria-labelledby="evidence-title">
     <div className="panel-head"><h2 id="evidence-title" tabIndex={-1}>Verification evidence</h2><span className="tag">Explicit vectors</span></div>
-    {!evidence ? <p className="muted empty">No saved verification suite for this circuit.</p> : <div className="table-scroll"><table>
+    {!evidence?.cases?.length ? <p className="muted empty">No saved verification suite for this circuit.</p> : <div className="table-scroll"><table>
       <thead><tr><th>Input case</th><th>Vector</th><th>Expected outputs</th><th>Scalar outputs</th><th>Packed outputs</th><th>Status</th></tr></thead>
       <tbody>{evidence.cases.map((row) => <tr key={row.case_id}>
         <td>{row.case_id}</td><td className="numeric">{formatBits(row.inputs)}</td>
@@ -107,16 +107,15 @@ function CircuitPreview({ review }) {
 function Gallery({ review, results, onAnalysis, onResults, onLimitations }) {
   const [filter, setFilter] = useState('All');
   const cards = [
-    { id: 'circuit', type: 'Analysis', title: `${review?.circuit.id ?? 'c17'} / Circuit map`, note: 'Local subgraph · live review', action: onAnalysis, preview: <CircuitPreview review={review} />, size: 'wide' },
-    { id: 'ranking', type: 'Analysis', title: 'Rarity screening', note: `${formatNumber(review?.detection.gates_examined ?? 0)} gates examined`, action: onAnalysis, preview: <div className="preview-bars" aria-label="Ranked gate score visualization">{(review?.detection.flagged ?? []).slice(0, 12).map((gate, i) => <i key={gate.net} style={{ '--bar': `${Math.max(12, gate.score * 100)}%`, '--i': i }} />)}</div>, size: 'normal' },
+    { id: 'circuit', type: 'Analysis', title: `${review.circuit.id} / Circuit map`, note: 'Shortlist and neighbours', action: onAnalysis, preview: <CircuitPreview review={review} />, size: 'wide' },
+    { id: 'ranking', type: 'Analysis', title: 'Rarity screening', note: `${formatNumber(review?.detection.gates_examined ?? 0)} gates examined`, action: onAnalysis, preview: <div className="preview-bars" aria-label="Ranked gate score visualization">{(review?.detection.flagged ?? []).slice(0, 12).map((gate, i) => <i key={gate.net} style={{ '--bar': `${gate.score * 100}%`, '--i': i }} />)}</div>, size: 'normal' },
     { id: 'clean', type: 'Evidence', title: 'Clean circuit calibration', note: results?.evaluation ? `${results.evaluation.methods.rules.clean_summary.circuits} clean circuits · saved evaluation` : 'Saved benchmark evaluation', action: onResults, preview: <div className="preview-stats"><b>{results?.evaluation ? `${results.evaluation.methods.rules.clean_summary.alarmed_circuits}/${results.evaluation.methods.rules.clean_summary.circuits}` : '—'}</b><span>clean circuits alarmed</span></div>, size: 'normal' },
-    { id: 'scale', type: 'Evidence', title: 'Runtime / scalability', note: 'Measured on public benchmark circuits', action: onResults, preview: <div className="preview-orbit"><span /><span /><span /><span /><span /></div>, size: 'tall' },
     { id: 'limits', type: 'Notes', title: 'Scope & limitations', note: 'Where the screening ends', action: onLimitations, preview: <div className="preview-copy"><span>GATE LEVEL</span><b>Combinational<br/>logic review</b><small>Pre-silicon · passive analysis</small></div>, size: 'wide' },
   ].filter((card) => filter === 'All' || card.type === filter);
   return <section className="gallery" aria-label="SENTINEL work archive">
     <div className="gallery-tools"><div className="filter-set" aria-label="Filter projects">
       {['All', 'Analysis', 'Evidence', 'Notes'].map((name) => <button key={name} className={`filter-button ${filter === name ? 'active' : ''}`} aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}
-    </div><span className="gallery-count">{String(cards.length).padStart(2, '0')} / {String(5).padStart(2, '0')} PROJECTS</span></div>
+    </div><span className="gallery-count">{String(cards.length).padStart(2, '0')} / {String(4).padStart(2, '0')} PROJECTS</span></div>
     <div className="project-grid" key={filter}>
       {cards.map((card, i) => <button key={card.id} className={`project-card ${card.size}`} style={{ '--i': i }} onClick={card.action}>
         <span className={`project-visual visual-${card.id}`}>{card.preview}<span className="visual-index">0{i + 1}</span><span className="project-arrow" aria-hidden="true">↗</span></span>
@@ -127,7 +126,8 @@ function Gallery({ review, results, onAnalysis, onResults, onLimitations }) {
 }
 
 function Analysis({ review, selected, choose, openResults }) {
-  if (!review) return null;
+  if (!review) return <p className="panel empty">No review available. Run analysis or choose cached replay.</p>;
+  if (!review.detection.flagged.length) return <><p className="panel empty">No gates shortlisted.</p><Evidence evidence={review.evidence} /></>;
   const ranked = review.detection.flagged;
   return <>
     <div className="review-deck">
@@ -184,6 +184,15 @@ function ExternalDetection({ methods }) {
   </section>;
 }
 
+function Figure({ src, alt }) {
+  const [state, setState] = useState('loading');
+  return <figure>
+    {state === 'loading' && <p role="status">Loading chart…</p>}
+    {state === 'failed' ? <p role="alert">Chart unavailable. {alt}</p> :
+      <img src={src} alt={alt} onLoad={() => setState('ready')} onError={() => setState('failed')} />}
+  </figure>;
+}
+
 function Results({ results }) {
   if (!results) return <p className="muted" role="status">Loading saved measurements…</p>;
   const { evaluation, scalability, synthetic } = results;
@@ -212,10 +221,11 @@ function Results({ results }) {
             <td>{row.clean_summary.alarmed_circuits} / {row.clean_summary.circuits}</td>
             <td>{row.clean_summary.mean_flags_per_circuit.toFixed(2)}</td><td>{row.circuits_at_score_ceiling}</td></tr>)}</tbody>
         </table></div>
-        <figure><img src="/api/figures/clean-false-alarms" alt="Clean circuit alarm rates and grouped bootstrap intervals" /></figure>
+        <Figure src="/api/figures/clean-false-alarms" alt="Clean circuit alarm rates and grouped bootstrap intervals" />
       </> : <p className="empty muted">No evaluation results saved.</p>}
     </section>
     {evaluation && <ExternalDetection methods={evaluation.methods} />}
+    {!synthetic && <p className="panel empty">No saved synthetic evaluation.</p>}
     {synthetic && <section className="panel">
       <div className="panel-head"><h2>Supplementary synthetic fixtures</h2><span className="tag">Not independent cases</span></div>
       <p className="empty muted">The detector scored these fixtures before their separate labels were used. The simple textbook pattern does not estimate performance on real Trojans. See results/SYNTHETIC_REPORT.md for per-case details and rarity bins.</p>
@@ -240,7 +250,7 @@ function Results({ results }) {
     <section className="panel"><div className="panel-head"><h2>Scalability</h2></div>
       {scalability ? <>
         <p className="empty muted">Recorded {new Date(scalability.measured_at).toLocaleString()} · {formatNumber(scalability.config.vector_count)} vectors per sampling workload</p>
-        <figure><img src="/api/figures/scalability" alt="Wall time and peak tracked allocation against clean circuit size" /></figure>
+        <Figure src="/api/figures/scalability" alt="Wall time and peak tracked allocation against clean circuit size" />
       </> : <p className="empty muted">No scalability results saved.</p>}
     </section>
     {evaluation && <section className="panel limits"><h2>Unmeasured results</h2><ul>{Object.entries(evaluation.not_run).map(([key, reason]) => <li key={key}>{reason}</li>)}</ul></section>}
@@ -262,6 +272,8 @@ function App() {
   const [circuits, setCircuits] = useState([]);
   const [mode, setMode] = useState('live');
   const [cache, setCache] = useState(null);
+  const [resultError, setResultError] = useState('');
+  const [catalogError, setCatalogError] = useState('');
   const [results, setResults] = useState(null);
   const [circuit, setCircuit] = useState('c17');
   const [review, setReview] = useState(null);
@@ -278,9 +290,9 @@ function App() {
   }
 
   useEffect(() => {
-    request('/api/circuits').then(setCircuits).catch((failure) => setError(failure.message));
+    request('/api/circuits').then(rows => { setCircuits(rows); if (!rows.length) setCatalogError('Circuit catalog is empty.'); }).catch((failure) => setCatalogError(failure.message));
     analyse('c17').then(showReview).catch((failure) => setError(failure.message)).finally(() => setBusy(false));
-    request('/api/results').then(setResults).catch((failure) => setError(failure.message));
+    request('/api/results').then(setResults).catch((failure) => setResultError(failure.message));
     const updateClock = () => setClock(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()));
     updateClock();
     const timer = window.setInterval(updateClock, 30000);
@@ -293,12 +305,15 @@ function App() {
 
   async function runReview(name = circuit, source = mode) {
     setBusy(true);
+    setReview(null);
+    setCircuit(name);
     setError('');
     try {
       if (source === 'cached') {
         const recorded = cache ?? await request('/api/cache');
         setCache(recorded);
         const next = recorded.reviews[name] ? name : Object.keys(recorded.reviews)[0];
+        if (!next) throw new Error('No recordings available.');
         setCircuit(next);
         showReview(recorded.reviews[next]);
       } else {
@@ -321,7 +336,7 @@ function App() {
   const choices = mode === 'cached' ? circuits.filter(({ id }) => cache?.reviews[id]) : circuits;
   return <>
     <header className="masthead">
-      <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); openPage('Analysis'); }}><span className="brand-mark" aria-hidden="true">S</span><span>SENTINEL<span className="brand-reg">®</span></span></a>
+      <a className="brand" href="#top" onClick={(event) => { event.preventDefault(); openPage('Analysis'); }}><span className="brand-mark" aria-hidden="true">S</span><span>SENTINEL</span></a>
       <nav className="top-nav" aria-label="Review views"><button className="nav-link" aria-current={page === 'Analysis' ? 'page' : undefined} onClick={() => openPage('Analysis')}>Work</button><button className="nav-link" aria-current={page === 'Results' ? 'page' : undefined} onClick={() => openPage('Results')}>Results</button><button className={`nav-link ${infoOpen ? 'is-open' : ''}`} aria-expanded={infoOpen} onClick={() => setInfoOpen(!infoOpen)}>Info <span aria-hidden="true">{infoOpen ? '−' : '+'}</span></button></nav>
       <div className="mast-status"><span className={`online-dot ${online ? '' : 'offline'}`} />{online ? 'CONNECTED' : 'OFFLINE'}<i />{clock} IST</div>
     </header>
@@ -329,12 +344,13 @@ function App() {
     <div className="ticker" aria-label="SENTINEL combinational netlist review"><div className="ticker-track"><span>PRE-SILICON SCREENING</span><b>✳</b><span>COMBINATIONAL NETLIST REVIEW</span><b>✳</b><span>RARE SIGNALS / STRUCTURAL CONTEXT</span><b>✳</b><span aria-hidden="true">PRE-SILICON SCREENING</span><b aria-hidden="true">✳</b><span aria-hidden="true">COMBINATIONAL NETLIST REVIEW</span><b aria-hidden="true">✳</b></div></div>
     {infoOpen && <aside className="info-panel" id="info-panel"><button aria-label="Close information" onClick={() => setInfoOpen(false)}>×</button><span>ABOUT THIS PROJECT</span><p>SENTINEL screens gate-level netlists for rare signals and structural patterns, then ranks gates for human review.</p><small>Passive analysis · no labels used by the detector</small></aside>}
     <main className="layout" id="top">
-      {error && <p role="alert" className="error">{error}</p>}
+      {catalogError && <p role="alert" className="error">Circuit list unavailable. {catalogError}</p>}
+      {page === 'Analysis' && error && <p role="alert" className="error">{error}</p>}
       {page === 'Analysis' && <div className="work-layout">
         <aside className="work-rail"><span className="eyebrow">SENTINEL / WORK</span><h1>Work</h1><p className="rail-description">Gate-level screening for rare, structurally unusual signals.</p>
           <div className="rail-divider"/><p className="rail-label">CURRENT REVIEW</p>
           <section className="controls" aria-label="Analysis controls">
-          <div className="control-field"><label htmlFor="circuit-select">Circuit</label><select id="circuit-select" value={circuit} disabled={busy} onChange={(event) => setCircuit(event.target.value)}>
+          <div className="control-field"><label htmlFor="circuit-select">Circuit</label><select id="circuit-select" value={circuit} disabled={busy} onChange={(event) => runReview(event.target.value)}>
             {choices.map(({ id, gates }) => <option value={id} key={id}>{id} · {formatNumber(gates)} gates</option>)}
           </select></div>
           <div className="control-field"><label htmlFor="mode-select">Mode</label><select id="mode-select" value={mode} disabled={busy} onChange={(event) => runReview(circuit, event.target.value)}>
@@ -345,18 +361,18 @@ function App() {
             {!busy && mode === 'cached' && cache && <small>Recorded {new Date(cache.recorded_at).toLocaleString()}</small>}
           </span>
         </section>
-        <div className="rail-foot"><span>SCREENING / 01</span><span>ISCAS’85 + PUBLIC CASES</span></div>
+        <div className="rail-foot"><span>SCREENING / 01</span><span>ISCAS’85 · CLEAN SUITE</span></div>
         </aside>
         <div className="work-main">
-          <Gallery review={review} results={results} onAnalysis={() => document.getElementById('live-review')?.scrollIntoView({ behavior: 'smooth' })} onResults={() => openPage('Results')} onLimitations={() => openPage('Limitations')} />
-          <section className="live-review" id="live-review"><div className="section-heading"><div><span className="eyebrow">01 / LIVE REVIEW</span><h2>{review ? `${review.circuit.id} · gate investigation` : 'Circuit investigation'}</h2></div><span className={`live-tag ${busy ? 'working' : ''}`}><i/> {busy ? 'ANALYSING' : mode.toUpperCase()}</span></div>
-            <Analysis review={review} selected={selected} choose={setSelected} openResults={() => openPage('Results')} />
+          {busy ? <p className="panel empty" role="status">Loading {circuit} review…</p> : review && <Gallery review={review} results={results} onAnalysis={() => document.getElementById('live-review')?.scrollIntoView({ behavior: 'smooth' })} onResults={() => openPage('Results')} onLimitations={() => openPage('Limitations')} />}
+          <section className="live-review" id="live-review"><div className="section-heading"><div><span className="eyebrow">01 / CIRCUIT REVIEW</span><h2>{review ? `${review.circuit.id} · gate investigation` : 'Circuit investigation'}</h2></div><span className={`live-tag ${busy ? 'working' : ''}`}><i/> {busy ? 'ANALYSING' : mode.toUpperCase()}</span></div>
+            {!busy && <Analysis review={review} selected={selected} choose={setSelected} openResults={() => openPage('Results')} />}
           </section>
         </div>
       </div>}
-      {page === 'Results' && <section className="secondary-page"><div className="page-head"><span className="eyebrow">SENTINEL / MEASUREMENTS</span><h1>Results</h1><p>Saved evaluation across clean and independently published benchmarks.</p></div><Results results={results} /></section>}
+      {page === 'Results' && <section className="secondary-page"><div className="page-head"><span className="eyebrow">SENTINEL / MEASUREMENTS</span><h1>Results</h1><p>Clean ISCAS’85 benchmarks plus a supplementary synthetic fixture set.</p></div>{resultError ? <p role="alert" className="error">Saved measurements unavailable. {resultError}</p> : <Results results={results} />}</section>}
       {page === 'Limitations' && <section className="secondary-page"><div className="page-head"><span className="eyebrow">SENTINEL / SCOPE</span><h1>Review scope</h1><p>What the current screening can and cannot establish.</p></div><Limitations /></section>}
-      <footer className="site-footer"><span>© SENTINEL · HARDWARE TROJAN SCREENING</span><span>BUILT FOR HUMAN REVIEW <b>↗</b></span></footer>
+      <footer className="site-footer">Screening aid. Not a proof of malicious intent. No independent Trojan benchmark has been evaluated.</footer>
     </main>
   </>;
 }

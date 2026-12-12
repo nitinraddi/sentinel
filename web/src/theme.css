@@ -105,3 +105,21 @@ th,td { border-color: #ece9e2; }
 @media (prefers-reduced-motion: no-preference) {
   .project-card,.filter-button,.controls select,.primary,.project-visual,.deck-link { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
 }
+
+.graph-key .key { width: 11px; height: 11px; border: 1px solid #92a39a; background: #f8faf8; }
+.graph-key .flagged { background: #e6b6a8; border-color: #b86f5c; }
+.graph-key .input { background: #e7eee9; border-color: #91a097; }
+.site-footer { font: 500 .86rem/1.5 var(--sans, sans-serif); color: #475449; letter-spacing: normal; }
+.panel-head, .gallery-tools, .section-heading { flex-wrap: wrap; }
+.work-main, .controls > *, .metric { min-width: 0; }
+.control-field select { width: 100%; }
+@media(max-width: 900px) {
+  .analysis-grid { grid-template-columns: minmax(0,1fr); }
+  .metric { flex-wrap: wrap; }
+  .project-grid { grid-auto-rows: auto; }
+}
+@media(max-width: 460px) {
+  .project-kind { display: none; }
+  .probability-row { grid-template-columns: 1fr auto; }
+  .probability-row .tag { justify-self: start; }
+}

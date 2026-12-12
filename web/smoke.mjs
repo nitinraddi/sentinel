@@ -61,14 +61,12 @@ try {
     await page.screenshot({ path: process.env.SENTINEL_TEST_SCREENSHOT });
   }
   await page.getByLabel('Circuit', { exact: true }).selectOption('c7552');
-  await page.getByRole('button', { name: 'Run analysis', exact: true }).click();
   await page.getByRole('status').filter({ hasText: 'Showing c7552' }).waitFor();
   await page.getByText('No saved verification suite for this circuit.').waitFor();
   await page.route(`${base}/api/analyse`, (route) => route.abort());
   await page.getByLabel('Mode', { exact: true }).selectOption('cached');
   await page.getByText(/Recorded /).waitFor();
   await page.getByLabel('Circuit', { exact: true }).selectOption('c17');
-  await page.getByRole('button', { name: 'Replay circuit' }).click();
   await page.getByText('all-zero-inputs', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Results', exact: true }).click();
   await page.getByRole('heading', { name: 'Held-out clean alarms' }).waitFor();
@@ -81,11 +79,12 @@ try {
     const figures = Array.from(document.querySelectorAll('figure img'));
     return figures.length === 2 && figures.every((image) => image.complete && image.naturalWidth > 0);
   });
-  await page.getByRole('button', { name: 'Limitations', exact: true }).click();
+  await page.getByRole('button', { name: 'Work', exact: true }).click();
+  await page.getByRole('button', { name: /Scope & limitations/ }).click();
   await page.getByRole('heading', { name: 'Limitations', exact: true }).waitFor();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Analysis', exact: true }).click();
+  await page.getByRole('button', { name: 'Work', exact: true }).click();
   await page.getByRole('heading', { name: 'Shortlisted subgraph' }).waitFor();
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   const dock = await page.getByRole('navigation', { name: 'Review views' }).boundingBox();
