@@ -7,4 +7,5 @@ pytest-cache-files-*/
 .venv/
 build/
 dist/
+node_modules/
 

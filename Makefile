@@ -1,4 +1,4 @@
-.PHONY: test benchmarks dataset eval schemas
+.PHONY: test benchmarks dataset eval schemas demo
 
 test:
 	python -m pytest -q
@@ -11,6 +11,9 @@ dataset:
 
 eval:
 	python -m sentinel.cli eval --all
+
+demo:
+	python -m sentinel.cli demo
 
 schemas:
 	python -m sentinel.cli schemas

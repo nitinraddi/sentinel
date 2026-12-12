@@ -42,3 +42,5 @@
 - Kept the evaluations restricted to verified sources. HT-Pred’s public CSV provides circuit-level observations, so it was excluded from localization metrics. The [data review](PHASE_REPORTS/followup-data.md) records the gate-level information still needed.
 - Skipped automated activation search and internal signal forcing. Structural output reachability is already part of detector features, and the verifier checks supplied primary-input vectors.
 - Profiled timing and allocator-tracked peak memory in separate passes on the same clean workload to avoid mixing tracing overhead with elapsed time.
+- Used FastAPI with a compiled React and Cytoscape dashboard. The local Node build succeeded, so the repository ships the built assets for a checkout with no frontend build requirement. The service binds to loopback and reads figures and cached runs from the repository.
+- Kept live ranking, recorded replay, and standalone HTML available through the same analysis workflow. The dashboard bounds its graph by including only shortlisted gates and one layer of immediate context.

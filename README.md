@@ -7,7 +7,7 @@ SENTINEL reviews combinational gate-level netlists for the METANOIA 2026 hardwar
 Run these commands from the project root with Python 3.11 or newer.
 
 ```text
-python -m pip install -e ".[dev,eval]"
+python -m pip install -e ".[dev,eval,demo]"
 python -m pytest -q
 python -m sentinel.cli benchmarks
 ```
@@ -59,5 +59,15 @@ sentinel verify c17 --vectors data/checks/c17-vectors.json --output results/veri
 ```
 
 The verifier runs each supplied vector through both simulators and records the primary outputs, any unmet expectations, and any simulator disagreement. See the [verification module](docs/modules/verify.md) and the [saved c17 evidence](results/verification-c17.json).
+
+## Run the local demo
+
+```text
+sentinel demo
+```
+
+Open `http://127.0.0.1:8000` after starting the server. The checkout includes the dashboard bundle and recorded runs. Choose **Cached replay** to use the saved analyses or open the [standalone c17 report](results/report-c17.html) directly in a browser. `sentinel cache-demo` refreshes the recorded reviews. `sentinel report c17` regenerates the standalone report. GNU Make users can start the server with `make demo`.
+
+See the [demo walkthrough](docs/DEMO_SCRIPT.md), [architecture](docs/ARCHITECTURE.md), [threat model](docs/THREAT_MODEL.md), [limitations](docs/LIMITATIONS.md), and [judge Q&A](docs/JUDGE_QA.md).
 
 The project plan and phase checkpoints are in [Decisions](docs/DECISIONS.md) and [Phase reports](docs/PHASE_REPORTS).

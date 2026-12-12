@@ -12,6 +12,7 @@ dependencies = ["numpy==2.3.4", "pydantic==2.12.5"]
 [project.optional-dependencies]
 dev = ["pytest==8.4.2"]
 eval = ["matplotlib==3.10.7"]
+demo = ["fastapi==0.135.1", "uvicorn==0.42.0", "httpx==0.28.1"]
 
 [project.scripts]
 sentinel = "sentinel.cli:main"
@@ -20,7 +21,7 @@ sentinel = "sentinel.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-sentinel = ["detector_defaults.json"]
+sentinel = ["detector_defaults.json", "web/*.html", "web/assets/*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

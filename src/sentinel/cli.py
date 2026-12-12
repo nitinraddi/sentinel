@@ -7,6 +7,7 @@ from pathlib import Path
 from time import perf_counter
 
 from .benchmarks import DATA_DIR, circuit_path, write_audit
+from .demo import cache_demo, write_static_report
 from .detect import analyse
 from .eval.dataset import build_dataset
 from .eval.evaluation import evaluate
@@ -85,6 +86,19 @@ def run_profile(args: argparse.Namespace) -> None:
     )
     write_profile(args.output_dir, report)
     print(f"Measured {len(report['circuits'])} clean circuits. Wrote {args.output_dir / 'scalability.json'}.")
+
+
+def run_demo(args: argparse.Namespace) -> None:
+    """Start the local dashboard with no external network dependency."""
+    try:
+        import uvicorn
+
+        from .api.app import create_app
+    except ModuleNotFoundError as exc:
+        raise ValueError('install the demo dependencies with python -m pip install -e ".[demo]"') from exc
+    if not 1 <= args.port <= 65535:
+        raise ValueError("port must be between 1 and 65535")
+    uvicorn.run(create_app(load_detector_config(args.config)), host="127.0.0.1", port=args.port)
 
 
 def run_verification(args: argparse.Namespace) -> int:
@@ -191,6 +205,15 @@ def main(argv: list[str] | None = None) -> int:
     profile.add_argument("--vectors", type=int, default=16384, help="fixed packed and sampled vector count")
     profile.add_argument("--repeats", type=int, default=3, help="wall-time measurements per workload")
     profile.add_argument("--output-dir", type=Path, default=Path("results"))
+    demo = commands.add_parser("demo", help="start the local SENTINEL dashboard")
+    demo.add_argument("--port", type=int, default=8000)
+    demo.add_argument("--config", type=Path, help="JSON detector settings")
+    cache = commands.add_parser("cache-demo", help="record clean demo analyses for replay")
+    cache.add_argument("--config", type=Path, help="JSON detector settings")
+    static = commands.add_parser("report", help="generate a standalone HTML report for a clean benchmark")
+    static.add_argument("circuit")
+    static.add_argument("--config", type=Path, help="JSON detector settings")
+    static.add_argument("--output", type=Path, help="path to the resulting HTML file")
     schemas = commands.add_parser("schemas", help="export versioned JSON schemas")
     schemas.add_argument("--output-dir", type=Path, default=Path("docs/schemas"))
     analysis = commands.add_parser("analyse", aliases=["analyze"], help="rank gates for passive review")
@@ -226,6 +249,15 @@ def main(argv: list[str] | None = None) -> int:
             run_evaluation(args)
         if args.command == "profile":
             run_profile(args)
+        if args.command == "demo":
+            run_demo(args)
+        if args.command == "cache-demo":
+            path = cache_demo(load_detector_config(args.config))
+            print(f"Wrote {path}.")
+        if args.command == "report":
+            path = args.output or Path("results") / f"report-{args.circuit}.html"
+            write_static_report(args.circuit, path, load_detector_config(args.config))
+            print(f"Wrote {path}.")
         if args.command == "sim":
             run_simulation(args)
         if args.command in {"analyse", "analyze"}:

@@ -3,4 +3,10 @@
 *.json text eol=lf
 *.md text eol=lf
 *.svg text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.jsx text eol=lf
+*.mjs text eol=lf
+src/sentinel/web/assets/*.js -diff linguist-generated=true
 
