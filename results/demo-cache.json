@@ -1,0 +1,1594 @@
+{
+  "schema_version": 1,
+  "git_commit": "f34c7f450237dc58b8ce9143e317b25d97f25385",
+  "seed": 2026,
+  "config": {
+    "max_exact_inputs": 12,
+    "sample_count": 16384,
+    "seed": 2026,
+    "top_k": 10,
+    "rarity_bits_ceiling": 8.0,
+    "gain_bits_ceiling": 4.0,
+    "weights": {
+      "rarity": 0.6,
+      "rarity_gain": 0.25,
+      "output_proximity": 0.15
+    }
+  },
+  "recorded_at": "2026-12-12T05:31:48+00:00",
+  "reviews": {
+    "c17": {
+      "circuit": {
+        "id": "c17",
+        "inputs": 5,
+        "outputs": 2,
+        "sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae"
+      },
+      "detection": {
+        "schema_version": 1,
+        "circuit_id": "c17",
+        "gates_examined": 6,
+        "flagged": [
+          {
+            "net": "10",
+            "score": 0.146875,
+            "reasons": [
+              "Minority-state probability 0.25 (exact).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away."
+            ],
+            "features": {
+              "gate_type": "NAND",
+              "probability": {
+                "value": 0.75,
+                "method": "exact",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": 0.74920654296875,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sample_difference": 0.00079345703125,
+              "minority_probability": 0.25,
+              "minority_log10": -0.6020599913279624,
+              "rarity_gain_bits": 1.0,
+              "fan_in": 2,
+              "fan_out": 1,
+              "level": 1,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 2,
+              "cone_size": 2,
+              "shared_cone_fraction": 0.5,
+              "neighbor_gate_counts": {
+                "NAND": 1
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.075,
+              "rarity_gain": 0.0625,
+              "output_proximity": 0.009375
+            }
+          },
+          {
+            "net": "11",
+            "score": 0.14375,
+            "reasons": [
+              "Minority-state probability 0.25 (exact).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 2 gate steps away."
+            ],
+            "features": {
+              "gate_type": "NAND",
+              "probability": {
+                "value": 0.75,
+                "method": "exact",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": 0.749267578125,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sample_difference": 0.000732421875,
+              "minority_probability": 0.25,
+              "minority_log10": -0.6020599913279624,
+              "rarity_gain_bits": 1.0,
+              "fan_in": 2,
+              "fan_out": 2,
+              "level": 1,
+              "distance_to_output": 2,
+              "cone_primary_inputs": 2,
+              "cone_size": 2,
+              "shared_cone_fraction": 0.5,
+              "neighbor_gate_counts": {
+                "NAND": 2
+              },
+              "reachable_outputs": 2,
+              "output_paths": 3,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.075,
+              "rarity_gain": 0.0625,
+              "output_proximity": 0.0062499999999999995
+            }
+          },
+          {
+            "net": "16",
+            "score": 0.03501878900165246,
+            "reasons": [
+              "Minority-state probability 0.375 (exact).",
+              "The nearest primary output is 1 gate step away."
+            ],
+            "features": {
+              "gate_type": "NAND",
+              "probability": {
+                "value": 0.625,
+                "method": "exact",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": 0.62640380859375,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sample_difference": 0.00140380859375,
+              "minority_probability": 0.375,
+              "minority_log10": -0.42596873227228116,
+              "rarity_gain_bits": 0.0,
+              "fan_in": 2,
+              "fan_out": 2,
+              "level": 2,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 3,
+              "cone_size": 4,
+              "shared_cone_fraction": 0.5,
+              "neighbor_gate_counts": {
+                "NAND": 3
+              },
+              "reachable_outputs": 2,
+              "output_paths": 2,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.031127812445913294,
+              "rarity_gain": 0.0,
+              "output_proximity": 0.0038909765557391617
+            }
+          },
+          {
+            "net": "19",
+            "score": 0.03501878900165246,
+            "reasons": [
+              "Minority-state probability 0.375 (exact).",
+              "The nearest primary output is 1 gate step away."
+            ],
+            "features": {
+              "gate_type": "NAND",
+              "probability": {
+                "value": 0.625,
+                "method": "exact",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": 0.623779296875,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sample_difference": 0.001220703125,
+              "minority_probability": 0.375,
+              "minority_log10": -0.42596873227228116,
+              "rarity_gain_bits": 0.0,
+              "fan_in": 2,
+              "fan_out": 1,
+              "level": 2,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 3,
+              "cone_size": 4,
+              "shared_cone_fraction": 0.5,
+              "neighbor_gate_counts": {
+                "NAND": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.031127812445913294,
+              "rarity_gain": 0.0,
+              "output_proximity": 0.0038909765557391617
+            }
+          },
+          {
+            "net": "22",
+            "score": 0.01806047605709961,
+            "reasons": [
+              "Minority-state probability 0.4375 (exact).",
+              "The gate drives a primary output."
+            ],
+            "features": {
+              "gate_type": "NAND",
+              "probability": {
+                "value": 0.5625,
+                "method": "exact",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": 0.56317138671875,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sample_difference": 0.00067138671875,
+              "minority_probability": 0.4375,
+              "minority_log10": -0.3590219426416679,
+              "rarity_gain_bits": 0.0,
+              "fan_in": 2,
+              "fan_out": 0,
+              "level": 3,
+              "distance_to_output": 0,
+              "cone_primary_inputs": 4,
+              "cone_size": 7,
+              "shared_cone_fraction": 0.2857142857142857,
+              "neighbor_gate_counts": {
+                "NAND": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": false
+            },
+            "contributions": {
+              "rarity": 0.014448380845679686,
+              "rarity_gain": 0.0,
+              "output_proximity": 0.0036120952114199216
+            }
+          },
+          {
+            "net": "23",
+            "score": 0.01806047605709961,
+            "reasons": [
+              "Minority-state probability 0.4375 (exact).",
+              "The gate drives a primary output."
+            ],
+            "features": {
+              "gate_type": "NAND",
+              "probability": {
+                "value": 0.5625,
+                "method": "exact",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": 0.56011962890625,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sample_difference": 0.00238037109375,
+              "minority_probability": 0.4375,
+              "minority_log10": -0.3590219426416679,
+              "rarity_gain_bits": 0.0,
+              "fan_in": 2,
+              "fan_out": 0,
+              "level": 3,
+              "distance_to_output": 0,
+              "cone_primary_inputs": 4,
+              "cone_size": 7,
+              "shared_cone_fraction": 0.2857142857142857,
+              "neighbor_gate_counts": {
+                "NAND": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": false
+            },
+            "contributions": {
+              "rarity": 0.014448380845679686,
+              "rarity_gain": 0.0,
+              "output_proximity": 0.0036120952114199216
+            }
+          }
+        ],
+        "regions": [
+          {
+            "nets": [
+              "10",
+              "11",
+              "16",
+              "19",
+              "22",
+              "23"
+            ],
+            "edges": [
+              {
+                "source": "10",
+                "target": "22"
+              },
+              {
+                "source": "11",
+                "target": "16"
+              },
+              {
+                "source": "11",
+                "target": "19"
+              },
+              {
+                "source": "16",
+                "target": "22"
+              },
+              {
+                "source": "16",
+                "target": "23"
+              },
+              {
+                "source": "19",
+                "target": "23"
+              }
+            ]
+          }
+        ],
+        "model_info": {
+          "method": "rules",
+          "config": {
+            "max_exact_inputs": 12,
+            "sample_count": 16384,
+            "seed": 2026,
+            "top_k": 10,
+            "rarity_bits_ceiling": 8.0,
+            "gain_bits_ceiling": 4.0,
+            "weights": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.15
+            }
+          },
+          "fitted": false
+        },
+        "probability_methods": {
+          "exact": 6,
+          "propagated": 0,
+          "sampled": 6
+        }
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "1",
+            "kind": "input",
+            "gate_type": "INPUT"
+          },
+          {
+            "id": "2",
+            "kind": "input",
+            "gate_type": "INPUT"
+          },
+          {
+            "id": "3",
+            "kind": "input",
+            "gate_type": "INPUT"
+          },
+          {
+            "id": "6",
+            "kind": "input",
+            "gate_type": "INPUT"
+          },
+          {
+            "id": "7",
+            "kind": "input",
+            "gate_type": "INPUT"
+          },
+          {
+            "id": "10",
+            "kind": "flagged",
+            "gate_type": "NAND"
+          },
+          {
+            "id": "11",
+            "kind": "flagged",
+            "gate_type": "NAND"
+          },
+          {
+            "id": "16",
+            "kind": "flagged",
+            "gate_type": "NAND"
+          },
+          {
+            "id": "19",
+            "kind": "flagged",
+            "gate_type": "NAND"
+          },
+          {
+            "id": "22",
+            "kind": "flagged",
+            "gate_type": "NAND"
+          },
+          {
+            "id": "23",
+            "kind": "flagged",
+            "gate_type": "NAND"
+          }
+        ],
+        "edges": [
+          {
+            "source": "1",
+            "target": "10"
+          },
+          {
+            "source": "2",
+            "target": "16"
+          },
+          {
+            "source": "3",
+            "target": "10"
+          },
+          {
+            "source": "3",
+            "target": "11"
+          },
+          {
+            "source": "6",
+            "target": "11"
+          },
+          {
+            "source": "7",
+            "target": "19"
+          },
+          {
+            "source": "10",
+            "target": "22"
+          },
+          {
+            "source": "11",
+            "target": "16"
+          },
+          {
+            "source": "11",
+            "target": "19"
+          },
+          {
+            "source": "16",
+            "target": "22"
+          },
+          {
+            "source": "16",
+            "target": "23"
+          },
+          {
+            "source": "19",
+            "target": "23"
+          }
+        ],
+        "omitted_neighbors": 0
+      },
+      "evidence": {
+        "schema_version": 1,
+        "circuit_id": "c17",
+        "mode": "explicit_vectors",
+        "summary": {
+          "passed": 4,
+          "output_mismatch": 0,
+          "observed": 0,
+          "simulator_disagreement": 0
+        },
+        "cases": [
+          {
+            "case_id": "all-zero-inputs",
+            "inputs": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "6": 0,
+              "7": 0
+            },
+            "expected_outputs": {
+              "22": 0,
+              "23": 0
+            },
+            "status": "passed",
+            "scalar_outputs": {
+              "22": 0,
+              "23": 0
+            },
+            "packed_outputs": {
+              "22": 0,
+              "23": 0
+            },
+            "mismatched_outputs": [],
+            "simulator_disagreements": []
+          },
+          {
+            "case_id": "first-output-high",
+            "inputs": {
+              "1": 1,
+              "2": 0,
+              "3": 1,
+              "6": 0,
+              "7": 0
+            },
+            "expected_outputs": {
+              "22": 1,
+              "23": 0
+            },
+            "status": "passed",
+            "scalar_outputs": {
+              "22": 1,
+              "23": 0
+            },
+            "packed_outputs": {
+              "22": 1,
+              "23": 0
+            },
+            "mismatched_outputs": [],
+            "simulator_disagreements": []
+          },
+          {
+            "case_id": "second-output-high",
+            "inputs": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "6": 0,
+              "7": 1
+            },
+            "expected_outputs": {
+              "22": 0,
+              "23": 1
+            },
+            "status": "passed",
+            "scalar_outputs": {
+              "22": 0,
+              "23": 1
+            },
+            "packed_outputs": {
+              "22": 0,
+              "23": 1
+            },
+            "mismatched_outputs": [],
+            "simulator_disagreements": []
+          },
+          {
+            "case_id": "both-outputs-high",
+            "inputs": {
+              "1": 0,
+              "2": 1,
+              "3": 0,
+              "6": 0,
+              "7": 0
+            },
+            "expected_outputs": {
+              "22": 1,
+              "23": 1
+            },
+            "status": "passed",
+            "scalar_outputs": {
+              "22": 1,
+              "23": 1
+            },
+            "packed_outputs": {
+              "22": 1,
+              "23": 1
+            },
+            "mismatched_outputs": [],
+            "simulator_disagreements": []
+          }
+        ]
+      }
+    },
+    "c7552": {
+      "circuit": {
+        "id": "c7552",
+        "inputs": 207,
+        "outputs": 108,
+        "sha256": "03b24e7d60d9035b73dff439fec40e32ea9e557604bc0e11008399c9e4768c51"
+      },
+      "detection": {
+        "schema_version": 1,
+        "circuit_id": "c7552",
+        "gates_examined": 3512,
+        "flagged": [
+          {
+            "net": "10013",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 6.7498e-07 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 6.749831557218582e-07,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 6.749831557218582e-07,
+              "minority_log10": -6.170707064899828,
+              "rarity_gain_bits": 9.781730567517137,
+              "fan_in": 3,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 66,
+              "cone_size": 376,
+              "shared_cone_fraction": 0.3829787234042553,
+              "neighbor_gate_counts": {
+                "AND": 2,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10014",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 4.0434e-10 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 4.043412225985938e-10,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 4.043412225985938e-10,
+              "minority_log10": -9.393251980074995,
+              "rarity_gain_bits": 20.486793058273932,
+              "fan_in": 4,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 93,
+              "cone_size": 516,
+              "shared_cone_fraction": 0.3875968992248062,
+              "neighbor_gate_counts": {
+                "AND": 3,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10015",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 4.2557e-13 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 4.255699120083298e-13,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 4.255699120083298e-13,
+              "minority_log10": -12.371029084450475,
+              "rarity_gain_bits": 30.37875448161118,
+              "fan_in": 5,
+              "fan_out": 1,
+              "level": 14,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 94,
+              "cone_size": 506,
+              "shared_cone_fraction": 0.383399209486166,
+              "neighbor_gate_counts": {
+                "AND": 4,
+                "OR": 1
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10016",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 5.3651e-07 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 5.365089590970459e-07,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 5.365089590970459e-07,
+              "minority_log10": -6.2704230214074,
+              "rarity_gain_bits": 9.973596354856097,
+              "fan_in": 3,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 88,
+              "cone_size": 482,
+              "shared_cone_fraction": 0.3257261410788382,
+              "neighbor_gate_counts": {
+                "AND": 2,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10017",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 2.7893e-10 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 2.7892842487479836e-10,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 2.7892842487479836e-10,
+              "minority_log10": -9.554507225650621,
+              "rarity_gain_bits": 20.83005000986267,
+              "fan_in": 4,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 123,
+              "cone_size": 653,
+              "shared_cone_fraction": 0.327718223583461,
+              "neighbor_gate_counts": {
+                "AND": 3,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10018",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 5.3651e-07 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 5.365089590970459e-07,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 5.365089590970459e-07,
+              "minority_log10": -6.2704230214074,
+              "rarity_gain_bits": 9.973596354856097,
+              "fan_in": 3,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 88,
+              "cone_size": 482,
+              "shared_cone_fraction": 0.3257261410788382,
+              "neighbor_gate_counts": {
+                "AND": 2,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10019",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 2.7893e-10 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 2.7892842487479836e-10,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 2.7892842487479836e-10,
+              "minority_log10": -9.554507225650621,
+              "rarity_gain_bits": 20.83005000986267,
+              "fan_in": 4,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 123,
+              "cone_size": 653,
+              "shared_cone_fraction": 0.327718223583461,
+              "neighbor_gate_counts": {
+                "AND": 3,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10020",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 6.7498e-07 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 6.749831557218582e-07,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 6.749831557218582e-07,
+              "minority_log10": -6.170707064899828,
+              "rarity_gain_bits": 9.781730567517137,
+              "fan_in": 3,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 66,
+              "cone_size": 376,
+              "shared_cone_fraction": 0.3829787234042553,
+              "neighbor_gate_counts": {
+                "AND": 2,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10021",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 4.0434e-10 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 4.043412225985938e-10,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 4.043412225985938e-10,
+              "minority_log10": -9.393251980074995,
+              "rarity_gain_bits": 20.486793058273932,
+              "fan_in": 4,
+              "fan_out": 1,
+              "level": 15,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 93,
+              "cone_size": 516,
+              "shared_cone_fraction": 0.3875968992248062,
+              "neighbor_gate_counts": {
+                "AND": 3,
+                "OR": 2
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          },
+          {
+            "net": "10022",
+            "score": 0.9249999999999999,
+            "reasons": [
+              "Minority-state probability 4.2557e-13 (propagated).",
+              "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+              "The nearest primary output is 1 gate step away.",
+              "The sample did not observe logic 1 across 16384 draws."
+            ],
+            "features": {
+              "gate_type": "AND",
+              "probability": {
+                "value": 4.255699120083298e-13,
+                "method": "propagated",
+                "n_samples": null,
+                "zero_hits": false,
+                "unobserved_value": null
+              },
+              "sampled_probability": {
+                "value": null,
+                "method": "sampled",
+                "n_samples": 16384,
+                "zero_hits": true,
+                "unobserved_value": 1
+              },
+              "sample_difference": null,
+              "minority_probability": 4.255699120083298e-13,
+              "minority_log10": -12.371029084450475,
+              "rarity_gain_bits": 30.37875448161118,
+              "fan_in": 5,
+              "fan_out": 1,
+              "level": 14,
+              "distance_to_output": 1,
+              "cone_primary_inputs": 94,
+              "cone_size": 506,
+              "shared_cone_fraction": 0.383399209486166,
+              "neighbor_gate_counts": {
+                "AND": 4,
+                "OR": 1
+              },
+              "reachable_outputs": 1,
+              "output_paths": 1,
+              "output_paths_capped": false,
+              "all_paths_via_parity": false,
+              "all_paths_via_and_or": true
+            },
+            "contributions": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.075
+            }
+          }
+        ],
+        "regions": [
+          {
+            "nets": [
+              "10013"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10014"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10015"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10016"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10017"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10018"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10019"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10020"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10021"
+            ],
+            "edges": []
+          },
+          {
+            "nets": [
+              "10022"
+            ],
+            "edges": []
+          }
+        ],
+        "model_info": {
+          "method": "rules",
+          "config": {
+            "max_exact_inputs": 12,
+            "sample_count": 16384,
+            "seed": 2026,
+            "top_k": 10,
+            "rarity_bits_ceiling": 8.0,
+            "gain_bits_ceiling": 4.0,
+            "weights": {
+              "rarity": 0.6,
+              "rarity_gain": 0.25,
+              "output_proximity": 0.15
+            }
+          },
+          "fitted": false
+        },
+        "probability_methods": {
+          "exact": 2736,
+          "propagated": 776,
+          "sampled": 3512
+        }
+      },
+      "graph": {
+        "nodes": [
+          {
+            "id": "367",
+            "kind": "input",
+            "gate_type": "INPUT"
+          },
+          {
+            "id": "8298",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "8307",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "8262",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "8269",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "8421",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "8394",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "9344",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "9385",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "9332",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "9754",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "9775",
+            "kind": "context",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10015",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10022",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "9758",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "9779",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "9791",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "9809",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "9786",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "9820",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "10014",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10021",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10013",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10020",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10016",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10018",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10017",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10019",
+            "kind": "flagged",
+            "gate_type": "AND"
+          },
+          {
+            "id": "10101",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "10104",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "10102",
+            "kind": "context",
+            "gate_type": "OR"
+          },
+          {
+            "id": "10103",
+            "kind": "context",
+            "gate_type": "OR"
+          }
+        ],
+        "edges": [
+          {
+            "source": "367",
+            "target": "10015"
+          },
+          {
+            "source": "367",
+            "target": "10022"
+          },
+          {
+            "source": "8298",
+            "target": "10020"
+          },
+          {
+            "source": "8298",
+            "target": "10021"
+          },
+          {
+            "source": "8298",
+            "target": "10022"
+          },
+          {
+            "source": "8307",
+            "target": "10013"
+          },
+          {
+            "source": "8307",
+            "target": "10014"
+          },
+          {
+            "source": "8307",
+            "target": "10015"
+          },
+          {
+            "source": "8262",
+            "target": "10020"
+          },
+          {
+            "source": "8262",
+            "target": "10021"
+          },
+          {
+            "source": "8262",
+            "target": "10022"
+          },
+          {
+            "source": "8269",
+            "target": "10013"
+          },
+          {
+            "source": "8269",
+            "target": "10014"
+          },
+          {
+            "source": "8269",
+            "target": "10015"
+          },
+          {
+            "source": "8421",
+            "target": "10016"
+          },
+          {
+            "source": "8421",
+            "target": "10017"
+          },
+          {
+            "source": "8421",
+            "target": "10018"
+          },
+          {
+            "source": "8421",
+            "target": "10019"
+          },
+          {
+            "source": "8394",
+            "target": "10016"
+          },
+          {
+            "source": "8394",
+            "target": "10017"
+          },
+          {
+            "source": "8394",
+            "target": "10018"
+          },
+          {
+            "source": "8394",
+            "target": "10019"
+          },
+          {
+            "source": "9344",
+            "target": "10014"
+          },
+          {
+            "source": "9344",
+            "target": "10015"
+          },
+          {
+            "source": "9385",
+            "target": "10021"
+          },
+          {
+            "source": "9385",
+            "target": "10022"
+          },
+          {
+            "source": "9332",
+            "target": "10017"
+          },
+          {
+            "source": "9332",
+            "target": "10019"
+          },
+          {
+            "source": "9754",
+            "target": "10015"
+          },
+          {
+            "source": "9775",
+            "target": "10022"
+          },
+          {
+            "source": "10015",
+            "target": "10101"
+          },
+          {
+            "source": "10022",
+            "target": "10104"
+          },
+          {
+            "source": "9758",
+            "target": "10014"
+          },
+          {
+            "source": "9779",
+            "target": "10021"
+          },
+          {
+            "source": "9791",
+            "target": "10013"
+          },
+          {
+            "source": "9809",
+            "target": "10020"
+          },
+          {
+            "source": "9786",
+            "target": "10016"
+          },
+          {
+            "source": "9786",
+            "target": "10018"
+          },
+          {
+            "source": "9820",
+            "target": "10017"
+          },
+          {
+            "source": "9820",
+            "target": "10019"
+          },
+          {
+            "source": "10014",
+            "target": "10101"
+          },
+          {
+            "source": "10021",
+            "target": "10104"
+          },
+          {
+            "source": "10013",
+            "target": "10101"
+          },
+          {
+            "source": "10020",
+            "target": "10104"
+          },
+          {
+            "source": "10016",
+            "target": "10102"
+          },
+          {
+            "source": "10018",
+            "target": "10103"
+          },
+          {
+            "source": "10017",
+            "target": "10102"
+          },
+          {
+            "source": "10019",
+            "target": "10103"
+          }
+        ],
+        "omitted_neighbors": 0
+      },
+      "evidence": null
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL · c17</title><style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f4f6f4;color:#152824}
+body{max-width:1050px;margin:0 auto;padding:40px 24px 64px}header{border-bottom:2px solid #8faaa4;padding-bottom:18px}
+h1{font-size:clamp(2rem,6vw,3.3rem);margin:.25em 0}h2{margin-top:1.8em}p{line-height:1.55}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{text-align:left;padding:12px;border-bottom:1px solid #c9d7d3}
+th{background:#e3ede9}code{font-size:.95em}.scroll{overflow:auto}.muted{color:#526864}
+</style><body>
+<header><div class="muted">SENTINEL · Offline report</div><h1>c17 circuit review</h1>
+<p>6 gates screened · 6 gates shortlisted</p></header>
+<h2>Ranked gates</h2><div class="scroll"><table><thead><tr><th>Net</th><th>Score</th><th>Probability method</th><th>Reasons</th></tr></thead>
+<tbody><tr><td>10</td><td>0.1469</td><td>exact</td><td>Minority-state probability 0.25 (exact). The output minority state is rarer than the minority states of inputs with two nonzero estimates. The nearest primary output is 1 gate step away.</td></tr><tr><td>11</td><td>0.1437</td><td>exact</td><td>Minority-state probability 0.25 (exact). The output minority state is rarer than the minority states of inputs with two nonzero estimates. The nearest primary output is 2 gate steps away.</td></tr><tr><td>16</td><td>0.0350</td><td>exact</td><td>Minority-state probability 0.375 (exact). The nearest primary output is 1 gate step away.</td></tr><tr><td>19</td><td>0.0350</td><td>exact</td><td>Minority-state probability 0.375 (exact). The nearest primary output is 1 gate step away.</td></tr><tr><td>22</td><td>0.0181</td><td>exact</td><td>Minority-state probability 0.4375 (exact). The gate drives a primary output.</td></tr><tr><td>23</td><td>0.0181</td><td>exact</td><td>Minority-state probability 0.4375 (exact). The gate drives a primary output.</td></tr></tbody></table></div>
+<h2>Explicit-vector verification</h2><ul><li>all-zero-inputs · passed · 22=0, 23=0</li><li>first-output-high · passed · 22=1, 23=0</li><li>second-output-high · passed · 22=0, 23=1</li><li>both-outputs-high · passed · 22=1, 23=1</li></ul>
+<h2>Clean-benchmark evaluation</h2><p>Rules raised alarms on 2 of 11 clean circuits. The cutoff reached the score ceiling for 9 circuits.</p>
+<h2>Limitations</h2><p>Ranks prioritize review. Estimates assume uniform independent primary inputs. An unobserved sampled state has a rough resolution of 1/N.</p>
+<p>This review covers combinational digital netlists and supplied input vectors. Positive-case detection performance remains unmeasured.</p>
+</body></html>
