@@ -1,0 +1,590 @@
+{
+  "schema_version": 1,
+  "git_commit": "c2cd6ce075b88674b7a9553b9b58b7efc3564085",
+  "seed": 2026,
+  "config": {
+    "method": "rarity",
+    "max_exact_inputs": 12,
+    "sample_count": 16384,
+    "seed": 2026,
+    "top_k": 10,
+    "rarity_bits_ceiling": 8.0,
+    "gain_bits_ceiling": 4.0,
+    "weights": {
+      "rarity": 0.6,
+      "rarity_gain": 0.25,
+      "output_proximity": 0.15
+    }
+  },
+  "detection": {
+    "schema_version": 1,
+    "circuit_id": "c7552",
+    "gates_examined": 3512,
+    "flagged": [
+      {
+        "net": "9734",
+        "score": 0.9999999999994119,
+        "reasons": [
+          "Minority-state probability 2.9403e-13 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 2.940300660008264e-13,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 2.940300660008264e-13,
+          "minority_log10": -12.531608258599295,
+          "rarity_gain_bits": 30.719765572533063,
+          "fan_in": 5,
+          "fan_out": 1,
+          "level": 13,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 124,
+          "cone_size": 643,
+          "shared_cone_fraction": 0.33748055987558323,
+          "neighbor_gate_counts": {
+            "AND": 4,
+            "OR": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999999994119
+        }
+      },
+      {
+        "net": "9735",
+        "score": 0.9999999999994119,
+        "reasons": [
+          "Minority-state probability 2.9403e-13 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 2.940300660008264e-13,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 2.940300660008264e-13,
+          "minority_log10": -12.531608258599295,
+          "rarity_gain_bits": 30.719765572533063,
+          "fan_in": 5,
+          "fan_out": 1,
+          "level": 13,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 124,
+          "cone_size": 643,
+          "shared_cone_fraction": 0.33748055987558323,
+          "neighbor_gate_counts": {
+            "AND": 4,
+            "OR": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999999994119
+        }
+      },
+      {
+        "net": "10015",
+        "score": 0.9999999999991489,
+        "reasons": [
+          "Minority-state probability 4.2557e-13 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 4.255699120083298e-13,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 4.255699120083298e-13,
+          "minority_log10": -12.371029084450475,
+          "rarity_gain_bits": 30.37875448161118,
+          "fan_in": 5,
+          "fan_out": 1,
+          "level": 14,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 94,
+          "cone_size": 506,
+          "shared_cone_fraction": 0.383399209486166,
+          "neighbor_gate_counts": {
+            "AND": 4,
+            "OR": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999999991489
+        }
+      },
+      {
+        "net": "10022",
+        "score": 0.9999999999991489,
+        "reasons": [
+          "Minority-state probability 4.2557e-13 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 4.255699120083298e-13,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 4.255699120083298e-13,
+          "minority_log10": -12.371029084450475,
+          "rarity_gain_bits": 30.37875448161118,
+          "fan_in": 5,
+          "fan_out": 1,
+          "level": 14,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 94,
+          "cone_size": 506,
+          "shared_cone_fraction": 0.383399209486166,
+          "neighbor_gate_counts": {
+            "AND": 4,
+            "OR": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999999991489
+        }
+      },
+      {
+        "net": "9790",
+        "score": 0.9999999998208428,
+        "reasons": [
+          "Minority-state probability 8.9579e-11 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 8.957861498825689e-11,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 8.957861498825689e-11,
+          "minority_log10": -10.047795656644707,
+          "rarity_gain_bits": 22.468718707664834,
+          "fan_in": 4,
+          "fan_out": 1,
+          "level": 13,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 106,
+          "cone_size": 525,
+          "shared_cone_fraction": 0.33904761904761904,
+          "neighbor_gate_counts": {
+            "AND": 3,
+            "OR": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 2,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999998208428
+        }
+      },
+      {
+        "net": "10041",
+        "score": 0.999999999742093,
+        "reasons": [
+          "Minority-state probability 1.2895e-10 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 1.2895350762532098e-10,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 1.2895350762532098e-10,
+          "minority_log10": -9.889566840252657,
+          "rarity_gain_bits": 22.135515336208197,
+          "fan_in": 4,
+          "fan_out": 1,
+          "level": 14,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 80,
+          "cone_size": 409,
+          "shared_cone_fraction": 0.38386308068459657,
+          "neighbor_gate_counts": {
+            "AND": 3,
+            "OR": 1
+          },
+          "reachable_outputs": 2,
+          "output_paths": 14,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.999999999742093
+        }
+      },
+      {
+        "net": "10059",
+        "score": 0.999999999742093,
+        "reasons": [
+          "Minority-state probability 1.2895e-10 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 1.2895350762532098e-10,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 1.2895350762532098e-10,
+          "minority_log10": -9.889566840252657,
+          "rarity_gain_bits": 22.135515336208197,
+          "fan_in": 4,
+          "fan_out": 1,
+          "level": 14,
+          "distance_to_output": 4,
+          "cone_primary_inputs": 80,
+          "cone_size": 409,
+          "shared_cone_fraction": 0.38386308068459657,
+          "neighbor_gate_counts": {
+            "AND": 3,
+            "OR": 1
+          },
+          "reachable_outputs": 10,
+          "output_paths": 20,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.999999999742093
+        }
+      },
+      {
+        "net": "10017",
+        "score": 0.9999999994421431,
+        "reasons": [
+          "Minority-state probability 2.7893e-10 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 2.7892842487479836e-10,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 2.7892842487479836e-10,
+          "minority_log10": -9.554507225650621,
+          "rarity_gain_bits": 20.83005000986267,
+          "fan_in": 4,
+          "fan_out": 1,
+          "level": 15,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 123,
+          "cone_size": 653,
+          "shared_cone_fraction": 0.327718223583461,
+          "neighbor_gate_counts": {
+            "AND": 3,
+            "OR": 2
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999994421431
+        }
+      },
+      {
+        "net": "10019",
+        "score": 0.9999999994421431,
+        "reasons": [
+          "Minority-state probability 2.7893e-10 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 2.7892842487479836e-10,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 2.7892842487479836e-10,
+          "minority_log10": -9.554507225650621,
+          "rarity_gain_bits": 20.83005000986267,
+          "fan_in": 4,
+          "fan_out": 1,
+          "level": 15,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 123,
+          "cone_size": 653,
+          "shared_cone_fraction": 0.327718223583461,
+          "neighbor_gate_counts": {
+            "AND": 3,
+            "OR": 2
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999994421431
+        }
+      },
+      {
+        "net": "10014",
+        "score": 0.9999999991913175,
+        "reasons": [
+          "Minority-state probability 4.0434e-10 (propagated).",
+          "The sample did not observe logic 1 across 16384 draws."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 4.043412225985938e-10,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": null,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": true,
+            "unobserved_value": 1
+          },
+          "sample_difference": null,
+          "minority_probability": 4.043412225985938e-10,
+          "minority_log10": -9.393251980074995,
+          "rarity_gain_bits": 20.486793058273932,
+          "fan_in": 4,
+          "fan_out": 1,
+          "level": 15,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 93,
+          "cone_size": 516,
+          "shared_cone_fraction": 0.3875968992248062,
+          "neighbor_gate_counts": {
+            "AND": 3,
+            "OR": 2
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "rarity": 0.9999999991913175
+        }
+      }
+    ],
+    "regions": [
+      {
+        "nets": [
+          "9734"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "9735"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10015"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10022"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "9790"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10041"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10059"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10017"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10019"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10014"
+        ],
+        "edges": []
+      }
+    ],
+    "model_info": {
+      "method": "rarity",
+      "config": {
+        "max_exact_inputs": 12,
+        "sample_count": 16384,
+        "seed": 2026,
+        "top_k": 10,
+        "rarity_bits_ceiling": 8.0,
+        "gain_bits_ceiling": 4.0,
+        "weights": {
+          "rarity": 0.6,
+          "rarity_gain": 0.25,
+          "output_proximity": 0.15
+        }
+      },
+      "fitted": false
+    },
+    "probability_methods": {
+      "exact": 2736,
+      "propagated": 776,
+      "sampled": 3512
+    }
+  }
+}

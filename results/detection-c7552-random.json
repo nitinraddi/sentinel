@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "git_commit": "c2cd6ce075b88674b7a9553b9b58b7efc3564085",
+  "seed": 2026,
+  "config": {
+    "method": "random",
+    "max_exact_inputs": 12,
+    "sample_count": 16384,
+    "seed": 2026,
+    "top_k": 10,
+    "rarity_bits_ceiling": 8.0,
+    "gain_bits_ceiling": 4.0,
+    "weights": {
+      "rarity": 0.6,
+      "rarity_gain": 0.25,
+      "output_proximity": 0.15
+    }
+  },
+  "detection": {
+    "schema_version": 1,
+    "circuit_id": "c7552",
+    "gates_examined": 3512,
+    "flagged": [
+      {
+        "net": "10039",
+        "score": 0.9996561240104579,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 0.00020452913390324025,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.00103759765625,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.0008330685223467598,
+          "minority_probability": 0.00020452913390324025,
+          "minority_log10": -3.6892448207020085,
+          "rarity_gain_bits": 1.538491422114154,
+          "fan_in": 2,
+          "fan_out": 1,
+          "level": 15,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 52,
+          "cone_size": 279,
+          "shared_cone_fraction": 0.3835125448028674,
+          "neighbor_gate_counts": {
+            "AND": 1,
+            "OR": 2
+          },
+          "reachable_outputs": 2,
+          "output_paths": 14,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9996561240104579
+        }
+      },
+      {
+        "net": "6078",
+        "score": 0.9991557623397644,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "NOT",
+          "probability": {
+            "value": 0.75,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.7508544921875,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.0008544921875,
+          "minority_probability": 0.25,
+          "minority_log10": -0.6020599913279624,
+          "rarity_gain_bits": 0.0,
+          "fan_in": 1,
+          "fan_out": 1,
+          "level": 8,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 4,
+          "cone_size": 13,
+          "shared_cone_fraction": 0.7692307692307693,
+          "neighbor_gate_counts": {
+            "NAND": 1,
+            "NOR": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9991557623397644
+        }
+      },
+      {
+        "net": "3956",
+        "score": 0.999003102237473,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "NOT",
+          "probability": {
+            "value": 0.5,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.5009765625,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.0009765625,
+          "minority_probability": 0.5,
+          "minority_log10": -0.3010299956639812,
+          "rarity_gain_bits": 0.0,
+          "fan_in": 1,
+          "fan_out": 1,
+          "level": 7,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 3,
+          "cone_size": 13,
+          "shared_cone_fraction": 0.5384615384615384,
+          "neighbor_gate_counts": {
+            "NAND": 1,
+            "BUFF": 1
+          },
+          "reachable_outputs": 2,
+          "output_paths": 2,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.999003102237473
+        }
+      },
+      {
+        "net": "9900",
+        "score": 0.9989272185264086,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "NAND",
+          "probability": {
+            "value": 0.8049781745082203,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.74810791015625,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.05687026435197029,
+          "minority_probability": 0.1950218254917797,
+          "minority_log10": -0.7099167826875832,
+          "rarity_gain_bits": 1.3582925054419288,
+          "fan_in": 2,
+          "fan_out": 1,
+          "level": 14,
+          "distance_to_output": 1,
+          "cone_primary_inputs": 14,
+          "cone_size": 78,
+          "shared_cone_fraction": 0.47435897435897434,
+          "neighbor_gate_counts": {
+            "NAND": 1,
+            "OR": 1,
+            "NOT": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 1,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9989272185264086
+        }
+      },
+      {
+        "net": "5948",
+        "score": 0.9989222998234711,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "NAND",
+          "probability": {
+            "value": 0.75,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.751220703125,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.001220703125,
+          "minority_probability": 0.25,
+          "minority_log10": -0.6020599913279624,
+          "rarity_gain_bits": 1.0,
+          "fan_in": 2,
+          "fan_out": 1,
+          "level": 8,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 4,
+          "cone_size": 15,
+          "shared_cone_fraction": 0.7333333333333333,
+          "neighbor_gate_counts": {
+            "NAND": 1,
+            "NOT": 1,
+            "BUFF": 1
+          },
+          "reachable_outputs": 32,
+          "output_paths": 187,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9989222998234711
+        }
+      },
+      {
+        "net": "10749",
+        "score": 0.9988113038503107,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "NAND",
+          "probability": {
+            "value": 0.625,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.6214599609375,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.0035400390625,
+          "minority_probability": 0.375,
+          "minority_log10": -0.42596873227228116,
+          "rarity_gain_bits": 0.0,
+          "fan_in": 2,
+          "fan_out": 1,
+          "level": 21,
+          "distance_to_output": 12,
+          "cone_primary_inputs": 10,
+          "cone_size": 69,
+          "shared_cone_fraction": 0.37681159420289856,
+          "neighbor_gate_counts": {
+            "NAND": 1,
+            "NOT": 1,
+            "BUFF": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 32,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9988113038503107
+        }
+      },
+      {
+        "net": "3646",
+        "score": 0.998287373321497,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "BUFF",
+          "probability": {
+            "value": 0.5,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.49267578125,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.00732421875,
+          "minority_probability": 0.5,
+          "minority_log10": -0.3010299956639812,
+          "rarity_gain_bits": 0.0,
+          "fan_in": 1,
+          "fan_out": 2,
+          "level": 6,
+          "distance_to_output": 5,
+          "cone_primary_inputs": 3,
+          "cone_size": 9,
+          "shared_cone_fraction": 0.6666666666666666,
+          "neighbor_gate_counts": {
+            "NAND": 1,
+            "OR": 1,
+            "NOT": 1
+          },
+          "reachable_outputs": 17,
+          "output_paths": 336,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.998287373321497
+        }
+      },
+      {
+        "net": "2432",
+        "score": 0.9981663157553474,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "AND",
+          "probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.25421142578125,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.00421142578125,
+          "minority_probability": 0.25,
+          "minority_log10": -0.6020599913279624,
+          "rarity_gain_bits": 1.0,
+          "fan_in": 2,
+          "fan_out": 1,
+          "level": 4,
+          "distance_to_output": 8,
+          "cone_primary_inputs": 2,
+          "cone_size": 5,
+          "shared_cone_fraction": 0.8,
+          "neighbor_gate_counts": {
+            "OR": 1,
+            "NOT": 1
+          },
+          "reachable_outputs": 5,
+          "output_paths": 84,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9981663157553474
+        }
+      },
+      {
+        "net": "2257",
+        "score": 0.9980370294358495,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "NAND",
+          "probability": {
+            "value": 0.5,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.4990234375,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.0009765625,
+          "minority_probability": 0.5,
+          "minority_log10": -0.3010299956639812,
+          "rarity_gain_bits": 0.0,
+          "fan_in": 2,
+          "fan_out": 9,
+          "level": 5,
+          "distance_to_output": 4,
+          "cone_primary_inputs": 3,
+          "cone_size": 11,
+          "shared_cone_fraction": 0.45454545454545453,
+          "neighbor_gate_counts": {
+            "AND": 7,
+            "NAND": 2,
+            "BUFF": 2
+          },
+          "reachable_outputs": 3,
+          "output_paths": 313,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9980370294358495
+        }
+      },
+      {
+        "net": "7506",
+        "score": 0.9979398197251359,
+        "reasons": [
+          "Seeded random order for baseline comparison."
+        ],
+        "features": {
+          "gate_type": "BUFF",
+          "probability": {
+            "value": 0.5,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sampled_probability": {
+            "value": 0.50213623046875,
+            "method": "sampled",
+            "n_samples": 16384,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "sample_difference": 0.00213623046875,
+          "minority_probability": 0.5,
+          "minority_log10": -0.3010299956639812,
+          "rarity_gain_bits": 0.0,
+          "fan_in": 1,
+          "fan_out": 2,
+          "level": 10,
+          "distance_to_output": 13,
+          "cone_primary_inputs": 4,
+          "cone_size": 18,
+          "shared_cone_fraction": 0.5,
+          "neighbor_gate_counts": {
+            "NAND": 2,
+            "NOT": 1
+          },
+          "reachable_outputs": 1,
+          "output_paths": 32,
+          "output_paths_capped": false,
+          "all_paths_via_parity": false,
+          "all_paths_via_and_or": true
+        },
+        "contributions": {
+          "random": 0.9979398197251359
+        }
+      }
+    ],
+    "regions": [
+      {
+        "nets": [
+          "10039"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "6078"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "3956"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "9900"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "5948"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "10749"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "3646"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "2432"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "2257"
+        ],
+        "edges": []
+      },
+      {
+        "nets": [
+          "7506"
+        ],
+        "edges": []
+      }
+    ],
+    "model_info": {
+      "method": "random",
+      "config": {
+        "max_exact_inputs": 12,
+        "sample_count": 16384,
+        "seed": 2026,
+        "top_k": 10,
+        "rarity_bits_ceiling": 8.0,
+        "gain_bits_ceiling": 4.0,
+        "weights": {
+          "rarity": 0.6,
+          "rarity_gain": 0.25,
+          "output_proximity": 0.15
+        }
+      },
+      "fitted": false
+    },
+    "probability_methods": {
+      "exact": 2736,
+      "propagated": 776,
+      "sampled": 3512
+    }
+  }
+}
