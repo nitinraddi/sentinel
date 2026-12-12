@@ -50,6 +50,8 @@ python -m sentinel.cli eval --all
 
 This regenerates the [evaluation report](results/REPORT.md) and [alarm chart](results/clean-false-alarms.svg). The [evaluation notes](docs/EVALUATION.md) explain the held-out folds, threshold, and bootstrap intervals.
 
+Run `sentinel profile` for the [clean-circuit scalability measurements](results/scalability.json) and [chart](results/scalability.svg). The [profiling notes](docs/modules/scalability.md) define what is timed and what the memory values include.
+
 ## Check primary outputs against expected values
 
 ```text

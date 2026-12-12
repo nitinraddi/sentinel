@@ -11,6 +11,7 @@ from .detect import analyse
 from .eval.dataset import build_dataset
 from .eval.evaluation import evaluate
 from .eval.report import write_evaluation
+from .eval.scalability import profile_suite, write_profile
 from .netlist import NetlistGraph, load_bench, parse_bench
 from .runs import run_metadata, write_json
 from .schemas import (
@@ -74,6 +75,16 @@ def run_evaluation(args: argparse.Namespace) -> None:
     )
     write_evaluation(args.output_dir, report)
     print(f"Evaluated {len(report['cases'])} circuits in {len(report['folds'])} folds. Wrote {args.output_dir / 'REPORT.md'}.")
+
+
+def run_profile(args: argparse.Namespace) -> None:
+    """Measure the clean suite and publish the timings and chart."""
+    report = profile_suite(
+        load_detector_config(args.config), data_dir=args.data_dir, circuit_names=tuple(args.circuit),
+        vector_count=args.vectors, repeats=args.repeats,
+    )
+    write_profile(args.output_dir, report)
+    print(f"Measured {len(report['circuits'])} clean circuits. Wrote {args.output_dir / 'scalability.json'}.")
 
 
 def run_verification(args: argparse.Namespace) -> int:
@@ -173,6 +184,13 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument("--alarm-target", type=float, default=.2, help="maximum observed training group alarm fraction")
     evaluation.add_argument("--bootstrap", type=int, default=2000, help="number of bootstrap draws")
     evaluation.add_argument("--output-dir", type=Path, default=Path("results"))
+    profile = commands.add_parser("profile", help="measure scaling on clean benchmark circuits")
+    profile.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    profile.add_argument("--circuit", action="append", default=[], help="clean benchmark name; repeat to choose a subset")
+    profile.add_argument("--config", type=Path, help="JSON detector settings")
+    profile.add_argument("--vectors", type=int, default=16384, help="fixed packed and sampled vector count")
+    profile.add_argument("--repeats", type=int, default=3, help="wall-time measurements per workload")
+    profile.add_argument("--output-dir", type=Path, default=Path("results"))
     schemas = commands.add_parser("schemas", help="export versioned JSON schemas")
     schemas.add_argument("--output-dir", type=Path, default=Path("docs/schemas"))
     analysis = commands.add_parser("analyse", aliases=["analyze"], help="rank gates for passive review")
@@ -206,6 +224,8 @@ def main(argv: list[str] | None = None) -> int:
             run_dataset(args)
         if args.command == "eval":
             run_evaluation(args)
+        if args.command == "profile":
+            run_profile(args)
         if args.command == "sim":
             run_simulation(args)
         if args.command in {"analyse", "analyze"}:

@@ -36,3 +36,9 @@
 
 - Used explicit primary-input vectors and optional expected primary outputs for functional checks. Evidence records the exact file fingerprints and both simulators’ outputs. An observed vector and a passing assertion have separate statuses.
 - Report a disagreement between simulators before interpreting assertions. Preserve both output maps so the team can debug the mismatch. Each verifier invocation works from the selected circuit and supplied suite.
+
+## Follow-up
+
+- Kept the evaluations restricted to verified sources. HT-Pred’s public CSV provides circuit-level observations, so it was excluded from localization metrics. The [data review](PHASE_REPORTS/followup-data.md) records the gate-level information still needed.
+- Skipped automated activation search and internal signal forcing. Structural output reachability is already part of detector features, and the verifier checks supplied primary-input vectors.
+- Profiled timing and allocator-tracked peak memory in separate passes on the same clean workload to avoid mixing tracing overhead with elapsed time.
