@@ -1,0 +1,18 @@
+{
+  "source_index": "https://sportlab.usc.edu/~msabrishami/benchmarks.html",
+  "source_base": "https://sportlab.usc.edu/~msabrishami/files/bench/",
+  "published_counts": "https://s2.smu.edu/~mitch/class/8389/assgnmt1/bench/iscas85_format.pdf#page=1",
+  "circuits": {
+    "c17": {"inputs": 5, "outputs": 2, "published_gates": 6},
+    "c432": {"inputs": 36, "outputs": 7, "published_gates": 160},
+    "c499": {"inputs": 41, "outputs": 32, "published_gates": 202, "equivalence_group": "c499-c1355"},
+    "c880": {"inputs": 60, "outputs": 26, "published_gates": 383},
+    "c1355": {"inputs": 41, "outputs": 32, "published_gates": 546, "equivalence_group": "c499-c1355"},
+    "c1908": {"inputs": 33, "outputs": 25, "published_gates": 880},
+    "c2670": {"inputs": 233, "outputs": 140, "published_gates": 1193},
+    "c3540": {"inputs": 50, "outputs": 22, "published_gates": 1669},
+    "c5315": {"inputs": 178, "outputs": 123, "published_gates": 2307},
+    "c6288": {"inputs": 32, "outputs": 32, "published_gates": 2406, "source_variant_gates": 2416},
+    "c7552": {"inputs": 207, "outputs": 108, "published_gates": 3512}
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$defs": {
+    "Gate": {
+      "additionalProperties": false,
+      "properties": {
+        "out": {
+          "title": "Out",
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/GateType"
+        },
+        "in": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "In",
+          "type": "array"
+        }
+      },
+      "required": [
+        "out",
+        "type",
+        "in"
+      ],
+      "title": "Gate",
+      "type": "object"
+    },
+    "GateType": {
+      "enum": [
+        "AND",
+        "NAND",
+        "OR",
+        "NOR",
+        "XOR",
+        "XNOR",
+        "NOT",
+        "BUFF"
+      ],
+      "title": "GateType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "inputs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Inputs",
+      "type": "array"
+    },
+    "outputs": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Outputs",
+      "type": "array"
+    },
+    "gates": {
+      "items": {
+        "$ref": "#/$defs/Gate"
+      },
+      "title": "Gates",
+      "type": "array"
+    }
+  },
+  "required": [
+    "name",
+    "inputs",
+    "outputs",
+    "gates"
+  ],
+  "title": "Circuit",
+  "type": "object"
+}

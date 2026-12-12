@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "git_commit": null,
+  "seed": null,
+  "config": {
+    "data_dir": "data/iscas85"
+  },
+  "source_index": "https://sportlab.usc.edu/~msabrishami/benchmarks.html",
+  "published_counts": "https://s2.smu.edu/~mitch/class/8389/assgnmt1/bench/iscas85_format.pdf#page=1",
+  "c17_round_trip": true,
+  "circuits": {
+    "c17": {
+      "inputs": 5,
+      "outputs": 2,
+      "gates": 6,
+      "published_gates": 6,
+      "equivalence_group": "c17",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c17.bench",
+      "sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae"
+    },
+    "c432": {
+      "inputs": 36,
+      "outputs": 7,
+      "gates": 160,
+      "published_gates": 160,
+      "equivalence_group": "c432",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c432.bench",
+      "sha256": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1"
+    },
+    "c499": {
+      "inputs": 41,
+      "outputs": 32,
+      "gates": 202,
+      "published_gates": 202,
+      "equivalence_group": "c499-c1355",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c499.bench",
+      "sha256": "76d9c8584add3643b24b8cfd52fc0fce693487577d9576970b1a9ee29868be5c"
+    },
+    "c880": {
+      "inputs": 60,
+      "outputs": 26,
+      "gates": 383,
+      "published_gates": 383,
+      "equivalence_group": "c880",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c880.bench",
+      "sha256": "df84f82bdbff1d08d6c05025e3c1dd2c7fb3d39fb1d3030d639b7a5cedf10b0d"
+    },
+    "c1355": {
+      "inputs": 41,
+      "outputs": 32,
+      "gates": 546,
+      "published_gates": 546,
+      "equivalence_group": "c499-c1355",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c1355.bench",
+      "sha256": "5bc0dcff362d03133d34102be5cf0364adbefb746688caaa4b7e325b430476c5"
+    },
+    "c1908": {
+      "inputs": 33,
+      "outputs": 25,
+      "gates": 880,
+      "published_gates": 880,
+      "equivalence_group": "c1908",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c1908.bench",
+      "sha256": "bed261c599a9a50e3a585386d47f6a82a67556ffa87745b0e941cca4c6ddf52e"
+    },
+    "c2670": {
+      "inputs": 233,
+      "outputs": 140,
+      "gates": 1193,
+      "published_gates": 1193,
+      "equivalence_group": "c2670",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c2670.bench",
+      "sha256": "f720fe65dde4dd4e925cd3e9919a74e920ab048766b727ccdda677753f3f7b57"
+    },
+    "c3540": {
+      "inputs": 50,
+      "outputs": 22,
+      "gates": 1669,
+      "published_gates": 1669,
+      "equivalence_group": "c3540",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c3540.bench",
+      "sha256": "71782f76fdb9cff469dcc55542b225208dc4d8490b24de33a337844c67bbc9e0"
+    },
+    "c5315": {
+      "inputs": 178,
+      "outputs": 123,
+      "gates": 2307,
+      "published_gates": 2307,
+      "equivalence_group": "c5315",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c5315.bench",
+      "sha256": "9fae6a614d7f46adc64a4c8bd5beae989b80c71f2676c0ce87c10413a705d7ba"
+    },
+    "c6288": {
+      "inputs": 32,
+      "outputs": 32,
+      "gates": 2416,
+      "published_gates": 2406,
+      "equivalence_group": "c6288",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c6288.bench",
+      "sha256": "f6dbbe3e50c13d5b271b0c8e3b1c39a0d0bf5430f7080965548ae556f0982d53"
+    },
+    "c7552": {
+      "inputs": 207,
+      "outputs": 108,
+      "gates": 3512,
+      "published_gates": 3512,
+      "equivalence_group": "c7552",
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c7552.bench",
+      "sha256": "03b24e7d60d9035b73dff439fec40e32ea9e557604bc0e11008399c9e4768c51"
+    }
+  }
+}
