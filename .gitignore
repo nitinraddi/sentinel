@@ -8,4 +8,7 @@ pytest-cache-files-*/
 build/
 dist/
 node_modules/
-
+.pytest-tmp/
+docs/reference/
+data/iscas85/*.bench
+data/synthetic-eval/*.bench

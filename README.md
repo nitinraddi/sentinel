@@ -8,11 +8,14 @@ Run these commands from the project root with Python 3.11 or newer.
 
 ```text
 python -m pip install -e ".[dev,eval,demo]"
+python -m sentinel.prepare
 python -m pytest -q
 python -m sentinel.cli benchmarks
 ```
 
-`sentinel benchmarks` validates the bundled source netlists, checks c17 round-trip serialization, and writes the [benchmark audit](results/benchmarks.json) and [source checksums](data/iscas85/SOURCES.md). The Makefile offers `make test` and `make benchmarks` on machines with GNU Make.
+Run `python -m sentinel.prepare` once with network access to download missing USC netlists and reconstruct the fixed fixtures locally. Existing files must match the pinned hashes. The checkout includes the catalog and saved results for offline replay.
+
+`sentinel benchmarks` validates the local source netlists, checks c17 round-trip serialization, and writes the [benchmark audit](results/benchmarks.json) and [source checksums](data/iscas85/SOURCES.md). The Makefile offers `make test` and `make benchmarks` on machines with GNU Make.
 
 ## Simulate a circuit
 
@@ -22,7 +25,7 @@ sentinel sim c17
 sentinel sim c7552 --sampled 1000000 --summary
 ```
 
-The simulation CLI accepts bundled circuit names and local `.bench` paths. See the [simulation module](docs/modules/sim.md) for the input model, probability methods, and interpretation of zero hits.
+The simulation CLI accepts catalog circuit names and local `.bench` paths. See the [simulation module](docs/modules/sim.md) for the input model, probability methods, and interpretation of zero hits.
 
 ## Prepare an evaluation dataset
 
