@@ -17,7 +17,11 @@ def run_metadata(*, seed: int | None, config: dict) -> dict:
 
 def write_json(path: Path, payload: dict) -> None:
     """Replace a report only after its complete JSON has been written."""
-    document = json.dumps(payload, indent=2, allow_nan=False) + "\n"
+    write_text(path, json.dumps(payload, indent=2, allow_nan=False) + "\n")
+
+
+def write_text(path: Path, document: str) -> None:
+    """Write a complete UTF-8 file before replacing the previous version."""
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary_path = None
     try:

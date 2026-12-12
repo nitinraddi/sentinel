@@ -8,6 +8,8 @@ from time import perf_counter
 from .benchmarks import DATA_DIR, circuit_path, write_audit
 from .detect import analyse
 from .eval.dataset import build_dataset
+from .eval.evaluation import evaluate
+from .eval.report import write_evaluation
 from .netlist import NetlistGraph, load_bench
 from .runs import run_metadata, write_json
 from .schemas import Circuit, DetectionResult, DetectorConfig, Probability, ReviewAnnotation
@@ -24,10 +26,15 @@ def export_schemas(output_dir: Path) -> None:
     write_json(output_dir / "detector-config.schema.json", DetectorConfig.model_json_schema())
 
 
+def load_detector_config(path: Path | None) -> DetectorConfig:
+    """Load user-selected settings or the packaged detector defaults."""
+    source = path or files("sentinel").joinpath("detector_defaults.json")
+    return DetectorConfig.model_validate_json(source.read_text(encoding="utf-8"))
+
+
 def run_analysis(args: argparse.Namespace) -> None:
     """Run a passive ranking and optionally record it as JSON."""
-    source = args.config or files("sentinel").joinpath("detector_defaults.json")
-    config = DetectorConfig.model_validate_json(source.read_text(encoding="utf-8"))
+    config = load_detector_config(args.config)
     if args.top is not None:
         config = DetectorConfig.model_validate({**config.model_dump(), "top_k": args.top})
     circuit = load_bench(circuit_path(args.circuit))
@@ -51,6 +58,16 @@ def run_dataset(args: argparse.Namespace) -> None:
         f"Validated {summary['clean_benchmarks']} clean benchmarks and {summary['reviewed_circuits']} reviewed circuits "
         f"in {summary['groups']} evaluation groups. Wrote {args.output}."
     )
+
+
+def run_evaluation(args: argparse.Namespace) -> None:
+    """Evaluate the fixed rankings and publish the measured artifacts."""
+    report = evaluate(
+        load_detector_config(args.config), data_dir=args.data_dir, review_dir=args.review_dir, scope=args.scope,
+        target=args.alarm_target, resamples=args.bootstrap,
+    )
+    write_evaluation(args.output_dir, report)
+    print(f"Evaluated {len(report['cases'])} circuits in {len(report['folds'])} folds. Wrote {args.output_dir / 'REPORT.md'}.")
 
 
 def run_simulation(args: argparse.Namespace) -> None:
@@ -101,6 +118,17 @@ def main(argv: list[str] | None = None) -> int:
     dataset.add_argument("--data-dir", type=Path, default=DATA_DIR)
     dataset.add_argument("--review-dir", type=Path, help="an optional directory with circuits/ and reviews/")
     dataset.add_argument("--output", type=Path, default=Path("results/dataset.json"))
+    evaluation = commands.add_parser("eval", help="measure held-out clean-circuit alarms")
+    scopes = evaluation.add_mutually_exclusive_group()
+    scopes.add_argument("--all", dest="scope", action="store_const", const="all", help="evaluate every available group")
+    scopes.add_argument("--smoke", dest="scope", action="store_const", const="smoke", help="evaluate the small smoke subset")
+    evaluation.set_defaults(scope="all")
+    evaluation.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    evaluation.add_argument("--review-dir", type=Path, help="an optional directory with independently reviewed cases")
+    evaluation.add_argument("--config", type=Path, help="JSON detector settings")
+    evaluation.add_argument("--alarm-target", type=float, default=.2, help="maximum observed training group alarm fraction")
+    evaluation.add_argument("--bootstrap", type=int, default=2000, help="number of bootstrap draws")
+    evaluation.add_argument("--output-dir", type=Path, default=Path("results"))
     schemas = commands.add_parser("schemas", help="export versioned JSON schemas")
     schemas.add_argument("--output-dir", type=Path, default=Path("docs/schemas"))
     analysis = commands.add_parser("analyse", aliases=["analyze"], help="rank gates for passive review")
@@ -128,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
             export_schemas(args.output_dir)
         if args.command == "dataset":
             run_dataset(args)
+        if args.command == "eval":
+            run_evaluation(args)
         if args.command == "sim":
             run_simulation(args)
         if args.command in {"analyse", "analyze"}:

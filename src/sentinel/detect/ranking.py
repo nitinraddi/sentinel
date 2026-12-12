@@ -81,14 +81,14 @@ def _regions(graph: NetlistGraph, flagged: list[FlaggedGate]) -> tuple[Suspiciou
     return tuple(regions)
 
 
-def analyse(circuit: Circuit, config: DetectorConfig, *, method: RankingMethod = "rules") -> DetectionResult:
-    """Produce a review shortlist using only the observed circuit and configuration."""
+def score_contributions(
+    features: dict[str, GateFeatures], config: DetectorConfig, method: RankingMethod,
+) -> dict[str, dict[str, float]]:
+    """Score all gates before any shortlist or alarm threshold is applied."""
     if method not in ("rules", "rarity", "random"):
         raise ValueError(f"unknown ranking method {method!r}")
-    graph = NetlistGraph(circuit)
-    features = extract_features(graph, config)
     rng = Random(config.seed)
-    ranked = []
+    scores = {}
     for net in sorted(features):
         feature = features[net]
         if method == "random":
@@ -98,12 +98,29 @@ def analyse(circuit: Circuit, config: DetectorConfig, *, method: RankingMethod =
             contributions = {"rarity": 1 - 2 * minority if minority > 0 else 0.0}
         else:
             contributions = _rule_score(feature, config)
-        score = min(sum(contributions.values()), 1.0)
-        ranked.append(FlaggedGate(
-            net=net, score=score, reasons=_reasons(feature, contributions), features=feature,
-            contributions=contributions,
-        ))
-    ordered = sorted(ranked, key=lambda gate: (-gate.score, gate.net))[:config.top_k]
+        scores[net] = contributions
+    return scores
+
+
+def total_score(contributions: dict[str, float]) -> float:
+    """Combine the bounded weighted terms for a gate."""
+    return min(sum(contributions.values()), 1.0)
+
+
+def analyse(circuit: Circuit, config: DetectorConfig, *, method: RankingMethod = "rules") -> DetectionResult:
+    """Produce a review shortlist using only the observed circuit and configuration."""
+    graph = NetlistGraph(circuit)
+    features = extract_features(graph, config)
+    contributions = score_contributions(features, config, method)
+    scores = {net: total_score(terms) for net, terms in contributions.items()}
+    shortlist = sorted(scores, key=lambda net: (-scores[net], net))[:config.top_k]
+    ordered = [
+        FlaggedGate(
+            net=net, score=scores[net], reasons=_reasons(features[net], contributions[net]),
+            features=features[net], contributions=contributions[net],
+        )
+        for net in shortlist
+    ]
     counts = Counter(feature.probability.method for feature in features.values())
     return DetectionResult(
         circuit_id=circuit.name,

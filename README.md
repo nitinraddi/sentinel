@@ -7,7 +7,7 @@ SENTINEL reviews combinational gate-level netlists for the METANOIA 2026 hardwar
 Run these commands from the project root with Python 3.11 or newer.
 
 ```text
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,eval]"
 python -m pytest -q
 python -m sentinel.cli benchmarks
 ```
@@ -41,5 +41,13 @@ sentinel analyse c7552 --method rarity
 ```
 
 `analyse` prints the shortlist and reasons. The JSON includes probability methods, structural features, score contributions, and connected regions. The scores are review priorities. See the [detector module](docs/modules/detect.md) for the rules and how to read them.
+
+## Evaluate clean-circuit alarms
+
+```text
+python -m sentinel.cli eval --all
+```
+
+This regenerates the [evaluation report](results/REPORT.md) and [alarm chart](results/clean-false-alarms.svg). The [evaluation notes](docs/EVALUATION.md) explain the held-out folds, threshold, and bootstrap intervals.
 
 The project plan and phase checkpoints are in [Decisions](docs/DECISIONS.md) and [Phase reports](docs/PHASE_REPORTS).

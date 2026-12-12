@@ -25,3 +25,9 @@
 - Shipped a rule ranker with rarity-only and seeded random baselines. The repository contains clean benchmark circuits and partial review support, so supervised performance and learned feature importances remain unmeasured.
 - Used sampled probabilities as a separately reported cross-check. This keeps the ranking steady when sampling misses a rare state. Exact constants and propagated endpoint estimates receive zero rarity points, and their explanations use the corresponding method.
 - Made each review region a connected component of the shortlisted gates. Reported links are real gate dependencies. This avoids giving any region a trigger or payload label without supporting evidence.
+
+## Phase 4
+
+- Calibrated each method with the maximum gate score from every training equivalence group. A strict cutoff handles ties consistently. Record when that cutoff reaches the score ceiling and prevents any alarm.
+- Resampled held-out equivalence groups to calculate uncertainty. Report circuit-weighted alarm fractions and gate counts. Keep the optional overlap with independently reviewed annotations apart from clean alarm counts.
+- Reused the same feature extraction and scoring path for analysis and evaluation. The evaluator supplies a separate fixed random seed for each circuit and computes its counts from all gates.
