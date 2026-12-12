@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "git_commit": "11b6d54c6856bf1e212fece96b35a7d0a205ddeb",
+  "seed": 2026,
+  "config": {
+    "circuit": "c7552",
+    "method": "sampled",
+    "max_inputs": 24,
+    "n_samples": 1000000
+  },
+  "elapsed_seconds": 0.6158753000199795,
+  "signals_computed": 3719
+}

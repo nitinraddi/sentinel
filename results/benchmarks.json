@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": null,
+  "git_commit": "11b6d54c6856bf1e212fece96b35a7d0a205ddeb",
   "seed": null,
   "config": {
     "data_dir": "data/iscas85"

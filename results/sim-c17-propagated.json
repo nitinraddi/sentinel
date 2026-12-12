@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "git_commit": "11b6d54c6856bf1e212fece96b35a7d0a205ddeb",
+  "seed": null,
+  "config": {
+    "circuit": "c17",
+    "method": "propagated",
+    "max_inputs": 24,
+    "n_samples": null
+  },
+  "elapsed_seconds": 4.810001701116562e-05,
+  "signals_computed": 11,
+  "probabilities": {
+    "1": {
+      "value": 0.5,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "2": {
+      "value": 0.5,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "3": {
+      "value": 0.5,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "6": {
+      "value": 0.5,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "7": {
+      "value": 0.5,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "10": {
+      "value": 0.75,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "11": {
+      "value": 0.75,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "16": {
+      "value": 0.625,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "19": {
+      "value": 0.625,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "22": {
+      "value": 0.53125,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    },
+    "23": {
+      "value": 0.609375,
+      "method": "propagated",
+      "n_samples": null,
+      "zero_hits": false,
+      "unobserved_value": null
+    }
+  },
+  "uncomputed_nets": []
+}
