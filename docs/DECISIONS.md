@@ -13,3 +13,9 @@
 - Adopted the revised build prompt’s skeptical review standard and kept the phase gates. Reviewed reconvergent inputs, repeated gate pins, partially populated words, and wide exact cones as concrete failure modes.
 - Kept the scalar evaluator independent of the NumPy gate operations so simulator agreement can catch errors in either implementation. The measured simulator run uses bounded batches to control memory use on large netlists.
 - Kept sampled values with an unobserved state as `null` in JSON, alongside the sample count and missing state. An exact zero remains a numerical zero.
+
+## Phase 2
+
+- Built intake for independently reviewed netlists alongside the clean benchmark suite. Each review is tied to the exact BENCH bytes by SHA-256 and stored separately from the circuit. The manifest references reviews without embedding their gate annotations.
+- Generate one held-out fold per known equivalence group. Every case inherits the group of its declared base circuit. This keeps equivalent benchmarks and derived cases together without using a random split.
+- Treat findings in external reviews as partial annotations. Unlisted gates have unknown status. The default manifest contains only the verified clean suite.

@@ -3,7 +3,7 @@
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class GateType(str, Enum):
@@ -53,4 +53,29 @@ class Probability(Contract):
         if self.unobserved_value == 0:
             return f"above about 1 - 1/{self.n_samples}"
         return f"below about 1/{self.n_samples}"
+
+
+class ReviewAnnotation(Contract):
+    """Record human review of an existing netlist for evaluation use."""
+
+    schema_version: Literal[1] = 1
+    circuit_id: str = Field(pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    base_circuit: str = Field(min_length=1)
+    circuit_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    source: str = Field(min_length=1)
+    flagged_gates: tuple[str, ...] = Field(min_length=1)
+
+    @field_validator("source")
+    @classmethod
+    def require_provenance(cls, source: str) -> str:
+        if not source.strip():
+            raise ValueError("provide the source of the human review")
+        return source.strip()
+
+    @field_validator("flagged_gates")
+    @classmethod
+    def require_unique_flags(cls, names: tuple[str, ...]) -> tuple[str, ...]:
+        if len(set(names)) != len(names):
+            raise ValueError("flagged gates must be unique")
+        return names
 

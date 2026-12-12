@@ -5,9 +5,10 @@ from pathlib import Path
 from time import perf_counter
 
 from .benchmarks import DATA_DIR, circuit_path, write_audit
+from .eval.dataset import build_dataset
 from .netlist import NetlistGraph, load_bench
 from .runs import run_metadata, write_json
-from .schemas import Circuit, Probability
+from .schemas import Circuit, Probability, ReviewAnnotation
 from .sim import exact_probabilities, propagated_probabilities, sampled_probabilities
 from .sim.probability import DEFAULT_SEED, MAX_EXACT_INPUTS
 
@@ -16,6 +17,18 @@ def export_schemas(output_dir: Path) -> None:
     """Export JSON contracts from the same models used at runtime."""
     write_json(output_dir / "circuit.schema.json", Circuit.model_json_schema())
     write_json(output_dir / "probability.schema.json", Probability.model_json_schema())
+    write_json(output_dir / "review-annotation.schema.json", ReviewAnnotation.model_json_schema())
+
+
+def run_dataset(args: argparse.Namespace) -> None:
+    """Validate the entire corpus before writing the grouped manifest."""
+    report = build_dataset(args.data_dir, args.review_dir)
+    write_json(args.output, report)
+    summary = report["summary"]
+    print(
+        f"Validated {summary['clean_benchmarks']} clean benchmarks and {summary['reviewed_circuits']} reviewed circuits "
+        f"in {summary['groups']} evaluation groups. Wrote {args.output}."
+    )
 
 
 def run_simulation(args: argparse.Namespace) -> None:
@@ -62,6 +75,10 @@ def main(argv: list[str] | None = None) -> int:
     audit = commands.add_parser("benchmarks", help="validate the ISCAS’85 suite and write its audit")
     audit.add_argument("--data-dir", type=Path, default=DATA_DIR)
     audit.add_argument("--output", type=Path, default=Path("results/benchmarks.json"))
+    dataset = commands.add_parser("dataset", help="validate the evaluation corpus and create grouped folds")
+    dataset.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    dataset.add_argument("--review-dir", type=Path, help="an optional directory with circuits/ and reviews/")
+    dataset.add_argument("--output", type=Path, default=Path("results/dataset.json"))
     schemas = commands.add_parser("schemas", help="export versioned JSON schemas")
     schemas.add_argument("--output-dir", type=Path, default=Path("docs/schemas"))
     simulation = commands.add_parser("sim", help="calculate signal probabilities")
@@ -81,6 +98,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Validated {len(report['circuits'])} circuits; c17 round trip passed. Wrote {args.output}.")
         if args.command == "schemas":
             export_schemas(args.output_dir)
+        if args.command == "dataset":
+            run_dataset(args)
         if args.command == "sim":
             run_simulation(args)
     except (OSError, ValueError) as exc:

@@ -24,4 +24,12 @@ sentinel sim c7552 --sampled 1000000 --summary
 
 The simulation CLI accepts bundled circuit names and local `.bench` paths. See the [simulation module](docs/modules/sim.md) for the input model, probability methods, and interpretation of zero hits.
 
+## Prepare an evaluation dataset
+
+```text
+sentinel dataset
+```
+
+This checks the clean benchmark files against their pinned checksums and writes a [dataset manifest](results/dataset.json) with grouped holdouts. Use `sentinel dataset --review-dir <directory>` to index existing netlists with independently reviewed gate annotations. The [dataset module](docs/modules/dataset.md) describes the expected files and the limits of the resulting labels.
+
 The project plan and phase checkpoints are in [Decisions](docs/DECISIONS.md) and [Phase reports](docs/PHASE_REPORTS).

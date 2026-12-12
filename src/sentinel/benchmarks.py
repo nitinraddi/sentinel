@@ -23,13 +23,21 @@ def catalog(data_dir: Path = DATA_DIR) -> dict:
     return json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))
 
 
-def audit_benchmarks(data_dir: Path = DATA_DIR) -> dict:
-    """Parse every source file and check its interface and documented gate count."""
+def audit_benchmarks(data_dir: Path = DATA_DIR, *, require_checksums: bool = False) -> dict:
+    """Check each source file against its reference counts and recorded bytes."""
     reference = catalog(data_dir)
     records = {}
+    c17 = None
     for name, entry in reference["circuits"].items():
         path = data_dir / f"{name}.bench"
-        circuit = load_bench(path)
+        contents = path.read_bytes()
+        observed_hash = hashlib.sha256(contents).hexdigest()
+        expected_hash = entry.get("sha256")
+        if require_checksums and expected_hash is None:
+            raise ValueError(f"{name}: the benchmark catalog needs a pinned SHA-256")
+        if expected_hash is not None and observed_hash != expected_hash:
+            raise ValueError(f"{name}: benchmark SHA-256 does not match the catalog")
+        circuit = parse_bench(contents.decode("utf-8-sig"), name=name)
         expected = (entry["inputs"], entry["outputs"], entry.get("source_variant_gates", entry["published_gates"]))
         counts = (len(circuit.inputs), len(circuit.outputs), len(circuit.gates))
         if counts != expected:
@@ -41,9 +49,12 @@ def audit_benchmarks(data_dir: Path = DATA_DIR) -> dict:
             "published_gates": entry["published_gates"],
             "equivalence_group": entry.get("equivalence_group", name),
             "source_url": reference["source_base"] + path.name,
-            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "sha256": observed_hash,
         }
-    c17 = load_bench(data_dir / "c17.bench")
+        if name == "c17":
+            c17 = circuit
+    if c17 is None:
+        c17 = load_bench(data_dir / "c17.bench")
     if parse_bench(write_bench(c17), name=c17.name) != c17:
         raise ValueError("c17: BENCH round trip changed the circuit")
     return {

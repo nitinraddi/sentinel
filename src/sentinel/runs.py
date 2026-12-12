@@ -3,6 +3,7 @@
 import json
 import subprocess
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 
 def run_metadata(*, seed: int | None, config: dict) -> dict:
@@ -15,7 +16,16 @@ def run_metadata(*, seed: int | None, config: dict) -> dict:
 
 
 def write_json(path: Path, payload: dict) -> None:
-    """Create the output directory and write readable JSON."""
+    """Replace a report only after its complete JSON has been written."""
+    document = json.dumps(payload, indent=2, allow_nan=False) + "\n"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary_path = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as temp:
+            temporary_path = Path(temp.name)
+            temp.write(document)
+        temporary_path.replace(path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
