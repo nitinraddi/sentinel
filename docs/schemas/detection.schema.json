@@ -442,6 +442,11 @@
     "model_info": {
       "$ref": "#/$defs/DetectionModelInfo"
     },
+    "timing": {
+      "additionalProperties": true,
+      "title": "Timing",
+      "type": "object"
+    },
     "power": {
       "additionalProperties": true,
       "title": "Power",
@@ -461,6 +466,7 @@
     "flagged",
     "regions",
     "model_info",
+    "timing",
     "power",
     "probability_methods"
   ],

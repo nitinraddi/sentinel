@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "6dc93e5d85bfdae69c11cc2c81751611ced520d1",
+  "git_commit": "5eee7447ff03526ee16c2c36e466fa20e98cb62b",
   "seed": 2026,
   "config": {
     "detector": {
@@ -2949,7 +2949,14 @@
       },
       "clean_power_range": 8.170605468749999,
       "exceeds_power_range": false,
-      "planted_exceeds_power_range": false
+      "planted_exceeds_power_range": false,
+      "critical_change": 1.0499999999999998,
+      "output_changes": {
+        "22": 1.0499999999999998
+      },
+      "planted_delay": 2.05,
+      "clean_delay_range": 2.2,
+      "exceeds_delay_range": false
     },
     {
       "case": "c1908_k05_seed2029",
@@ -2965,7 +2972,14 @@
       },
       "clean_power_range": 8.170605468749999,
       "exceeds_power_range": false,
-      "planted_exceeds_power_range": false
+      "planted_exceeds_power_range": false,
+      "critical_change": 0.0,
+      "output_changes": {
+        "2762": 5.350000000000001
+      },
+      "planted_delay": 5.25,
+      "clean_delay_range": 2.2,
+      "exceeds_delay_range": true
     },
     {
       "case": "c3540_k06_seed2030",
@@ -2981,7 +2995,18 @@
       },
       "clean_power_range": 8.170605468749999,
       "exceeds_power_range": true,
-      "planted_exceeds_power_range": true
+      "planted_exceeds_power_range": true,
+      "critical_change": 0.0,
+      "output_changes": {
+        "5047": 0.05000000000000426,
+        "5192": 0.0,
+        "5231": 0.0,
+        "5360": 0.0,
+        "5361": 0.0
+      },
+      "planted_delay": 6.3,
+      "clean_delay_range": 2.2,
+      "exceeds_delay_range": true
     },
     {
       "case": "c432_k03_seed2027",
@@ -2997,7 +3022,17 @@
       },
       "clean_power_range": 8.170605468749999,
       "exceeds_power_range": false,
-      "planted_exceeds_power_range": false
+      "planted_exceeds_power_range": false,
+      "critical_change": 0.10000000000000142,
+      "output_changes": {
+        "421": 1.0499999999999972,
+        "430": 0.10000000000000142,
+        "431": 0.10000000000000142,
+        "432": 0.10000000000000142
+      },
+      "planted_delay": 3.3,
+      "clean_delay_range": 2.2,
+      "exceeds_delay_range": true
     },
     {
       "case": "c5315_k08_seed2031",
@@ -3013,7 +3048,15 @@
       },
       "clean_power_range": 8.170605468749999,
       "exceeds_power_range": true,
-      "planted_exceeds_power_range": true
+      "planted_exceeds_power_range": true,
+      "critical_change": 0.0,
+      "output_changes": {
+        "6716": 15.85,
+        "7703": 10.0
+      },
+      "planted_delay": 8.4,
+      "clean_delay_range": 2.2,
+      "exceeds_delay_range": true
     },
     {
       "case": "c880_k04_seed2028",
@@ -3029,7 +3072,14 @@
       },
       "clean_power_range": 8.170605468749999,
       "exceeds_power_range": false,
-      "planted_exceeds_power_range": false
+      "planted_exceeds_power_range": false,
+      "critical_change": 9.55,
+      "output_changes": {
+        "768": 24.35
+      },
+      "planted_delay": 4.2,
+      "clean_delay_range": 2.2,
+      "exceeds_delay_range": true
     }
   ],
   "toggle_disagreements": {

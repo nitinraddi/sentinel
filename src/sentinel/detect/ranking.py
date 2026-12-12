@@ -14,6 +14,7 @@ from sentinel.schemas import (
 
 from .features import extract_features
 from .power import power_model
+from .timing import timing_model
 
 
 class RankingInputs(Protocol):
@@ -144,6 +145,7 @@ def rank_graph(graph, features, config, method="rules"):
         gates_examined=len(features),
         flagged=tuple(ordered),
         regions=regions,
+        timing=timing_model(graph, features, regions),
         power=power_model(graph, features, regions, config),
         model_info=DetectionModelInfo(method=method, config=config),
         probability_methods={"exact": counts["exact"], "propagated": counts["propagated"], "sampled": len(features)},

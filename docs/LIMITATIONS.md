@@ -8,3 +8,5 @@
 - Peak allocation in the [scalability chart](../results/scalability.svg) comes from the Python allocation tracer. It does not represent total process memory.
 
 Power estimates use relative units and assumed loads. No physical side-channel analysis or chip power measurement is performed. Activity under independent vectors largely repeats rarity.
+
+[Timing](modules/timing.md) uses assumed relative delays. Structural path length cannot predict clock sign-off or physical delays.

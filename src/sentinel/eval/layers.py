@@ -3,6 +3,7 @@ from pathlib import Path
 
 from sentinel.detect import model_config as cfg
 from sentinel.detect.features import extract_features
+from sentinel.detect.timing import region_timing
 from sentinel.detect.power import UNITS, totals
 from sentinel.detect.ranking import rank_graph
 from sentinel.netlist import NetlistGraph, load_bench
@@ -49,6 +50,20 @@ def comparison(fixture, observed, clean):
     row = {"case": fixture["case_id"], "power_delta": delta, "planted_power": planted,
            "clean_power_range": spread, "exceeds_power_range": delta["total"] > spread,
            "planted_exceeds_power_range": planted["total"] > spread}
+    timing, original = observed.timing, base.timing
+    graph = NetlistGraph(fixture["circuit"])
+    affected = set().union(*(graph.descendants(n) for n in fixture["added_gates"]))
+    planted = region_timing(graph, fixture["added_gates"], timing["nets"],
+                            timing["critical_delay"], timing["peer_delays"])
+    clean_delays = [r["added_delay"] for c in clean.values() for r in c.timing["regions"]]
+    delay_range = max(clean_delays) - min(clean_delays)
+    row.update({
+        "critical_change": timing["critical_delay"] - original["critical_delay"],
+        "output_changes": {n: timing["nets"][n]["arrival"] - original["nets"][n]["arrival"]
+                           for n in graph.circuit.outputs if n in affected},
+        "planted_delay": planted["added_delay"], "clean_delay_range": delay_range,
+        "exceeds_delay_range": planted["added_delay"] > delay_range,
+    })
     return row
 
 
@@ -107,4 +122,11 @@ def render(report):
         d = r["power_delta"]
         lines.append(f"| {r['case']} | {d['dynamic']:.3f} | {d['leakage']:.3f} | {d['total']:.3f} | "
                      f"{r['planted_power']['total']:.3f} | {r['clean_power_range']:.3f} | {r['exceeds_power_range']} |")
+    lines += ["", "Relative timing estimates", "",
+              "| Fixture | Critical change | Output arrival changes | Planted delay | Clean delay range | Planted above range? |",
+              "|---|---:|---|---:|---:|---|"]
+    for r in report["comparison"]:
+        changes = ", ".join(f"{n} {v:+.2f}" for n, v in r["output_changes"].items())
+        lines.append(f"| {r['case']} | {r['critical_change']:.2f} | {changes} | {r['planted_delay']:.2f} | "
+                     f"{r['clean_delay_range']:.2f} | {r['exceeds_delay_range']} |")
     return "\n".join(lines) + "\n"

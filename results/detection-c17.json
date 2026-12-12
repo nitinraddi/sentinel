@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "6dc93e5d85bfdae69c11cc2c81751611ced520d1",
+  "git_commit": "5eee7447ff03526ee16c2c36e466fa20e98cb62b",
   "seed": 2026,
   "config": {
     "method": "rules",
@@ -372,6 +372,142 @@
         }
       },
       "fitted": false
+    },
+    "timing": {
+      "units": "Relative delay units, model estimate",
+      "critical_delay": 3.2,
+      "critical_path": [
+        "6",
+        "11",
+        "16",
+        "23"
+      ],
+      "near_paths": "6",
+      "nets": {
+        "1": {
+          "arrival": 0.0,
+          "delay": 0.0,
+          "required": 1.15,
+          "slack": 1.15,
+          "near": false,
+          "rare_at_output": false,
+          "slack_z": null,
+          "outlier": false
+        },
+        "2": {
+          "arrival": 0.0,
+          "delay": 0.0,
+          "required": 1.1,
+          "slack": 1.1,
+          "near": false,
+          "rare_at_output": false,
+          "slack_z": null,
+          "outlier": false
+        },
+        "3": {
+          "arrival": 0.0,
+          "delay": 0.0,
+          "required": 0.0,
+          "slack": 0.0,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": null,
+          "outlier": false
+        },
+        "6": {
+          "arrival": 0.0,
+          "delay": 0.0,
+          "required": 0.0,
+          "slack": 0.0,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": null,
+          "outlier": false
+        },
+        "7": {
+          "arrival": 0.0,
+          "delay": 0.0,
+          "required": 1.15,
+          "slack": 1.15,
+          "near": false,
+          "rare_at_output": false,
+          "slack_z": null,
+          "outlier": false
+        },
+        "10": {
+          "arrival": 1.05,
+          "delay": 1.05,
+          "required": 2.2,
+          "slack": 1.15,
+          "near": false,
+          "rare_at_output": false,
+          "slack_z": 0.0,
+          "outlier": false
+        },
+        "11": {
+          "arrival": 1.1,
+          "delay": 1.1,
+          "required": 1.1,
+          "slack": 0.0,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": 0.0,
+          "outlier": false
+        },
+        "16": {
+          "arrival": 2.2,
+          "delay": 1.1,
+          "required": 2.2,
+          "slack": 0.0,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": 0.0,
+          "outlier": false
+        },
+        "19": {
+          "arrival": 2.15,
+          "delay": 1.05,
+          "required": 2.2,
+          "slack": 0.05,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": 0.0,
+          "outlier": false
+        },
+        "22": {
+          "arrival": 3.2,
+          "delay": 1.0,
+          "required": 3.2,
+          "slack": 0.0,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": 0.0,
+          "outlier": false
+        },
+        "23": {
+          "arrival": 3.2,
+          "delay": 1.0,
+          "required": 3.2,
+          "slack": 0.0,
+          "near": true,
+          "rare_at_output": false,
+          "slack_z": 0.0,
+          "outlier": false
+        }
+      },
+      "peer_delays": {
+        "NAND": 1.05
+      },
+      "regions": [
+        {
+          "added_delay": 3.2,
+          "slack": 0.0,
+          "longest_through": 3.2,
+          "near": true,
+          "peer_delay": 1.05,
+          "unusual_delay": false
+        }
+      ]
     },
     "power": {
       "units": "Relative units, model estimate, not measured power",

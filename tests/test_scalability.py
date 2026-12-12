@@ -15,7 +15,7 @@ def test_profile_has_all_operations_on_a_verified_clean_fixture():
     row, = report["circuits"]
     assert row["sha256"] == sha256((DATA_DIR / "c17.bench").read_bytes()).hexdigest()
     assert row["gates"] == 6
-    assert set(row["operations"]) == {"parse", "packed", "sampling", "ranking"}
+    assert set(row["operations"]) == {"parse", "packed", "sampling", "ranking", "power", "timing"}
     assert all(len(op["elapsed_ns"]) == 2 for op in row["operations"].values())
     assert all(op["peak_traced_bytes"] > 0 for op in row["operations"].values())
     assert "flagged_gate_check" in report["not_run"]

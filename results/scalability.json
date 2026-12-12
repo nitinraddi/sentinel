@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "d7d0877e21f8e80e71f99c8c30580e08a24d9835",
+  "git_commit": "5eee7447ff03526ee16c2c36e466fa20e98cb62b",
   "seed": 2026,
   "config": {
     "benchmark_dir": "data/iscas85",
@@ -21,7 +21,7 @@
     },
     "memory_measurement": "peak tracemalloc bytes in a separate invocation"
   },
-  "measured_at": "2026-12-12T05:14:08+00:00",
+  "measured_at": "2026-12-12T10:24:59+00:00",
   "environment": {
     "python": "3.14.3",
     "numpy": "2.3.4",
@@ -33,41 +33,59 @@
       "gates": 6,
       "sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            371200,
+            306000,
+            293300
+          ],
+          "median_elapsed_ns": 306000,
+          "peak_traced_bytes": 33064
+        },
+        "timing": {
+          "elapsed_ns": [
+            183100,
+            158700,
+            141900
+          ],
+          "median_elapsed_ns": 158700,
+          "peak_traced_bytes": 9706
+        },
         "parse": {
           "elapsed_ns": [
-            57300,
-            50900,
-            49200
+            225700,
+            327300,
+            300300
           ],
-          "median_elapsed_ns": 50900,
-          "peak_traced_bytes": 7616
+          "median_elapsed_ns": 300300,
+          "peak_traced_bytes": 7608
         },
         "packed": {
           "elapsed_ns": [
-            7200,
-            6000,
-            5700
+            21700,
+            19000,
+            17300
           ],
-          "median_elapsed_ns": 6000,
+          "median_elapsed_ns": 19000,
           "peak_traced_bytes": 15416
         },
         "sampling": {
           "elapsed_ns": [
-            69700,
-            58000,
-            53000
+            233300,
+            185400,
+            163300
           ],
-          "median_elapsed_ns": 58000,
+          "median_elapsed_ns": 185400,
           "peak_traced_bytes": 35328
         },
         "ranking": {
           "elapsed_ns": [
-            361800,
-            326400,
-            328300
+            1351000,
+            1671800,
+            7726300
           ],
-          "median_elapsed_ns": 328300,
-          "peak_traced_bytes": 41464
+          "median_elapsed_ns": 1671800,
+          "peak_traced_bytes": 72735
         }
       }
     },
@@ -76,41 +94,59 @@
       "gates": 160,
       "sha256": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            5501100,
+            5008400,
+            6008000
+          ],
+          "median_elapsed_ns": 5501100,
+          "peak_traced_bytes": 454248
+        },
+        "timing": {
+          "elapsed_ns": [
+            2665400,
+            2670800,
+            2617600
+          ],
+          "median_elapsed_ns": 2665400,
+          "peak_traced_bytes": 165813
+        },
         "parse": {
           "elapsed_ns": [
-            795100,
-            1314300,
-            780800
+            3003900,
+            3021200,
+            6069600
           ],
-          "median_elapsed_ns": 795100,
+          "median_elapsed_ns": 3021200,
           "peak_traced_bytes": 153096
         },
         "packed": {
           "elapsed_ns": [
-            160000,
-            154100,
-            153000
+            577800,
+            594600,
+            561500
           ],
-          "median_elapsed_ns": 154100,
+          "median_elapsed_ns": 577800,
           "peak_traced_bytes": 354256
         },
         "sampling": {
           "elapsed_ns": [
-            737000,
-            695200,
-            700100
+            4448900,
+            3419600,
+            3161400
           ],
-          "median_elapsed_ns": 700100,
+          "median_elapsed_ns": 3419600,
           "peak_traced_bytes": 634888
         },
         "ranking": {
           "elapsed_ns": [
-            6906200,
-            6016700,
-            5738200
+            31469700,
+            31916800,
+            29827000
           ],
-          "median_elapsed_ns": 6016700,
-          "peak_traced_bytes": 929912
+          "median_elapsed_ns": 31469700,
+          "peak_traced_bytes": 1386139
         }
       }
     },
@@ -119,41 +155,59 @@
       "gates": 202,
       "sha256": "76d9c8584add3643b24b8cfd52fc0fce693487577d9576970b1a9ee29868be5c",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            4011400,
+            4751000,
+            4166500
+          ],
+          "median_elapsed_ns": 4166500,
+          "peak_traced_bytes": 570608
+        },
+        "timing": {
+          "elapsed_ns": [
+            3963500,
+            4252100,
+            4050700
+          ],
+          "median_elapsed_ns": 4050700,
+          "peak_traced_bytes": 207333
+        },
         "parse": {
           "elapsed_ns": [
-            966900,
-            1208800,
-            977100
+            5044700,
+            3994200,
+            4955800
           ],
-          "median_elapsed_ns": 977100,
+          "median_elapsed_ns": 4955800,
           "peak_traced_bytes": 188397
         },
         "packed": {
           "elapsed_ns": [
-            146000,
-            141900,
-            141900
+            560400,
+            523300,
+            517200
           ],
-          "median_elapsed_ns": 141900,
+          "median_elapsed_ns": 523300,
           "peak_traced_bytes": 442800
         },
         "sampling": {
           "elapsed_ns": [
-            885700,
-            1119300,
-            1122700
+            3212400,
+            3728000,
+            4520800
           ],
-          "median_elapsed_ns": 1119300,
+          "median_elapsed_ns": 3728000,
           "peak_traced_bytes": 785712
         },
         "ranking": {
           "elapsed_ns": [
-            9403400,
-            9231600,
-            9750200
+            43192200,
+            46990400,
+            91098400
           ],
-          "median_elapsed_ns": 9403400,
-          "peak_traced_bytes": 1158208
+          "median_elapsed_ns": 46990400,
+          "peak_traced_bytes": 1733463
         }
       }
     },
@@ -162,41 +216,59 @@
       "gates": 383,
       "sha256": "df84f82bdbff1d08d6c05025e3c1dd2c7fb3d39fb1d3030d639b7a5cedf10b0d",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            28020400,
+            34226800,
+            30751000
+          ],
+          "median_elapsed_ns": 30751000,
+          "peak_traced_bytes": 993632
+        },
+        "timing": {
+          "elapsed_ns": [
+            8500700,
+            8047900,
+            8968300
+          ],
+          "median_elapsed_ns": 8500700,
+          "peak_traced_bytes": 376092
+        },
         "parse": {
           "elapsed_ns": [
-            1920300,
-            2092900,
-            1814200
+            22405200,
+            13907300,
+            8315000
           ],
-          "median_elapsed_ns": 1920300,
+          "median_elapsed_ns": 13907300,
           "peak_traced_bytes": 365220
         },
         "packed": {
           "elapsed_ns": [
-            333200,
-            348000,
-            312900
+            1185900,
+            1187300,
+            1154900
           ],
-          "median_elapsed_ns": 333200,
+          "median_elapsed_ns": 1185900,
           "peak_traced_bytes": 784064
         },
         "sampling": {
           "elapsed_ns": [
-            1539800,
-            1660500,
-            1731700
+            5339900,
+            7348300,
+            8165000
           ],
-          "median_elapsed_ns": 1660500,
+          "median_elapsed_ns": 7348300,
           "peak_traced_bytes": 1396592
         },
         "ranking": {
           "elapsed_ns": [
-            18517300,
-            17225000,
-            17006500
+            104014100,
+            132280500,
+            139688600
           ],
-          "median_elapsed_ns": 17225000,
-          "peak_traced_bytes": 2205856
+          "median_elapsed_ns": 132280500,
+          "peak_traced_bytes": 3198623
         }
       }
     },
@@ -205,41 +277,59 @@
       "gates": 546,
       "sha256": "5bc0dcff362d03133d34102be5cf0364adbefb746688caaa4b7e325b430476c5",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            18658700,
+            18334500,
+            16272100
+          ],
+          "median_elapsed_ns": 18334500,
+          "peak_traced_bytes": 1300392
+        },
+        "timing": {
+          "elapsed_ns": [
+            13226300,
+            12330600,
+            12111100
+          ],
+          "median_elapsed_ns": 12330600,
+          "peak_traced_bytes": 541879
+        },
         "parse": {
           "elapsed_ns": [
-            2461600,
-            2722900,
-            2850500
+            10135900,
+            13680800,
+            11809400
           ],
-          "median_elapsed_ns": 2722900,
+          "median_elapsed_ns": 11809400,
           "peak_traced_bytes": 484011
         },
         "packed": {
           "elapsed_ns": [
-            500500,
-            574900,
-            674300
+            1954900,
+            1477300,
+            1335500
           ],
-          "median_elapsed_ns": 574900,
+          "median_elapsed_ns": 1477300,
           "peak_traced_bytes": 1125360
         },
         "sampling": {
           "elapsed_ns": [
-            2545800,
-            2237400,
-            2340600
+            10312800,
+            10752000,
+            35375700
           ],
-          "median_elapsed_ns": 2340600,
+          "median_elapsed_ns": 10752000,
           "peak_traced_bytes": 1847968
         },
         "ranking": {
           "elapsed_ns": [
-            28284700,
-            28496900,
-            29867100
+            200436300,
+            208437200,
+            185148200
           ],
-          "median_elapsed_ns": 28496900,
-          "peak_traced_bytes": 3037116
+          "median_elapsed_ns": 200436300,
+          "peak_traced_bytes": 4386767
         }
       }
     },
@@ -248,41 +338,59 @@
       "gates": 880,
       "sha256": "bed261c599a9a50e3a585386d47f6a82a67556ffa87745b0e941cca4c6ddf52e",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            24400200,
+            35226200,
+            85385000
+          ],
+          "median_elapsed_ns": 35226200,
+          "peak_traced_bytes": 1813696
+        },
+        "timing": {
+          "elapsed_ns": [
+            51169200,
+            19587700,
+            14924600
+          ],
+          "median_elapsed_ns": 19587700,
+          "peak_traced_bytes": 782244
+        },
         "parse": {
           "elapsed_ns": [
-            4009500,
-            3967800,
-            3897800
+            33468100,
+            13034300,
+            16032600
           ],
-          "median_elapsed_ns": 3967800,
+          "median_elapsed_ns": 16032600,
           "peak_traced_bytes": 805737
         },
         "packed": {
           "elapsed_ns": [
-            1107400,
-            1066100,
-            1188400
+            15337800,
+            14112600,
+            12385600
           ],
-          "median_elapsed_ns": 1107400,
+          "median_elapsed_ns": 14112600,
           "peak_traced_bytes": 1576816
         },
         "sampling": {
           "elapsed_ns": [
-            3829700,
-            4169000,
-            3886700
+            12171900,
+            15014400,
+            13264700
           ],
-          "median_elapsed_ns": 3886700,
+          "median_elapsed_ns": 13264700,
           "peak_traced_bytes": 2660512
         },
         "ranking": {
           "elapsed_ns": [
-            61695400,
-            51206000,
-            49221900
+            302253600,
+            317315800,
+            317116700
           ],
-          "median_elapsed_ns": 51206000,
-          "peak_traced_bytes": 4951256
+          "median_elapsed_ns": 317116700,
+          "peak_traced_bytes": 6819741
         }
       }
     },
@@ -291,41 +399,59 @@
       "gates": 1193,
       "sha256": "f720fe65dde4dd4e925cd3e9919a74e920ab048766b727ccdda677753f3f7b57",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            40341400,
+            70826600,
+            53485700
+          ],
+          "median_elapsed_ns": 53485700,
+          "peak_traced_bytes": 2905824
+        },
+        "timing": {
+          "elapsed_ns": [
+            24932600,
+            23806600,
+            38120800
+          ],
+          "median_elapsed_ns": 24932600,
+          "peak_traced_bytes": 1225749
+        },
         "parse": {
           "elapsed_ns": [
-            7934900,
-            5403100,
-            5171200
+            32514500,
+            23001600,
+            25664800
           ],
-          "median_elapsed_ns": 5403100,
+          "median_elapsed_ns": 25664800,
           "peak_traced_bytes": 1215762
         },
         "packed": {
           "elapsed_ns": [
-            1159800,
-            1181000,
-            1246800
+            15109100,
+            12395500,
+            14768800
           ],
-          "median_elapsed_ns": 1181000,
+          "median_elapsed_ns": 14768800,
           "peak_traced_bytes": 2205392
         },
         "sampling": {
           "elapsed_ns": [
-            6015500,
-            5822400,
-            6323800
+            23776800,
+            25226200,
+            22617000
           ],
-          "median_elapsed_ns": 6015500,
-          "peak_traced_bytes": 4326600
+          "median_elapsed_ns": 23776800,
+          "peak_traced_bytes": 4326568
         },
         "ranking": {
           "elapsed_ns": [
-            70299000,
-            75986600,
-            68305700
+            422973700,
+            422494200,
+            431010600
           ],
-          "median_elapsed_ns": 70299000,
-          "peak_traced_bytes": 7380644
+          "median_elapsed_ns": 422973700,
+          "peak_traced_bytes": 9735068
         }
       }
     },
@@ -334,41 +460,59 @@
       "gates": 1669,
       "sha256": "71782f76fdb9cff469dcc55542b225208dc4d8490b24de33a337844c67bbc9e0",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            25029200,
+            25270200,
+            21774200
+          ],
+          "median_elapsed_ns": 25029200,
+          "peak_traced_bytes": 3615864
+        },
+        "timing": {
+          "elapsed_ns": [
+            19353300,
+            11417400,
+            17970500
+          ],
+          "median_elapsed_ns": 17970500,
+          "peak_traced_bytes": 1600661
+        },
         "parse": {
           "elapsed_ns": [
-            8362800,
-            8060900,
-            12117300
+            9710800,
+            14157500,
+            9435100
           ],
-          "median_elapsed_ns": 8362800,
+          "median_elapsed_ns": 9710800,
           "peak_traced_bytes": 1590361
         },
         "packed": {
           "elapsed_ns": [
-            1845800,
-            2475300,
-            1996500
+            2631600,
+            3072600,
+            2543000
           ],
-          "median_elapsed_ns": 1996500,
+          "median_elapsed_ns": 2631600,
           "peak_traced_bytes": 3177392
         },
         "sampling": {
           "elapsed_ns": [
-            7457300,
-            6983400,
-            8796600
+            13088500,
+            19442100,
+            12016700
           ],
-          "median_elapsed_ns": 7457300,
+          "median_elapsed_ns": 13088500,
           "peak_traced_bytes": 5212616
         },
         "ranking": {
           "elapsed_ns": [
-            119706800,
-            128790400,
-            122964800
+            204639500,
+            208013600,
+            204220100
           ],
-          "median_elapsed_ns": 122964800,
-          "peak_traced_bytes": 9694304
+          "median_elapsed_ns": 204639500,
+          "peak_traced_bytes": 13166901
         }
       }
     },
@@ -377,41 +521,59 @@
       "gates": 2307,
       "sha256": "9fae6a614d7f46adc64a4c8bd5beae989b80c71f2676c0ce87c10413a705d7ba",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            36203000,
+            31099900,
+            32154600
+          ],
+          "median_elapsed_ns": 32154600,
+          "peak_traced_bytes": 5128648
+        },
+        "timing": {
+          "elapsed_ns": [
+            22139000,
+            19829300,
+            20193500
+          ],
+          "median_elapsed_ns": 20193500,
+          "peak_traced_bytes": 1912988
+        },
         "parse": {
           "elapsed_ns": [
-            13771800,
-            10584000,
-            11543100
+            15277300,
+            15376700,
+            18477900
           ],
-          "median_elapsed_ns": 11543100,
+          "median_elapsed_ns": 15376700,
           "peak_traced_bytes": 2168040
         },
         "packed": {
           "elapsed_ns": [
-            2824900,
-            3113200,
-            2804400
+            4013400,
+            4832100,
+            4150800
           ],
-          "median_elapsed_ns": 2824900,
+          "median_elapsed_ns": 4150800,
           "peak_traced_bytes": 4358896
         },
         "sampling": {
           "elapsed_ns": [
-            10050700,
-            10286100,
-            15340200
+            22751500,
+            20458800,
+            19021600
           ],
-          "median_elapsed_ns": 10286100,
+          "median_elapsed_ns": 20458800,
           "peak_traced_bytes": 7499192
         },
         "ranking": {
           "elapsed_ns": [
-            164558800,
-            161180800,
-            156278400
+            279696900,
+            942963600,
+            952138000
           ],
-          "median_elapsed_ns": 161180800,
-          "peak_traced_bytes": 13787376
+          "median_elapsed_ns": 942963600,
+          "peak_traced_bytes": 18154255
         }
       }
     },
@@ -420,41 +582,59 @@
       "gates": 2416,
       "sha256": "f6dbbe3e50c13d5b271b0c8e3b1c39a0d0bf5430f7080965548ae556f0982d53",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            116980400,
+            71455300,
+            163842200
+          ],
+          "median_elapsed_ns": 116980400,
+          "peak_traced_bytes": 5727088
+        },
+        "timing": {
+          "elapsed_ns": [
+            104463500,
+            88128300,
+            97488200
+          ],
+          "median_elapsed_ns": 97488200,
+          "peak_traced_bytes": 3538157
+        },
         "parse": {
           "elapsed_ns": [
-            12069500,
-            11700000,
-            11977600
+            42126800,
+            68084500,
+            50560600
           ],
-          "median_elapsed_ns": 11977600,
+          "median_elapsed_ns": 50560600,
           "peak_traced_bytes": 2362395
         },
         "packed": {
           "elapsed_ns": [
-            4325600,
-            3645500,
-            3692600
+            14552600,
+            36467200,
+            28572400
           ],
-          "median_elapsed_ns": 3692600,
+          "median_elapsed_ns": 28572400,
           "peak_traced_bytes": 5272592
         },
         "sampling": {
           "elapsed_ns": [
-            10754300,
-            11499500,
-            12142000
+            40679400,
+            44454700,
+            82341900
           ],
-          "median_elapsed_ns": 11499500,
+          "median_elapsed_ns": 44454700,
           "peak_traced_bytes": 8049664
         },
         "ranking": {
           "elapsed_ns": [
-            397281800,
-            387900400,
-            374779100
+            1957022400,
+            1641104100,
+            1769105000
           ],
-          "median_elapsed_ns": 387900400,
-          "peak_traced_bytes": 14365636
+          "median_elapsed_ns": 1769105000,
+          "peak_traced_bytes": 19716331
         }
       }
     },
@@ -463,41 +643,59 @@
       "gates": 3512,
       "sha256": "03b24e7d60d9035b73dff439fec40e32ea9e557604bc0e11008399c9e4768c51",
       "operations": {
+        "power": {
+          "elapsed_ns": [
+            117343800,
+            153685400,
+            180951000
+          ],
+          "median_elapsed_ns": 153685400,
+          "peak_traced_bytes": 7666016
+        },
+        "timing": {
+          "elapsed_ns": [
+            97225300,
+            120140900,
+            95523200
+          ],
+          "median_elapsed_ns": 97225300,
+          "peak_traced_bytes": 3073428
+        },
         "parse": {
           "elapsed_ns": [
-            17077700,
-            15904400,
-            17968700
+            72612100,
+            122408100,
+            66796400
           ],
-          "median_elapsed_ns": 17077700,
+          "median_elapsed_ns": 72612100,
           "peak_traced_bytes": 3605591
         },
         "packed": {
           "elapsed_ns": [
-            4851400,
-            4679600,
-            4706100
+            12444900,
+            16130000,
+            15774300
           ],
-          "median_elapsed_ns": 4706100,
+          "median_elapsed_ns": 15774300,
           "peak_traced_bytes": 6536224
         },
         "sampling": {
           "elapsed_ns": [
-            18367200,
-            20355000,
-            15540200
+            84319500,
+            103974200,
+            62781800
           ],
-          "median_elapsed_ns": 18367200,
+          "median_elapsed_ns": 84319500,
           "peak_traced_bytes": 11162672
         },
         "ranking": {
           "elapsed_ns": [
-            268255300,
-            271037500,
-            279000500
+            1604914600,
+            1422125900,
+            1526840400
           ],
-          "median_elapsed_ns": 271037500,
-          "peak_traced_bytes": 22268512
+          "median_elapsed_ns": 1526840400,
+          "peak_traced_bytes": 27836394
         }
       }
     }

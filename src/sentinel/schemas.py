@@ -159,6 +159,7 @@ class DetectionResult(Contract):
     flagged: tuple[FlaggedGate, ...]
     regions: tuple[SuspiciousRegion, ...]
     model_info: DetectionModelInfo
+    timing: dict
     power: dict
     probability_methods: dict[str, int]
 

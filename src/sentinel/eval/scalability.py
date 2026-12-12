@@ -14,6 +14,9 @@ import numpy as np
 
 from sentinel.benchmarks import DATA_DIR, audit_benchmarks
 from sentinel.detect import analyse
+from sentinel.detect.features import extract_features
+from sentinel.detect.power import power_model
+from sentinel.detect.timing import timing_model
 from sentinel.netlist import NetlistGraph, parse_bench
 from sentinel.runs import run_metadata, write_json, write_text
 from sentinel.schemas import DetectorConfig
@@ -24,7 +27,9 @@ _OPERATIONS = {
     "parse": "Parse and validate",
     "packed": "Packed gate evaluation",
     "sampling": "Probability sampling",
-    "ranking": "Rule ranking",
+    "ranking": "Full review",
+    "power": "Power model",
+    "timing": "Static timing",
 }
 
 
@@ -73,7 +78,11 @@ def profile_suite(
         gates = [graph.drivers[net] for net in graph.order if net in graph.drivers]
         rng = np.random.PCG64(config.seed)
         packed_inputs = {net: rng.random_raw(vector_count // WORD_BITS) for net in circuit.inputs}
+        features = extract_features(graph, config)
+        regions = analyse(circuit, config).regions
         operations = {
+            "power": lambda: power_model(graph, features, regions, config),
+            "timing": lambda: timing_model(graph, features, regions),
             "parse": lambda: parse_bench(text, name=name),
             "packed": lambda: evaluate_packed(gates, packed_inputs),
             "sampling": lambda: sampled_probabilities(graph, n_samples=vector_count, seed=config.seed),
@@ -104,7 +113,7 @@ def _chart(report: dict) -> str:
     except ModuleNotFoundError as exc:
         raise ValueError('install the evaluation chart dependency with python -m pip install -e ".[eval]"') from exc
 
-    colors = ("#126987", "#AE562F", "#527D36", "#7652A2")
+    colors = ("#126987", "#AE562F", "#527D36", "#7652A2", "#BC4774", "#257C76")
     rows = report["circuits"]
     with rc_context({"svg.hashsalt": "sentinel-scalability", "svg.fonttype": "none", "font.family": "DejaVu Sans"}):
         figure = Figure(figsize=(10.8, 5.1), layout="constrained", facecolor="white")
