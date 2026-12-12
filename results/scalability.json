@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "git_commit": "d7d0877e21f8e80e71f99c8c30580e08a24d9835",
+  "seed": 2026,
+  "config": {
+    "benchmark_dir": "data/iscas85",
+    "vector_count": 16384,
+    "repeats": 3,
+    "detector": {
+      "max_exact_inputs": 12,
+      "sample_count": 16384,
+      "seed": 2026,
+      "top_k": 10,
+      "rarity_bits_ceiling": 8.0,
+      "gain_bits_ceiling": 4.0,
+      "weights": {
+        "rarity": 0.6,
+        "rarity_gain": 0.25,
+        "output_proximity": 0.15
+      }
+    },
+    "memory_measurement": "peak tracemalloc bytes in a separate invocation"
+  },
+  "measured_at": "2026-12-12T05:14:08+00:00",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.3.4",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "circuits": [
+    {
+      "circuit_id": "c17",
+      "gates": 6,
+      "sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            57300,
+            50900,
+            49200
+          ],
+          "median_elapsed_ns": 50900,
+          "peak_traced_bytes": 7616
+        },
+        "packed": {
+          "elapsed_ns": [
+            7200,
+            6000,
+            5700
+          ],
+          "median_elapsed_ns": 6000,
+          "peak_traced_bytes": 15416
+        },
+        "sampling": {
+          "elapsed_ns": [
+            69700,
+            58000,
+            53000
+          ],
+          "median_elapsed_ns": 58000,
+          "peak_traced_bytes": 35328
+        },
+        "ranking": {
+          "elapsed_ns": [
+            361800,
+            326400,
+            328300
+          ],
+          "median_elapsed_ns": 328300,
+          "peak_traced_bytes": 41464
+        }
+      }
+    },
+    {
+      "circuit_id": "c432",
+      "gates": 160,
+      "sha256": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            795100,
+            1314300,
+            780800
+          ],
+          "median_elapsed_ns": 795100,
+          "peak_traced_bytes": 153096
+        },
+        "packed": {
+          "elapsed_ns": [
+            160000,
+            154100,
+            153000
+          ],
+          "median_elapsed_ns": 154100,
+          "peak_traced_bytes": 354256
+        },
+        "sampling": {
+          "elapsed_ns": [
+            737000,
+            695200,
+            700100
+          ],
+          "median_elapsed_ns": 700100,
+          "peak_traced_bytes": 634888
+        },
+        "ranking": {
+          "elapsed_ns": [
+            6906200,
+            6016700,
+            5738200
+          ],
+          "median_elapsed_ns": 6016700,
+          "peak_traced_bytes": 929912
+        }
+      }
+    },
+    {
+      "circuit_id": "c499",
+      "gates": 202,
+      "sha256": "76d9c8584add3643b24b8cfd52fc0fce693487577d9576970b1a9ee29868be5c",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            966900,
+            1208800,
+            977100
+          ],
+          "median_elapsed_ns": 977100,
+          "peak_traced_bytes": 188397
+        },
+        "packed": {
+          "elapsed_ns": [
+            146000,
+            141900,
+            141900
+          ],
+          "median_elapsed_ns": 141900,
+          "peak_traced_bytes": 442800
+        },
+        "sampling": {
+          "elapsed_ns": [
+            885700,
+            1119300,
+            1122700
+          ],
+          "median_elapsed_ns": 1119300,
+          "peak_traced_bytes": 785712
+        },
+        "ranking": {
+          "elapsed_ns": [
+            9403400,
+            9231600,
+            9750200
+          ],
+          "median_elapsed_ns": 9403400,
+          "peak_traced_bytes": 1158208
+        }
+      }
+    },
+    {
+      "circuit_id": "c880",
+      "gates": 383,
+      "sha256": "df84f82bdbff1d08d6c05025e3c1dd2c7fb3d39fb1d3030d639b7a5cedf10b0d",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            1920300,
+            2092900,
+            1814200
+          ],
+          "median_elapsed_ns": 1920300,
+          "peak_traced_bytes": 365220
+        },
+        "packed": {
+          "elapsed_ns": [
+            333200,
+            348000,
+            312900
+          ],
+          "median_elapsed_ns": 333200,
+          "peak_traced_bytes": 784064
+        },
+        "sampling": {
+          "elapsed_ns": [
+            1539800,
+            1660500,
+            1731700
+          ],
+          "median_elapsed_ns": 1660500,
+          "peak_traced_bytes": 1396592
+        },
+        "ranking": {
+          "elapsed_ns": [
+            18517300,
+            17225000,
+            17006500
+          ],
+          "median_elapsed_ns": 17225000,
+          "peak_traced_bytes": 2205856
+        }
+      }
+    },
+    {
+      "circuit_id": "c1355",
+      "gates": 546,
+      "sha256": "5bc0dcff362d03133d34102be5cf0364adbefb746688caaa4b7e325b430476c5",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            2461600,
+            2722900,
+            2850500
+          ],
+          "median_elapsed_ns": 2722900,
+          "peak_traced_bytes": 484011
+        },
+        "packed": {
+          "elapsed_ns": [
+            500500,
+            574900,
+            674300
+          ],
+          "median_elapsed_ns": 574900,
+          "peak_traced_bytes": 1125360
+        },
+        "sampling": {
+          "elapsed_ns": [
+            2545800,
+            2237400,
+            2340600
+          ],
+          "median_elapsed_ns": 2340600,
+          "peak_traced_bytes": 1847968
+        },
+        "ranking": {
+          "elapsed_ns": [
+            28284700,
+            28496900,
+            29867100
+          ],
+          "median_elapsed_ns": 28496900,
+          "peak_traced_bytes": 3037116
+        }
+      }
+    },
+    {
+      "circuit_id": "c1908",
+      "gates": 880,
+      "sha256": "bed261c599a9a50e3a585386d47f6a82a67556ffa87745b0e941cca4c6ddf52e",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            4009500,
+            3967800,
+            3897800
+          ],
+          "median_elapsed_ns": 3967800,
+          "peak_traced_bytes": 805737
+        },
+        "packed": {
+          "elapsed_ns": [
+            1107400,
+            1066100,
+            1188400
+          ],
+          "median_elapsed_ns": 1107400,
+          "peak_traced_bytes": 1576816
+        },
+        "sampling": {
+          "elapsed_ns": [
+            3829700,
+            4169000,
+            3886700
+          ],
+          "median_elapsed_ns": 3886700,
+          "peak_traced_bytes": 2660512
+        },
+        "ranking": {
+          "elapsed_ns": [
+            61695400,
+            51206000,
+            49221900
+          ],
+          "median_elapsed_ns": 51206000,
+          "peak_traced_bytes": 4951256
+        }
+      }
+    },
+    {
+      "circuit_id": "c2670",
+      "gates": 1193,
+      "sha256": "f720fe65dde4dd4e925cd3e9919a74e920ab048766b727ccdda677753f3f7b57",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            7934900,
+            5403100,
+            5171200
+          ],
+          "median_elapsed_ns": 5403100,
+          "peak_traced_bytes": 1215762
+        },
+        "packed": {
+          "elapsed_ns": [
+            1159800,
+            1181000,
+            1246800
+          ],
+          "median_elapsed_ns": 1181000,
+          "peak_traced_bytes": 2205392
+        },
+        "sampling": {
+          "elapsed_ns": [
+            6015500,
+            5822400,
+            6323800
+          ],
+          "median_elapsed_ns": 6015500,
+          "peak_traced_bytes": 4326600
+        },
+        "ranking": {
+          "elapsed_ns": [
+            70299000,
+            75986600,
+            68305700
+          ],
+          "median_elapsed_ns": 70299000,
+          "peak_traced_bytes": 7380644
+        }
+      }
+    },
+    {
+      "circuit_id": "c3540",
+      "gates": 1669,
+      "sha256": "71782f76fdb9cff469dcc55542b225208dc4d8490b24de33a337844c67bbc9e0",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            8362800,
+            8060900,
+            12117300
+          ],
+          "median_elapsed_ns": 8362800,
+          "peak_traced_bytes": 1590361
+        },
+        "packed": {
+          "elapsed_ns": [
+            1845800,
+            2475300,
+            1996500
+          ],
+          "median_elapsed_ns": 1996500,
+          "peak_traced_bytes": 3177392
+        },
+        "sampling": {
+          "elapsed_ns": [
+            7457300,
+            6983400,
+            8796600
+          ],
+          "median_elapsed_ns": 7457300,
+          "peak_traced_bytes": 5212616
+        },
+        "ranking": {
+          "elapsed_ns": [
+            119706800,
+            128790400,
+            122964800
+          ],
+          "median_elapsed_ns": 122964800,
+          "peak_traced_bytes": 9694304
+        }
+      }
+    },
+    {
+      "circuit_id": "c5315",
+      "gates": 2307,
+      "sha256": "9fae6a614d7f46adc64a4c8bd5beae989b80c71f2676c0ce87c10413a705d7ba",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            13771800,
+            10584000,
+            11543100
+          ],
+          "median_elapsed_ns": 11543100,
+          "peak_traced_bytes": 2168040
+        },
+        "packed": {
+          "elapsed_ns": [
+            2824900,
+            3113200,
+            2804400
+          ],
+          "median_elapsed_ns": 2824900,
+          "peak_traced_bytes": 4358896
+        },
+        "sampling": {
+          "elapsed_ns": [
+            10050700,
+            10286100,
+            15340200
+          ],
+          "median_elapsed_ns": 10286100,
+          "peak_traced_bytes": 7499192
+        },
+        "ranking": {
+          "elapsed_ns": [
+            164558800,
+            161180800,
+            156278400
+          ],
+          "median_elapsed_ns": 161180800,
+          "peak_traced_bytes": 13787376
+        }
+      }
+    },
+    {
+      "circuit_id": "c6288",
+      "gates": 2416,
+      "sha256": "f6dbbe3e50c13d5b271b0c8e3b1c39a0d0bf5430f7080965548ae556f0982d53",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            12069500,
+            11700000,
+            11977600
+          ],
+          "median_elapsed_ns": 11977600,
+          "peak_traced_bytes": 2362395
+        },
+        "packed": {
+          "elapsed_ns": [
+            4325600,
+            3645500,
+            3692600
+          ],
+          "median_elapsed_ns": 3692600,
+          "peak_traced_bytes": 5272592
+        },
+        "sampling": {
+          "elapsed_ns": [
+            10754300,
+            11499500,
+            12142000
+          ],
+          "median_elapsed_ns": 11499500,
+          "peak_traced_bytes": 8049664
+        },
+        "ranking": {
+          "elapsed_ns": [
+            397281800,
+            387900400,
+            374779100
+          ],
+          "median_elapsed_ns": 387900400,
+          "peak_traced_bytes": 14365636
+        }
+      }
+    },
+    {
+      "circuit_id": "c7552",
+      "gates": 3512,
+      "sha256": "03b24e7d60d9035b73dff439fec40e32ea9e557604bc0e11008399c9e4768c51",
+      "operations": {
+        "parse": {
+          "elapsed_ns": [
+            17077700,
+            15904400,
+            17968700
+          ],
+          "median_elapsed_ns": 17077700,
+          "peak_traced_bytes": 3605591
+        },
+        "packed": {
+          "elapsed_ns": [
+            4851400,
+            4679600,
+            4706100
+          ],
+          "median_elapsed_ns": 4706100,
+          "peak_traced_bytes": 6536224
+        },
+        "sampling": {
+          "elapsed_ns": [
+            18367200,
+            20355000,
+            15540200
+          ],
+          "median_elapsed_ns": 18367200,
+          "peak_traced_bytes": 11162672
+        },
+        "ranking": {
+          "elapsed_ns": [
+            268255300,
+            271037500,
+            279000500
+          ],
+          "median_elapsed_ns": 271037500,
+          "peak_traced_bytes": 22268512
+        }
+      }
+    }
+  ],
+  "not_run": {
+    "flagged_gate_check": "The automated activation and forcing check was skipped."
+  }
+}
