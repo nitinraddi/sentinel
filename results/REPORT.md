@@ -41,9 +41,11 @@ Not run. This evaluation contains no independently reviewed circuits.
 ## Not run
 
 - **Node precision recall f1 ap.** Requires adjudicated positive cases and gate labels.
-- **Trojan top k and pr curves.** Requires independent confirmed-positive circuits.
+- **Trojan top k.** Requires independent confirmed-positive circuits.
+- **Pr curves.** No gate-level precision–recall curve was generated.
 - **Trigger family holdouts and stealth curve.** Requires confirmed cases with family and probability annotations.
-- **Supervised baselines.** Random Forest and logistic regression require reviewed training labels.
-- **Generator bias and external benchmarks.** No generated variants or vetted external positive corpus were evaluated.
+- **Supervised baselines.** Random Forest and logistic regression require suitable training labels and enough independent groups.
+- **Generator bias.** No generated variants were evaluated.
+- **External benchmarks.** No independently annotated external gate features were evaluated.
 
 See [evaluation methods and limitations](../docs/EVALUATION.md).

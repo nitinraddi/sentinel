@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "42e76933b43a8b1f9a1f3db4780c3e8c436e16da",
+  "git_commit": "b7fbb8cf789a9fa8ea35e0e70724cc6eb1ab0355",
   "seed": 2026,
   "config": {
     "scope": "all",
@@ -29,7 +29,7 @@
       10,
       20
     ],
-    "random_seed": "SHA-256 of seed and circuit checksum"
+    "random_seed": "SHA-256 of seed and circuit or feature checksum"
   },
   "cases": {
     "c1355": {
@@ -1998,9 +1998,11 @@
   },
   "not_run": {
     "node_precision_recall_f1_ap": "Requires adjudicated positive cases and gate labels.",
-    "trojan_top_k_and_pr_curves": "Requires independent confirmed-positive circuits.",
+    "trojan_top_k": "Requires independent confirmed-positive circuits.",
+    "pr_curves": "No gate-level precision\u2013recall curve was generated.",
     "trigger_family_holdouts_and_stealth_curve": "Requires confirmed cases with family and probability annotations.",
-    "supervised_baselines": "Random Forest and logistic regression require reviewed training labels.",
-    "generator_bias_and_external_benchmarks": "No generated variants or vetted external positive corpus were evaluated."
+    "supervised_baselines": "Random Forest and logistic regression require suitable training labels and enough independent groups.",
+    "generator_bias": "No generated variants were evaluated.",
+    "external_benchmarks": "No independently annotated external gate features were evaluated."
   }
 }
