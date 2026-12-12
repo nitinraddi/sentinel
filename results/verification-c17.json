@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "git_commit": "8a33ece4c8fe94746aca0c978386aa2c9263a77b",
+  "seed": null,
+  "config": {
+    "circuit": "data/iscas85/c17.bench",
+    "circuit_sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
+    "vectors": "data/checks/c17-vectors.json",
+    "vectors_sha256": "e6e3a76de40194cab1e8696c3c1b5fb089d66c8a8387003f97a74388db103c19",
+    "simulators": [
+      "scalar",
+      "bit_parallel"
+    ]
+  },
+  "evidence": {
+    "schema_version": 1,
+    "circuit_id": "c17",
+    "mode": "explicit_vectors",
+    "summary": {
+      "passed": 4,
+      "output_mismatch": 0,
+      "observed": 0,
+      "simulator_disagreement": 0
+    },
+    "cases": [
+      {
+        "case_id": "all-zero-inputs",
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "6": 0,
+          "7": 0
+        },
+        "expected_outputs": {
+          "22": 0,
+          "23": 0
+        },
+        "status": "passed",
+        "scalar_outputs": {
+          "22": 0,
+          "23": 0
+        },
+        "packed_outputs": {
+          "22": 0,
+          "23": 0
+        },
+        "mismatched_outputs": [],
+        "simulator_disagreements": []
+      },
+      {
+        "case_id": "first-output-high",
+        "inputs": {
+          "1": 1,
+          "2": 0,
+          "3": 1,
+          "6": 0,
+          "7": 0
+        },
+        "expected_outputs": {
+          "22": 1,
+          "23": 0
+        },
+        "status": "passed",
+        "scalar_outputs": {
+          "22": 1,
+          "23": 0
+        },
+        "packed_outputs": {
+          "22": 1,
+          "23": 0
+        },
+        "mismatched_outputs": [],
+        "simulator_disagreements": []
+      },
+      {
+        "case_id": "second-output-high",
+        "inputs": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "6": 0,
+          "7": 1
+        },
+        "expected_outputs": {
+          "22": 0,
+          "23": 1
+        },
+        "status": "passed",
+        "scalar_outputs": {
+          "22": 0,
+          "23": 1
+        },
+        "packed_outputs": {
+          "22": 0,
+          "23": 1
+        },
+        "mismatched_outputs": [],
+        "simulator_disagreements": []
+      },
+      {
+        "case_id": "both-outputs-high",
+        "inputs": {
+          "1": 0,
+          "2": 1,
+          "3": 0,
+          "6": 0,
+          "7": 0
+        },
+        "expected_outputs": {
+          "22": 1,
+          "23": 1
+        },
+        "status": "passed",
+        "scalar_outputs": {
+          "22": 1,
+          "23": 1
+        },
+        "packed_outputs": {
+          "22": 1,
+          "23": 1
+        },
+        "mismatched_outputs": [],
+        "simulator_disagreements": []
+      }
+    ]
+  }
+}
