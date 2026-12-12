@@ -23,3 +23,17 @@ sentinel dataset --review-dir ./reviewed --output results/dataset-reviewed.json
 ## How to explain this to a judge
 
 We check source files before using them and keep related designs together during evaluation. For example, c499 and c1355 go into the same fold because they implement equivalent behavior. That prevents a held-out test from scoring the model on a design whose equivalent was already in the training set.
+
+
+## Score original gate-level netlists
+
+For independently published Trojan cases, place the original files in `netlists/`, case provenance and base-group metadata in `cases.csv`, and only source-supported gate labels in `labels.csv`:
+
+```text
+data/external/
+  cases.csv
+  labels.csv
+  netlists/<case_id>.bench   # or structural .v
+```
+
+Run `sentinel dataset --netlist-dir data/external` to validate and fingerprint the source files. Run `sentinel eval --all --netlist-dir data/external` to compute SENTINEL features from those netlists and score them by grouped holdout. The label file lists published positive gates and may mark unclear annotations `unknown`; every unlisted gate also remains unknown. There is no externally prepared feature file in this path. For required columns and the supported structural Verilog subset, see [evaluation](../EVALUATION.md#direct-gate-level-netlists).

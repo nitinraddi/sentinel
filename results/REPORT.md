@@ -45,7 +45,7 @@ Not run. This evaluation contains no independently reviewed circuits.
 - **Pr curves.** No gate-level precision–recall curve was generated.
 - **Trigger family holdouts and stealth curve.** Requires confirmed cases with family and probability annotations.
 - **Supervised baselines.** Random Forest and logistic regression require suitable training labels and enough independent groups.
-- **Generator bias.** No generated variants were evaluated.
+- **Generator bias.** Synthetic variants are reported separately; one simple insertion pattern cannot characterize or rule out generator bias.
 - **External benchmarks.** No independently annotated external gate features were evaluated.
 
 See [evaluation methods and limitations](../docs/EVALUATION.md).

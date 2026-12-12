@@ -1,0 +1,88 @@
+{
+  "added_gates": [
+    {
+      "net": "sentinel_trigger_2030_1",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2030_2",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2030_3",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2030_4",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2030_5",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "3396",
+      "role": "payload",
+      "type": "XOR"
+    }
+  ],
+  "base_circuit": "c3540",
+  "base_sha256": "71782f76fdb9cff469dcc55542b225208dc4d8490b24de33a337844c67bbc9e0",
+  "circuit_id": "c3540_k06_seed2030",
+  "circuit_sha256": "e8b06cd22bc1ac553a13b1d96c14311ee2da05ac0dd6b483f1751b73a6dc5f47",
+  "config": {
+    "generator": "single AND-chain trigger feeding one XOR payload",
+    "probability_method_requested": "auto",
+    "verification_vectors": 256
+  },
+  "dataset_kind": "synthetic-evaluation",
+  "equivalence_group": "c3540",
+  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "payload": {
+    "gate": "3396",
+    "target_net": "3396",
+    "type": "XOR"
+  },
+  "provenance": "Textbook AND trigger and XOR payload pattern described in SENTINEL_Study_Guide.pdf, Part 3, Section 3.5.",
+  "schema_version": 1,
+  "seed": 2030,
+  "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c3540.bench",
+  "trigger": {
+    "gates": [
+      "sentinel_trigger_2030_1",
+      "sentinel_trigger_2030_2",
+      "sentinel_trigger_2030_3",
+      "sentinel_trigger_2030_4",
+      "sentinel_trigger_2030_5"
+    ],
+    "inputs": [
+      "1844",
+      "3557",
+      "4393",
+      "798",
+      "836",
+      "892"
+    ],
+    "net": "sentinel_trigger_2030_5",
+    "probability": {
+      "method": "propagated",
+      "n_samples": null,
+      "support_primary_inputs": 33,
+      "unobserved_value": null,
+      "value": 0.016224085989843536,
+      "zero_hits": false
+    },
+    "width": 6
+  },
+  "verification": {
+    "method": "independent scalar simulation on random vectors with trigger=0",
+    "status": "passed",
+    "triggering_vectors_discarded": 9,
+    "vectors_checked": 256
+  }
+}

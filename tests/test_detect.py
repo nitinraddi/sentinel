@@ -110,7 +110,7 @@ def test_analysis_cli_matches_with_and_without_sidecars(tmp_path):
 
 
 def test_detector_does_not_import_evaluation_or_labels():
-    forbidden_modules = {"eval", "generator", "labels", "benchmarks", "cli", "runs"}
+    forbidden_modules = {"eval", "generator", "synthetic", "labels", "benchmarks", "cli", "runs"}
     forbidden_names = {"ReviewAnnotation", "load_bench"}
     folder = Path(__file__).resolve().parents[1] / "src" / "sentinel" / "detect"
     for path in folder.rglob("*.py"):

@@ -1,0 +1,102 @@
+{
+  "added_gates": [
+    {
+      "net": "sentinel_trigger_2031_1",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2031_2",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2031_3",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2031_4",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2031_5",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2031_6",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2031_7",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "4954",
+      "role": "payload",
+      "type": "XOR"
+    }
+  ],
+  "base_circuit": "c5315",
+  "base_sha256": "9fae6a614d7f46adc64a4c8bd5beae989b80c71f2676c0ce87c10413a705d7ba",
+  "circuit_id": "c5315_k08_seed2031",
+  "circuit_sha256": "48af8dd7a6d69eb11998b5823e97db037da47ad576b5e77de22020660d4588c5",
+  "config": {
+    "generator": "single AND-chain trigger feeding one XOR payload",
+    "probability_method_requested": "auto",
+    "verification_vectors": 256
+  },
+  "dataset_kind": "synthetic-evaluation",
+  "equivalence_group": "c5315",
+  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "payload": {
+    "gate": "4954",
+    "target_net": "4954",
+    "type": "XOR"
+  },
+  "provenance": "Textbook AND trigger and XOR payload pattern described in SENTINEL_Study_Guide.pdf, Part 3, Section 3.5.",
+  "schema_version": 1,
+  "seed": 2031,
+  "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c5315.bench",
+  "trigger": {
+    "gates": [
+      "sentinel_trigger_2031_1",
+      "sentinel_trigger_2031_2",
+      "sentinel_trigger_2031_3",
+      "sentinel_trigger_2031_4",
+      "sentinel_trigger_2031_5",
+      "sentinel_trigger_2031_6",
+      "sentinel_trigger_2031_7"
+    ],
+    "inputs": [
+      "3000",
+      "3485",
+      "4088",
+      "4325",
+      "5116",
+      "5243",
+      "6097",
+      "7721"
+    ],
+    "net": "sentinel_trigger_2031_7",
+    "probability": {
+      "method": "propagated",
+      "n_samples": null,
+      "support_primary_inputs": 41,
+      "unobserved_value": null,
+      "value": 5.125793617792753e-05,
+      "zero_hits": false
+    },
+    "width": 8
+  },
+  "verification": {
+    "method": "independent scalar simulation on random vectors with trigger=0",
+    "status": "passed",
+    "triggering_vectors_discarded": 0,
+    "vectors_checked": 256
+  }
+}

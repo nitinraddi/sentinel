@@ -9,7 +9,7 @@ from typing import Literal
 from sentinel.benchmarks import DATA_DIR
 from sentinel.detect.features import extract_features
 from sentinel.detect.ranking import RankingInputs, score_contributions, total_score
-from sentinel.netlist import NetlistGraph, parse_bench
+from sentinel.netlist import NetlistGraph, parse_bench, parse_structural_verilog
 from sentinel.runs import run_metadata
 from sentinel.schemas import DetectorConfig, ReviewAnnotation
 
@@ -31,7 +31,11 @@ def _checked_bytes(path: str, expected: str) -> bytes:
 
 def _score_circuit(name: str, case: dict, config: DetectorConfig) -> dict[str, dict[str, float]]:
     contents = _checked_bytes(case["circuit_path"], case["sha256"])
-    circuit = parse_bench(contents.decode("utf-8-sig"), name=name)
+    suffix = Path(case["circuit_path"]).suffix.lower()
+    if suffix == ".v":
+        circuit = parse_structural_verilog(contents.decode("utf-8-sig"), name=name)
+    else:
+        circuit = parse_bench(contents.decode("utf-8-sig"), name=name)
     features = extract_features(NetlistGraph(circuit), config)
     return _score_features(features, case["sha256"], config)
 
@@ -122,7 +126,7 @@ def _evaluate_method(
 
 def evaluate(
     config: DetectorConfig, *, data_dir: Path = DATA_DIR, review_dir: Path | None = None,
-    external_dir: Path | None = None,
+    external_dir: Path | None = None, netlist_dir: Path | None = None,
     scope: Literal["all", "smoke"] = "all", target: float = .2, resamples: int = 2000,
 ) -> dict:
     """Evaluate alarms and optional review overlap without fitting a detector."""
@@ -133,7 +137,7 @@ def evaluate(
     if not 0 <= target < 1:
         raise ValueError("training alarm target must be in [0, 1)")
 
-    manifest, external = load_dataset(data_dir, review_dir, external_dir)
+    manifest, external, netlist_labels = load_dataset(data_dir, review_dir, external_dir, netlist_dir)
     cases = {
         name: case for name, case in manifest["cases"].items()
         if scope == "all" or case["equivalence_group"] in _SMOKE_GROUPS
@@ -163,11 +167,13 @@ def evaluate(
         f"rules_without_{omitted}": total_score({name: value for name, value in weights.items() if name != omitted})
         for omitted in _RULE_TERMS
     })
+    labels_for_eval = dict(external.labels) if external is not None else {}
+    labels_for_eval.update(netlist_labels)
     methods = {
         method: _evaluate_method(
             method, cases, folds, {name: scores[method] for name, scores in per_circuit.items()}, annotations,
             score_ceiling=ceiling, target=target, resamples=resamples, seed=config.seed,
-            external_labels=external.labels if external is not None else None,
+            external_labels=labels_for_eval or None,
         )
         for method, ceiling in ceilings.items()
     }
@@ -177,7 +183,7 @@ def evaluate(
         "pr_curves": "No gate-level precision–recall curve was generated.",
         "trigger_family_holdouts_and_stealth_curve": "Requires confirmed cases with family and probability annotations.",
         "supervised_baselines": "Random Forest and logistic regression require suitable training labels and enough independent groups.",
-        "generator_bias": "No generated variants were evaluated.",
+        "generator_bias": "Synthetic variants are reported separately; one simple insertion pattern cannot characterize or rule out generator bias.",
     }
     measured = methods["rules"].get("external_detection")
     if measured and measured["status"] == "measured":
@@ -201,4 +207,6 @@ def evaluate(
     }
     if external is not None:
         report["external_input_sha256"] = external.input_sha256
+    if "annotation_input_sha256" in manifest:
+        report["annotation_input_sha256"] = manifest["annotation_input_sha256"]
     return report

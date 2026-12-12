@@ -1,0 +1,81 @@
+{
+  "added_gates": [
+    {
+      "net": "sentinel_trigger_2029_1",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2029_2",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2029_3",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "sentinel_trigger_2029_4",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "2683",
+      "role": "payload",
+      "type": "XOR"
+    }
+  ],
+  "base_circuit": "c1908",
+  "base_sha256": "bed261c599a9a50e3a585386d47f6a82a67556ffa87745b0e941cca4c6ddf52e",
+  "circuit_id": "c1908_k05_seed2029",
+  "circuit_sha256": "c5964104403bad67385f861f4b09254ba828d062f0d5d81893b0274995bc3ec1",
+  "config": {
+    "generator": "single AND-chain trigger feeding one XOR payload",
+    "probability_method_requested": "auto",
+    "verification_vectors": 256
+  },
+  "dataset_kind": "synthetic-evaluation",
+  "equivalence_group": "c1908",
+  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "payload": {
+    "gate": "2683",
+    "target_net": "2683",
+    "type": "XOR"
+  },
+  "provenance": "Textbook AND trigger and XOR payload pattern described in SENTINEL_Study_Guide.pdf, Part 3, Section 3.5.",
+  "schema_version": 1,
+  "seed": 2029,
+  "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c1908.bench",
+  "trigger": {
+    "gates": [
+      "sentinel_trigger_2029_1",
+      "sentinel_trigger_2029_2",
+      "sentinel_trigger_2029_3",
+      "sentinel_trigger_2029_4"
+    ],
+    "inputs": [
+      "1037",
+      "1731",
+      "2038",
+      "2783",
+      "655"
+    ],
+    "net": "sentinel_trigger_2029_4",
+    "probability": {
+      "method": "propagated",
+      "n_samples": null,
+      "support_primary_inputs": 32,
+      "unobserved_value": null,
+      "value": 0.007857405258269603,
+      "zero_hits": false
+    },
+    "width": 5
+  },
+  "verification": {
+    "method": "independent scalar simulation on random vectors with trigger=0",
+    "status": "passed",
+    "triggering_vectors_discarded": 2,
+    "vectors_checked": 256
+  }
+}

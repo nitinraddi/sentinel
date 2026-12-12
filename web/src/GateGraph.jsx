@@ -3,12 +3,12 @@ import cytoscape from 'cytoscape';
 
 const style = [
   { selector: 'node', style: { width: 31, height: 31, label: 'data(net)', 'font-family': 'IBM Plex Mono, monospace',
-    'font-size': 10, color: '#ebf1f8', 'background-color': '#445c73', 'border-width': 1, 'border-color': '#728ba6',
+    'font-size': 10, color: '#3f4b47', 'background-color': '#f8faf8', 'border-width': 1, 'border-color': '#92a39a',
     'text-valign': 'center', 'text-halign': 'center' } },
-  { selector: '.flagged', style: { 'background-color': '#c8d8fb', 'border-color': '#e0eaff', color: '#17283c', 'font-weight': 700 } },
-  { selector: '.input', style: { shape: 'round-rectangle', 'background-color': '#26323e', 'border-color': '#8a9bb0' } },
-  { selector: '.active', style: { 'border-color': '#f5d28b', 'border-width': 4, 'z-index': 2 } },
-  { selector: 'edge', style: { width: 1.4, 'line-color': '#7490a7', 'target-arrow-color': '#7490a7',
+  { selector: '.flagged', style: { 'background-color': '#e6b6a8', 'border-color': '#b86f5c', color: '#493a34', 'font-weight': 700 } },
+  { selector: '.input', style: { shape: 'round-rectangle', 'background-color': '#e7eee9', 'border-color': '#91a097' } },
+  { selector: '.active', style: { 'border-color': '#bf9b73', 'border-width': 4, 'z-index': 2 } },
+  { selector: 'edge', style: { width: 1.4, 'line-color': '#93a49b', 'target-arrow-color': '#93a49b',
     'target-arrow-shape': 'triangle', 'curve-style': 'bezier', 'arrow-scale': .75 } },
 ];
 

@@ -1,0 +1,60 @@
+{
+  "added_gates": [
+    {
+      "net": "sentinel_trigger_2026_1",
+      "role": "trigger",
+      "type": "AND"
+    },
+    {
+      "net": "22",
+      "role": "payload",
+      "type": "XOR"
+    }
+  ],
+  "base_circuit": "c17",
+  "base_sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
+  "circuit_id": "c17_k02_seed2026",
+  "circuit_sha256": "5302f88f365a60cc0b8de96be9c20f5e5b603354a55e7aec085a9e40d8d8d001",
+  "config": {
+    "generator": "single AND-chain trigger feeding one XOR payload",
+    "probability_method_requested": "auto",
+    "verification_vectors": 256
+  },
+  "dataset_kind": "synthetic-evaluation",
+  "equivalence_group": "c17",
+  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "payload": {
+    "gate": "22",
+    "target_net": "22",
+    "type": "XOR"
+  },
+  "provenance": "Textbook AND trigger and XOR payload pattern described in SENTINEL_Study_Guide.pdf, Part 3, Section 3.5.",
+  "schema_version": 1,
+  "seed": 2026,
+  "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c17.bench",
+  "trigger": {
+    "gates": [
+      "sentinel_trigger_2026_1"
+    ],
+    "inputs": [
+      "6",
+      "7"
+    ],
+    "net": "sentinel_trigger_2026_1",
+    "probability": {
+      "method": "exact",
+      "n_samples": null,
+      "support_primary_inputs": 2,
+      "unobserved_value": null,
+      "value": 0.25,
+      "zero_hits": false
+    },
+    "width": 2
+  },
+  "verification": {
+    "method": "independent scalar simulation on random vectors with trigger=0",
+    "status": "passed",
+    "triggering_vectors_discarded": 98,
+    "vectors_checked": 256
+  }
+}

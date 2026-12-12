@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "b7fbb8cf789a9fa8ea35e0e70724cc6eb1ab0355",
+  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
   "seed": 2026,
   "config": {
     "scope": "all",
@@ -2002,7 +2002,7 @@
     "pr_curves": "No gate-level precision\u2013recall curve was generated.",
     "trigger_family_holdouts_and_stealth_curve": "Requires confirmed cases with family and probability annotations.",
     "supervised_baselines": "Random Forest and logistic regression require suitable training labels and enough independent groups.",
-    "generator_bias": "No generated variants were evaluated.",
+    "generator_bias": "Synthetic variants are reported separately; one simple insertion pattern cannot characterize or rule out generator bias.",
     "external_benchmarks": "No independently annotated external gate features were evaluated."
   }
 }

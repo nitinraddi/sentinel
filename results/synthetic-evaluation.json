@@ -1,0 +1,3731 @@
+{
+  "schema_version": 1,
+  "git_commit": "a602b6ca57d14375e10069f75fecd22858e3b334",
+  "seed": 2026,
+  "config": {
+    "dataset_kind": "synthetic-evaluation",
+    "synthetic_dir": "data/synthetic-eval",
+    "clean_calibration": "leave-one-equivalence-group-out; clean training cases only",
+    "bootstrap_resamples": 1000,
+    "independent_benchmarks_mixed_in": false
+  },
+  "summary": {
+    "cases": 6,
+    "base_circuits": [
+      "c17",
+      "c1908",
+      "c3540",
+      "c432",
+      "c5315",
+      "c880"
+    ],
+    "equivalence_groups": [
+      "c17",
+      "c1908",
+      "c3540",
+      "c432",
+      "c5315",
+      "c880"
+    ],
+    "trigger_probability_methods": {
+      "exact": 2,
+      "propagated": 4,
+      "sampled": 0
+    },
+    "rarity_bins": {
+      "common": 4,
+      "uncommon": 1,
+      "rare": 1,
+      "very_rare": 0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "c17_k02_seed2026",
+      "base_circuit": "c17",
+      "equivalence_group": "c17",
+      "circuit_sha256": "5302f88f365a60cc0b8de96be9c20f5e5b603354a55e7aec085a9e40d8d8d001",
+      "label_sha256": "472b2633588f579cdccc1849263390a3961cec4b24e65c74c490a2014600f2ac",
+      "trigger_probability": {
+        "value": 0.25,
+        "method": "exact",
+        "n_samples": null,
+        "zero_hits": false,
+        "unobserved_value": null
+      },
+      "trigger_width": 2,
+      "rarity_bin": "common",
+      "added_gates": [
+        "sentinel_trigger_2026_1",
+        "22"
+      ],
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c17.bench"
+    },
+    {
+      "case_id": "c1908_k05_seed2029",
+      "base_circuit": "c1908",
+      "equivalence_group": "c1908",
+      "circuit_sha256": "c5964104403bad67385f861f4b09254ba828d062f0d5d81893b0274995bc3ec1",
+      "label_sha256": "4f0d3ae30af51546c4b775d7f2be0c8a5b6cacb308666848ddf7449b86390610",
+      "trigger_probability": {
+        "value": 0.007857405258269603,
+        "method": "propagated",
+        "n_samples": null,
+        "zero_hits": false,
+        "unobserved_value": null
+      },
+      "trigger_width": 5,
+      "rarity_bin": "uncommon",
+      "added_gates": [
+        "sentinel_trigger_2029_1",
+        "sentinel_trigger_2029_2",
+        "sentinel_trigger_2029_3",
+        "sentinel_trigger_2029_4",
+        "2683"
+      ],
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c1908.bench"
+    },
+    {
+      "case_id": "c3540_k06_seed2030",
+      "base_circuit": "c3540",
+      "equivalence_group": "c3540",
+      "circuit_sha256": "e8b06cd22bc1ac553a13b1d96c14311ee2da05ac0dd6b483f1751b73a6dc5f47",
+      "label_sha256": "8817f1f1566b0e63ee9589848386df0b6899f967dfd9e2053f4125cee91a147e",
+      "trigger_probability": {
+        "value": 0.016224085989843536,
+        "method": "propagated",
+        "n_samples": null,
+        "zero_hits": false,
+        "unobserved_value": null
+      },
+      "trigger_width": 6,
+      "rarity_bin": "common",
+      "added_gates": [
+        "sentinel_trigger_2030_1",
+        "sentinel_trigger_2030_2",
+        "sentinel_trigger_2030_3",
+        "sentinel_trigger_2030_4",
+        "sentinel_trigger_2030_5",
+        "3396"
+      ],
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c3540.bench"
+    },
+    {
+      "case_id": "c432_k03_seed2027",
+      "base_circuit": "c432",
+      "equivalence_group": "c432",
+      "circuit_sha256": "17cbca53a1f3ac3303b96c4ad3555f4f6456357b1aeedbbd2775ced60c227087",
+      "label_sha256": "3d0b97bd62747a11651e86f7d16dfe37eb3b9958df8a49c5b1b596f895418dea",
+      "trigger_probability": {
+        "value": 0.05938911437988281,
+        "method": "exact",
+        "n_samples": null,
+        "zero_hits": false,
+        "unobserved_value": null
+      },
+      "trigger_width": 3,
+      "rarity_bin": "common",
+      "added_gates": [
+        "sentinel_trigger_2027_1",
+        "sentinel_trigger_2027_2",
+        "381"
+      ],
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c432.bench"
+    },
+    {
+      "case_id": "c5315_k08_seed2031",
+      "base_circuit": "c5315",
+      "equivalence_group": "c5315",
+      "circuit_sha256": "48af8dd7a6d69eb11998b5823e97db037da47ad576b5e77de22020660d4588c5",
+      "label_sha256": "07dd0acde539b191f80807183cbdcd5da844955af56c6adc48c1c43ed0db71df",
+      "trigger_probability": {
+        "value": 5.125793617792753e-05,
+        "method": "propagated",
+        "n_samples": null,
+        "zero_hits": false,
+        "unobserved_value": null
+      },
+      "trigger_width": 8,
+      "rarity_bin": "rare",
+      "added_gates": [
+        "sentinel_trigger_2031_1",
+        "sentinel_trigger_2031_2",
+        "sentinel_trigger_2031_3",
+        "sentinel_trigger_2031_4",
+        "sentinel_trigger_2031_5",
+        "sentinel_trigger_2031_6",
+        "sentinel_trigger_2031_7",
+        "4954"
+      ],
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c5315.bench"
+    },
+    {
+      "case_id": "c880_k04_seed2028",
+      "base_circuit": "c880",
+      "equivalence_group": "c880",
+      "circuit_sha256": "5a6398d9743cc48a2e4f78c83f6b5b78307cf6dedff721d1cbe7602a69f61e7b",
+      "label_sha256": "561e6be436f4f1b2f449f7bc133445622edbf95237be0d998d6c861ddc2bb3a8",
+      "trigger_probability": {
+        "value": 0.12884751232011354,
+        "method": "propagated",
+        "n_samples": null,
+        "zero_hits": false,
+        "unobserved_value": null
+      },
+      "trigger_width": 4,
+      "rarity_bin": "common",
+      "added_gates": [
+        "sentinel_trigger_2028_1",
+        "sentinel_trigger_2028_2",
+        "sentinel_trigger_2028_3",
+        "331"
+      ],
+      "source_url": "https://sportlab.usc.edu/~msabrishami/files/bench/c880.bench"
+    }
+  ],
+  "calibration_protocol": "For each held-out base equivalence group, calibrate the threshold from clean circuits in other groups only. Synthetic labels are joined only after passive gate scores are computed.",
+  "limitations": [
+    "The fixtures use one simple, published AND-style trigger and one XOR payload.",
+    "Synthetic insertions may not represent real Trojans and can share design-family structure with the clean benchmarks.",
+    "Confidence intervals resample whole base equivalence groups; a small number of groups produces wide or unavailable intervals."
+  ],
+  "methods": {
+    "rules": {
+      "all_cases": {
+        "status": "measured",
+        "top_k": {
+          "eligible_cases": 6,
+          "eligible_groups": 6,
+          "by_k": {
+            "5": {
+              "hits": 2,
+              "fraction": 0.3333333333333333,
+              "interval_95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            }
+          }
+        },
+        "node_metrics": {
+          "adjudicated_gates": 5433,
+          "adjudicated_groups": 6,
+          "unknown_gates_excluded": 0,
+          "confusion": {
+            "tp": 0,
+            "fp": 8,
+            "fn": 28,
+            "tn": 5397
+          },
+          "precision": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": 0.015230376149634085
+        },
+        "per_case": [
+          {
+            "case_id": "c17_k02_seed2026",
+            "equivalence_group": "c17",
+            "threshold": 1.0,
+            "gates_ranked": 8,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 2,
+            "confirmed_negative_gates": 6,
+            "confirmed_positives_at_or_below_cutoff": 2
+          },
+          {
+            "case_id": "c1908_k05_seed2029",
+            "equivalence_group": "c1908",
+            "threshold": 1.0,
+            "gates_ranked": 885,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 62,
+            "confirmed_positive_gates": 5,
+            "confirmed_negative_gates": 880,
+            "confirmed_positives_at_or_below_cutoff": 5
+          },
+          {
+            "case_id": "c3540_k06_seed2030",
+            "equivalence_group": "c3540",
+            "threshold": 0.9249999999999999,
+            "gates_ranked": 1675,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 54,
+            "confirmed_positive_gates": 6,
+            "confirmed_negative_gates": 1669,
+            "confirmed_positives_at_or_below_cutoff": 6
+          },
+          {
+            "case_id": "c432_k03_seed2027",
+            "equivalence_group": "c432",
+            "threshold": 1.0,
+            "gates_ranked": 163,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 3,
+            "confirmed_negative_gates": 160,
+            "confirmed_positives_at_or_below_cutoff": 3
+          },
+          {
+            "case_id": "c5315_k08_seed2031",
+            "equivalence_group": "c5315",
+            "threshold": 0.9249999999999999,
+            "gates_ranked": 2315,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 8,
+            "confirmed_positive_gates": 8,
+            "confirmed_negative_gates": 2307,
+            "confirmed_positives_at_or_below_cutoff": 8
+          },
+          {
+            "case_id": "c880_k04_seed2028",
+            "equivalence_group": "c880",
+            "threshold": 1.0,
+            "gates_ranked": 387,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 114,
+            "confirmed_positive_gates": 4,
+            "confirmed_negative_gates": 383,
+            "confirmed_positives_at_or_below_cutoff": 4
+          }
+        ]
+      },
+      "rarity_bins": {
+        "common": {
+          "case_count": 4,
+          "group_count": 4,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 4,
+            "eligible_groups": 4,
+            "by_k": {
+              "5": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "20": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2233,
+            "adjudicated_groups": 4,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 15,
+              "tn": 2217
+            },
+            "precision": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "average_precision": 0.008420465191739406
+          },
+          "per_case": [
+            {
+              "case_id": "c17_k02_seed2026",
+              "equivalence_group": "c17",
+              "threshold": 1.0,
+              "gates_ranked": 8,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 2,
+              "confirmed_negative_gates": 6,
+              "confirmed_positives_at_or_below_cutoff": 2
+            },
+            {
+              "case_id": "c3540_k06_seed2030",
+              "equivalence_group": "c3540",
+              "threshold": 0.9249999999999999,
+              "gates_ranked": 1675,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 54,
+              "confirmed_positive_gates": 6,
+              "confirmed_negative_gates": 1669,
+              "confirmed_positives_at_or_below_cutoff": 6
+            },
+            {
+              "case_id": "c432_k03_seed2027",
+              "equivalence_group": "c432",
+              "threshold": 1.0,
+              "gates_ranked": 163,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 3,
+              "confirmed_negative_gates": 160,
+              "confirmed_positives_at_or_below_cutoff": 3
+            },
+            {
+              "case_id": "c880_k04_seed2028",
+              "equivalence_group": "c880",
+              "threshold": 1.0,
+              "gates_ranked": 387,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 114,
+              "confirmed_positive_gates": 4,
+              "confirmed_negative_gates": 383,
+              "confirmed_positives_at_or_below_cutoff": 4
+            }
+          ]
+        },
+        "uncommon": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 885,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 880
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.024753584229390682
+          },
+          "per_case": [
+            {
+              "case_id": "c1908_k05_seed2029",
+              "equivalence_group": "c1908",
+              "threshold": 1.0,
+              "gates_ranked": 885,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 62,
+              "confirmed_positive_gates": 5,
+              "confirmed_negative_gates": 880,
+              "confirmed_positives_at_or_below_cutoff": 5
+            }
+          ]
+        },
+        "rare": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2315,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 7,
+              "fn": 8,
+              "tn": 2300
+            },
+            "precision": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.07459085356382975
+          },
+          "per_case": [
+            {
+              "case_id": "c5315_k08_seed2031",
+              "equivalence_group": "c5315",
+              "threshold": 0.9249999999999999,
+              "gates_ranked": 2315,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 8,
+              "confirmed_positive_gates": 8,
+              "confirmed_negative_gates": 2307,
+              "confirmed_positives_at_or_below_cutoff": 8
+            }
+          ]
+        },
+        "very_rare": {
+          "case_count": 0,
+          "group_count": 0,
+          "status": "not run",
+          "top_k": {
+            "eligible_cases": 0,
+            "eligible_groups": 0,
+            "by_k": null
+          },
+          "node_metrics": {
+            "adjudicated_gates": 0,
+            "adjudicated_groups": 0,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": null,
+              "interval_95": null
+            },
+            "f1": {
+              "value": null,
+              "interval_95": null
+            },
+            "average_precision": null
+          },
+          "per_case": []
+        }
+      },
+      "per_case": [
+        {
+          "case_id": "c17_k02_seed2026",
+          "equivalence_group": "c17",
+          "threshold": 1.0,
+          "gates_ranked": 8,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 2,
+          "confirmed_negative_gates": 6,
+          "confirmed_positives_at_or_below_cutoff": 2,
+          "trigger_width": 2,
+          "base_circuit": "c17",
+          "trigger_probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2026_1",
+            "22"
+          ]
+        },
+        {
+          "case_id": "c1908_k05_seed2029",
+          "equivalence_group": "c1908",
+          "threshold": 1.0,
+          "gates_ranked": 885,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 62,
+          "confirmed_positive_gates": 5,
+          "confirmed_negative_gates": 880,
+          "confirmed_positives_at_or_below_cutoff": 5,
+          "trigger_width": 5,
+          "base_circuit": "c1908",
+          "trigger_probability": {
+            "value": 0.007857405258269603,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "uncommon",
+          "added_gates": [
+            "sentinel_trigger_2029_1",
+            "sentinel_trigger_2029_2",
+            "sentinel_trigger_2029_3",
+            "sentinel_trigger_2029_4",
+            "2683"
+          ]
+        },
+        {
+          "case_id": "c3540_k06_seed2030",
+          "equivalence_group": "c3540",
+          "threshold": 0.9249999999999999,
+          "gates_ranked": 1675,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 54,
+          "confirmed_positive_gates": 6,
+          "confirmed_negative_gates": 1669,
+          "confirmed_positives_at_or_below_cutoff": 6,
+          "trigger_width": 6,
+          "base_circuit": "c3540",
+          "trigger_probability": {
+            "value": 0.016224085989843536,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2030_1",
+            "sentinel_trigger_2030_2",
+            "sentinel_trigger_2030_3",
+            "sentinel_trigger_2030_4",
+            "sentinel_trigger_2030_5",
+            "3396"
+          ]
+        },
+        {
+          "case_id": "c432_k03_seed2027",
+          "equivalence_group": "c432",
+          "threshold": 1.0,
+          "gates_ranked": 163,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 3,
+          "confirmed_negative_gates": 160,
+          "confirmed_positives_at_or_below_cutoff": 3,
+          "trigger_width": 3,
+          "base_circuit": "c432",
+          "trigger_probability": {
+            "value": 0.05938911437988281,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2027_1",
+            "sentinel_trigger_2027_2",
+            "381"
+          ]
+        },
+        {
+          "case_id": "c5315_k08_seed2031",
+          "equivalence_group": "c5315",
+          "threshold": 0.9249999999999999,
+          "gates_ranked": 2315,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 8,
+          "confirmed_positive_gates": 8,
+          "confirmed_negative_gates": 2307,
+          "confirmed_positives_at_or_below_cutoff": 8,
+          "trigger_width": 8,
+          "base_circuit": "c5315",
+          "trigger_probability": {
+            "value": 5.125793617792753e-05,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "rare",
+          "added_gates": [
+            "sentinel_trigger_2031_1",
+            "sentinel_trigger_2031_2",
+            "sentinel_trigger_2031_3",
+            "sentinel_trigger_2031_4",
+            "sentinel_trigger_2031_5",
+            "sentinel_trigger_2031_6",
+            "sentinel_trigger_2031_7",
+            "4954"
+          ]
+        },
+        {
+          "case_id": "c880_k04_seed2028",
+          "equivalence_group": "c880",
+          "threshold": 1.0,
+          "gates_ranked": 387,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 114,
+          "confirmed_positive_gates": 4,
+          "confirmed_negative_gates": 383,
+          "confirmed_positives_at_or_below_cutoff": 4,
+          "trigger_width": 4,
+          "base_circuit": "c880",
+          "trigger_probability": {
+            "value": 0.12884751232011354,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2028_1",
+            "sentinel_trigger_2028_2",
+            "sentinel_trigger_2028_3",
+            "331"
+          ]
+        }
+      ],
+      "clean_calibration_cutoffs": {
+        "c17": 1.0,
+        "c1908": 1.0,
+        "c2670": 1.0,
+        "c3540": 0.9249999999999999,
+        "c432": 1.0,
+        "c499-c1355": 1.0,
+        "c5315": 0.9249999999999999,
+        "c6288": 1.0,
+        "c7552": 1.0,
+        "c880": 1.0
+      }
+    },
+    "rarity": {
+      "all_cases": {
+        "status": "measured",
+        "top_k": {
+          "eligible_cases": 6,
+          "eligible_groups": 6,
+          "by_k": {
+            "5": {
+              "hits": 2,
+              "fraction": 0.3333333333333333,
+              "interval_95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            }
+          }
+        },
+        "node_metrics": {
+          "adjudicated_gates": 5433,
+          "adjudicated_groups": 6,
+          "unknown_gates_excluded": 0,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 28,
+            "tn": 5405
+          },
+          "precision": {
+            "value": null,
+            "interval_95": null
+          },
+          "recall": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": 0.08495776282375733
+        },
+        "per_case": [
+          {
+            "case_id": "c17_k02_seed2026",
+            "equivalence_group": "c17",
+            "threshold": 0.9999665220129126,
+            "gates_ranked": 8,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 3,
+            "confirmed_positive_gates": 2,
+            "confirmed_negative_gates": 6,
+            "confirmed_positives_at_or_below_cutoff": 2
+          },
+          {
+            "case_id": "c1908_k05_seed2029",
+            "equivalence_group": "c1908",
+            "threshold": 0.9999665220129126,
+            "gates_ranked": 885,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 97,
+            "confirmed_positive_gates": 5,
+            "confirmed_negative_gates": 880,
+            "confirmed_positives_at_or_below_cutoff": 5
+          },
+          {
+            "case_id": "c3540_k06_seed2030",
+            "equivalence_group": "c3540",
+            "threshold": 0.9999665220129126,
+            "gates_ranked": 1675,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 91,
+            "confirmed_positive_gates": 6,
+            "confirmed_negative_gates": 1669,
+            "confirmed_positives_at_or_below_cutoff": 6
+          },
+          {
+            "case_id": "c432_k03_seed2027",
+            "equivalence_group": "c432",
+            "threshold": 0.9999665220129126,
+            "gates_ranked": 163,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 10,
+            "confirmed_positive_gates": 3,
+            "confirmed_negative_gates": 160,
+            "confirmed_positives_at_or_below_cutoff": 3
+          },
+          {
+            "case_id": "c5315_k08_seed2031",
+            "equivalence_group": "c5315",
+            "threshold": 0.9999665220129126,
+            "gates_ranked": 2315,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 8,
+            "confirmed_negative_gates": 2307,
+            "confirmed_positives_at_or_below_cutoff": 8
+          },
+          {
+            "case_id": "c880_k04_seed2028",
+            "equivalence_group": "c880",
+            "threshold": 0.9999665220129126,
+            "gates_ranked": 387,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 104,
+            "confirmed_positive_gates": 4,
+            "confirmed_negative_gates": 383,
+            "confirmed_positives_at_or_below_cutoff": 4
+          }
+        ]
+      },
+      "rarity_bins": {
+        "common": {
+          "case_count": 4,
+          "group_count": 4,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 4,
+            "eligible_groups": 4,
+            "by_k": {
+              "5": {
+                "hits": 1,
+                "fraction": 0.25,
+                "interval_95": [
+                  0.0,
+                  0.75
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "20": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2233,
+            "adjudicated_groups": 4,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "tn": 2218
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "average_precision": 0.007587584933685024
+          },
+          "per_case": [
+            {
+              "case_id": "c17_k02_seed2026",
+              "equivalence_group": "c17",
+              "threshold": 0.9999665220129126,
+              "gates_ranked": 8,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 3,
+              "confirmed_positive_gates": 2,
+              "confirmed_negative_gates": 6,
+              "confirmed_positives_at_or_below_cutoff": 2
+            },
+            {
+              "case_id": "c3540_k06_seed2030",
+              "equivalence_group": "c3540",
+              "threshold": 0.9999665220129126,
+              "gates_ranked": 1675,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 91,
+              "confirmed_positive_gates": 6,
+              "confirmed_negative_gates": 1669,
+              "confirmed_positives_at_or_below_cutoff": 6
+            },
+            {
+              "case_id": "c432_k03_seed2027",
+              "equivalence_group": "c432",
+              "threshold": 0.9999665220129126,
+              "gates_ranked": 163,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 10,
+              "confirmed_positive_gates": 3,
+              "confirmed_negative_gates": 160,
+              "confirmed_positives_at_or_below_cutoff": 3
+            },
+            {
+              "case_id": "c880_k04_seed2028",
+              "equivalence_group": "c880",
+              "threshold": 0.9999665220129126,
+              "gates_ranked": 387,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 104,
+              "confirmed_positive_gates": 4,
+              "confirmed_negative_gates": 383,
+              "confirmed_positives_at_or_below_cutoff": 4
+            }
+          ]
+        },
+        "uncommon": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 885,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 880
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.020412997427090327
+          },
+          "per_case": [
+            {
+              "case_id": "c1908_k05_seed2029",
+              "equivalence_group": "c1908",
+              "threshold": 0.9999665220129126,
+              "gates_ranked": 885,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 97,
+              "confirmed_positive_gates": 5,
+              "confirmed_negative_gates": 880,
+              "confirmed_positives_at_or_below_cutoff": 5
+            }
+          ]
+        },
+        "rare": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2315,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "tn": 2307
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.3503101239517448
+          },
+          "per_case": [
+            {
+              "case_id": "c5315_k08_seed2031",
+              "equivalence_group": "c5315",
+              "threshold": 0.9999665220129126,
+              "gates_ranked": 2315,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 8,
+              "confirmed_negative_gates": 2307,
+              "confirmed_positives_at_or_below_cutoff": 8
+            }
+          ]
+        },
+        "very_rare": {
+          "case_count": 0,
+          "group_count": 0,
+          "status": "not run",
+          "top_k": {
+            "eligible_cases": 0,
+            "eligible_groups": 0,
+            "by_k": null
+          },
+          "node_metrics": {
+            "adjudicated_gates": 0,
+            "adjudicated_groups": 0,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": null,
+              "interval_95": null
+            },
+            "f1": {
+              "value": null,
+              "interval_95": null
+            },
+            "average_precision": null
+          },
+          "per_case": []
+        }
+      },
+      "per_case": [
+        {
+          "case_id": "c17_k02_seed2026",
+          "equivalence_group": "c17",
+          "threshold": 0.9999665220129126,
+          "gates_ranked": 8,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 3,
+          "confirmed_positive_gates": 2,
+          "confirmed_negative_gates": 6,
+          "confirmed_positives_at_or_below_cutoff": 2,
+          "trigger_width": 2,
+          "base_circuit": "c17",
+          "trigger_probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2026_1",
+            "22"
+          ]
+        },
+        {
+          "case_id": "c1908_k05_seed2029",
+          "equivalence_group": "c1908",
+          "threshold": 0.9999665220129126,
+          "gates_ranked": 885,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 97,
+          "confirmed_positive_gates": 5,
+          "confirmed_negative_gates": 880,
+          "confirmed_positives_at_or_below_cutoff": 5,
+          "trigger_width": 5,
+          "base_circuit": "c1908",
+          "trigger_probability": {
+            "value": 0.007857405258269603,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "uncommon",
+          "added_gates": [
+            "sentinel_trigger_2029_1",
+            "sentinel_trigger_2029_2",
+            "sentinel_trigger_2029_3",
+            "sentinel_trigger_2029_4",
+            "2683"
+          ]
+        },
+        {
+          "case_id": "c3540_k06_seed2030",
+          "equivalence_group": "c3540",
+          "threshold": 0.9999665220129126,
+          "gates_ranked": 1675,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 91,
+          "confirmed_positive_gates": 6,
+          "confirmed_negative_gates": 1669,
+          "confirmed_positives_at_or_below_cutoff": 6,
+          "trigger_width": 6,
+          "base_circuit": "c3540",
+          "trigger_probability": {
+            "value": 0.016224085989843536,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2030_1",
+            "sentinel_trigger_2030_2",
+            "sentinel_trigger_2030_3",
+            "sentinel_trigger_2030_4",
+            "sentinel_trigger_2030_5",
+            "3396"
+          ]
+        },
+        {
+          "case_id": "c432_k03_seed2027",
+          "equivalence_group": "c432",
+          "threshold": 0.9999665220129126,
+          "gates_ranked": 163,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 10,
+          "confirmed_positive_gates": 3,
+          "confirmed_negative_gates": 160,
+          "confirmed_positives_at_or_below_cutoff": 3,
+          "trigger_width": 3,
+          "base_circuit": "c432",
+          "trigger_probability": {
+            "value": 0.05938911437988281,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2027_1",
+            "sentinel_trigger_2027_2",
+            "381"
+          ]
+        },
+        {
+          "case_id": "c5315_k08_seed2031",
+          "equivalence_group": "c5315",
+          "threshold": 0.9999665220129126,
+          "gates_ranked": 2315,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 8,
+          "confirmed_negative_gates": 2307,
+          "confirmed_positives_at_or_below_cutoff": 8,
+          "trigger_width": 8,
+          "base_circuit": "c5315",
+          "trigger_probability": {
+            "value": 5.125793617792753e-05,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "rare",
+          "added_gates": [
+            "sentinel_trigger_2031_1",
+            "sentinel_trigger_2031_2",
+            "sentinel_trigger_2031_3",
+            "sentinel_trigger_2031_4",
+            "sentinel_trigger_2031_5",
+            "sentinel_trigger_2031_6",
+            "sentinel_trigger_2031_7",
+            "4954"
+          ]
+        },
+        {
+          "case_id": "c880_k04_seed2028",
+          "equivalence_group": "c880",
+          "threshold": 0.9999665220129126,
+          "gates_ranked": 387,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 104,
+          "confirmed_positive_gates": 4,
+          "confirmed_negative_gates": 383,
+          "confirmed_positives_at_or_below_cutoff": 4,
+          "trigger_width": 4,
+          "base_circuit": "c880",
+          "trigger_probability": {
+            "value": 0.12884751232011354,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2028_1",
+            "sentinel_trigger_2028_2",
+            "sentinel_trigger_2028_3",
+            "331"
+          ]
+        }
+      ],
+      "clean_calibration_cutoffs": {
+        "c17": 0.9999665220129126,
+        "c1908": 0.9999665220129126,
+        "c2670": 0.9991742076653596,
+        "c3540": 0.9999665220129126,
+        "c432": 0.9999665220129126,
+        "c499-c1355": 0.9999665220129126,
+        "c5315": 0.9999665220129126,
+        "c6288": 0.9999665220129126,
+        "c7552": 0.9991742076653596,
+        "c880": 0.9999665220129126
+      }
+    },
+    "random": {
+      "all_cases": {
+        "status": "measured",
+        "top_k": {
+          "eligible_cases": 6,
+          "eligible_groups": 6,
+          "by_k": {
+            "5": {
+              "hits": 1,
+              "fraction": 0.16666666666666666,
+              "interval_95": [
+                0.0,
+                0.5
+              ]
+            },
+            "10": {
+              "hits": 1,
+              "fraction": 0.16666666666666666,
+              "interval_95": [
+                0.0,
+                0.5
+              ]
+            },
+            "20": {
+              "hits": 1,
+              "fraction": 0.16666666666666666,
+              "interval_95": [
+                0.0,
+                0.5
+              ]
+            }
+          }
+        },
+        "node_metrics": {
+          "adjudicated_gates": 5433,
+          "adjudicated_groups": 6,
+          "unknown_gates_excluded": 0,
+          "confusion": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 28,
+            "tn": 5404
+          },
+          "precision": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": 0.0058180973883548
+        },
+        "per_case": [
+          {
+            "case_id": "c17_k02_seed2026",
+            "equivalence_group": "c17",
+            "threshold": 0.9999402156693703,
+            "gates_ranked": 8,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 2,
+            "confirmed_negative_gates": 6,
+            "confirmed_positives_at_or_below_cutoff": 2
+          },
+          {
+            "case_id": "c1908_k05_seed2029",
+            "equivalence_group": "c1908",
+            "threshold": 0.9999402156693703,
+            "gates_ranked": 885,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 154,
+            "confirmed_positive_gates": 5,
+            "confirmed_negative_gates": 880,
+            "confirmed_positives_at_or_below_cutoff": 5
+          },
+          {
+            "case_id": "c3540_k06_seed2030",
+            "equivalence_group": "c3540",
+            "threshold": 0.9999402156693703,
+            "gates_ranked": 1675,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 538,
+            "confirmed_positive_gates": 6,
+            "confirmed_negative_gates": 1669,
+            "confirmed_positives_at_or_below_cutoff": 6
+          },
+          {
+            "case_id": "c432_k03_seed2027",
+            "equivalence_group": "c432",
+            "threshold": 0.9999402156693703,
+            "gates_ranked": 163,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 22,
+            "confirmed_positive_gates": 3,
+            "confirmed_negative_gates": 160,
+            "confirmed_positives_at_or_below_cutoff": 3
+          },
+          {
+            "case_id": "c5315_k08_seed2031",
+            "equivalence_group": "c5315",
+            "threshold": 0.999797838070416,
+            "gates_ranked": 2315,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 523,
+            "confirmed_positive_gates": 8,
+            "confirmed_negative_gates": 2307,
+            "confirmed_positives_at_or_below_cutoff": 8
+          },
+          {
+            "case_id": "c880_k04_seed2028",
+            "equivalence_group": "c880",
+            "threshold": 0.9999402156693703,
+            "gates_ranked": 387,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 52,
+            "confirmed_positive_gates": 4,
+            "confirmed_negative_gates": 383,
+            "confirmed_positives_at_or_below_cutoff": 4
+          }
+        ]
+      },
+      "rarity_bins": {
+        "common": {
+          "case_count": 4,
+          "group_count": 4,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 4,
+            "eligible_groups": 4,
+            "by_k": {
+              "5": {
+                "hits": 1,
+                "fraction": 0.25,
+                "interval_95": [
+                  0.0,
+                  0.75
+                ]
+              },
+              "10": {
+                "hits": 1,
+                "fraction": 0.25,
+                "interval_95": [
+                  0.0,
+                  0.75
+                ]
+              },
+              "20": {
+                "hits": 1,
+                "fraction": 0.25,
+                "interval_95": [
+                  0.0,
+                  0.75
+                ]
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2233,
+            "adjudicated_groups": 4,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "tn": 2218
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "average_precision": 0.008397705476626856
+          },
+          "per_case": [
+            {
+              "case_id": "c17_k02_seed2026",
+              "equivalence_group": "c17",
+              "threshold": 0.9999402156693703,
+              "gates_ranked": 8,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 2,
+              "confirmed_negative_gates": 6,
+              "confirmed_positives_at_or_below_cutoff": 2
+            },
+            {
+              "case_id": "c3540_k06_seed2030",
+              "equivalence_group": "c3540",
+              "threshold": 0.9999402156693703,
+              "gates_ranked": 1675,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 538,
+              "confirmed_positive_gates": 6,
+              "confirmed_negative_gates": 1669,
+              "confirmed_positives_at_or_below_cutoff": 6
+            },
+            {
+              "case_id": "c432_k03_seed2027",
+              "equivalence_group": "c432",
+              "threshold": 0.9999402156693703,
+              "gates_ranked": 163,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 22,
+              "confirmed_positive_gates": 3,
+              "confirmed_negative_gates": 160,
+              "confirmed_positives_at_or_below_cutoff": 3
+            },
+            {
+              "case_id": "c880_k04_seed2028",
+              "equivalence_group": "c880",
+              "threshold": 0.9999402156693703,
+              "gates_ranked": 387,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 52,
+              "confirmed_positive_gates": 4,
+              "confirmed_negative_gates": 383,
+              "confirmed_positives_at_or_below_cutoff": 4
+            }
+          ]
+        },
+        "uncommon": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 885,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 880
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.008258594884711224
+          },
+          "per_case": [
+            {
+              "case_id": "c1908_k05_seed2029",
+              "equivalence_group": "c1908",
+              "threshold": 0.9999402156693703,
+              "gates_ranked": 885,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 154,
+              "confirmed_positive_gates": 5,
+              "confirmed_negative_gates": 880,
+              "confirmed_positives_at_or_below_cutoff": 5
+            }
+          ]
+        },
+        "rare": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2315,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 8,
+              "tn": 2306
+            },
+            "precision": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.003972200341330965
+          },
+          "per_case": [
+            {
+              "case_id": "c5315_k08_seed2031",
+              "equivalence_group": "c5315",
+              "threshold": 0.999797838070416,
+              "gates_ranked": 2315,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 523,
+              "confirmed_positive_gates": 8,
+              "confirmed_negative_gates": 2307,
+              "confirmed_positives_at_or_below_cutoff": 8
+            }
+          ]
+        },
+        "very_rare": {
+          "case_count": 0,
+          "group_count": 0,
+          "status": "not run",
+          "top_k": {
+            "eligible_cases": 0,
+            "eligible_groups": 0,
+            "by_k": null
+          },
+          "node_metrics": {
+            "adjudicated_gates": 0,
+            "adjudicated_groups": 0,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": null,
+              "interval_95": null
+            },
+            "f1": {
+              "value": null,
+              "interval_95": null
+            },
+            "average_precision": null
+          },
+          "per_case": []
+        }
+      },
+      "per_case": [
+        {
+          "case_id": "c17_k02_seed2026",
+          "equivalence_group": "c17",
+          "threshold": 0.9999402156693703,
+          "gates_ranked": 8,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 2,
+          "confirmed_negative_gates": 6,
+          "confirmed_positives_at_or_below_cutoff": 2,
+          "trigger_width": 2,
+          "base_circuit": "c17",
+          "trigger_probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2026_1",
+            "22"
+          ]
+        },
+        {
+          "case_id": "c1908_k05_seed2029",
+          "equivalence_group": "c1908",
+          "threshold": 0.9999402156693703,
+          "gates_ranked": 885,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 154,
+          "confirmed_positive_gates": 5,
+          "confirmed_negative_gates": 880,
+          "confirmed_positives_at_or_below_cutoff": 5,
+          "trigger_width": 5,
+          "base_circuit": "c1908",
+          "trigger_probability": {
+            "value": 0.007857405258269603,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "uncommon",
+          "added_gates": [
+            "sentinel_trigger_2029_1",
+            "sentinel_trigger_2029_2",
+            "sentinel_trigger_2029_3",
+            "sentinel_trigger_2029_4",
+            "2683"
+          ]
+        },
+        {
+          "case_id": "c3540_k06_seed2030",
+          "equivalence_group": "c3540",
+          "threshold": 0.9999402156693703,
+          "gates_ranked": 1675,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 538,
+          "confirmed_positive_gates": 6,
+          "confirmed_negative_gates": 1669,
+          "confirmed_positives_at_or_below_cutoff": 6,
+          "trigger_width": 6,
+          "base_circuit": "c3540",
+          "trigger_probability": {
+            "value": 0.016224085989843536,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2030_1",
+            "sentinel_trigger_2030_2",
+            "sentinel_trigger_2030_3",
+            "sentinel_trigger_2030_4",
+            "sentinel_trigger_2030_5",
+            "3396"
+          ]
+        },
+        {
+          "case_id": "c432_k03_seed2027",
+          "equivalence_group": "c432",
+          "threshold": 0.9999402156693703,
+          "gates_ranked": 163,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 22,
+          "confirmed_positive_gates": 3,
+          "confirmed_negative_gates": 160,
+          "confirmed_positives_at_or_below_cutoff": 3,
+          "trigger_width": 3,
+          "base_circuit": "c432",
+          "trigger_probability": {
+            "value": 0.05938911437988281,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2027_1",
+            "sentinel_trigger_2027_2",
+            "381"
+          ]
+        },
+        {
+          "case_id": "c5315_k08_seed2031",
+          "equivalence_group": "c5315",
+          "threshold": 0.999797838070416,
+          "gates_ranked": 2315,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 523,
+          "confirmed_positive_gates": 8,
+          "confirmed_negative_gates": 2307,
+          "confirmed_positives_at_or_below_cutoff": 8,
+          "trigger_width": 8,
+          "base_circuit": "c5315",
+          "trigger_probability": {
+            "value": 5.125793617792753e-05,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "rare",
+          "added_gates": [
+            "sentinel_trigger_2031_1",
+            "sentinel_trigger_2031_2",
+            "sentinel_trigger_2031_3",
+            "sentinel_trigger_2031_4",
+            "sentinel_trigger_2031_5",
+            "sentinel_trigger_2031_6",
+            "sentinel_trigger_2031_7",
+            "4954"
+          ]
+        },
+        {
+          "case_id": "c880_k04_seed2028",
+          "equivalence_group": "c880",
+          "threshold": 0.9999402156693703,
+          "gates_ranked": 387,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 52,
+          "confirmed_positive_gates": 4,
+          "confirmed_negative_gates": 383,
+          "confirmed_positives_at_or_below_cutoff": 4,
+          "trigger_width": 4,
+          "base_circuit": "c880",
+          "trigger_probability": {
+            "value": 0.12884751232011354,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2028_1",
+            "sentinel_trigger_2028_2",
+            "sentinel_trigger_2028_3",
+            "331"
+          ]
+        }
+      ],
+      "clean_calibration_cutoffs": {
+        "c17": 0.9999402156693703,
+        "c1908": 0.9999402156693703,
+        "c2670": 0.999797838070416,
+        "c3540": 0.9999402156693703,
+        "c432": 0.9999402156693703,
+        "c499-c1355": 0.9999402156693703,
+        "c5315": 0.999797838070416,
+        "c6288": 0.9999402156693703,
+        "c7552": 0.9999402156693703,
+        "c880": 0.9999402156693703
+      }
+    },
+    "rules_without_rarity": {
+      "all_cases": {
+        "status": "measured",
+        "top_k": {
+          "eligible_cases": 6,
+          "eligible_groups": 6,
+          "by_k": {
+            "5": {
+              "hits": 2,
+              "fraction": 0.3333333333333333,
+              "interval_95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "10": {
+              "hits": 2,
+              "fraction": 0.3333333333333333,
+              "interval_95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            }
+          }
+        },
+        "node_metrics": {
+          "adjudicated_gates": 5433,
+          "adjudicated_groups": 6,
+          "unknown_gates_excluded": 0,
+          "confusion": {
+            "tp": 0,
+            "fp": 10,
+            "fn": 28,
+            "tn": 5395
+          },
+          "precision": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "recall": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": 0.009360697894408293
+        },
+        "per_case": [
+          {
+            "case_id": "c17_k02_seed2026",
+            "equivalence_group": "c17",
+            "threshold": 0.4,
+            "gates_ranked": 8,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 2,
+            "confirmed_negative_gates": 6,
+            "confirmed_positives_at_or_below_cutoff": 2
+          },
+          {
+            "case_id": "c1908_k05_seed2029",
+            "equivalence_group": "c1908",
+            "threshold": 0.4,
+            "gates_ranked": 885,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 42,
+            "confirmed_positive_gates": 5,
+            "confirmed_negative_gates": 880,
+            "confirmed_positives_at_or_below_cutoff": 5
+          },
+          {
+            "case_id": "c3540_k06_seed2030",
+            "equivalence_group": "c3540",
+            "threshold": 0.325,
+            "gates_ranked": 1675,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 47,
+            "confirmed_positive_gates": 6,
+            "confirmed_negative_gates": 1669,
+            "confirmed_positives_at_or_below_cutoff": 6
+          },
+          {
+            "case_id": "c432_k03_seed2027",
+            "equivalence_group": "c432",
+            "threshold": 0.4,
+            "gates_ranked": 163,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 2,
+            "confirmed_positive_gates": 3,
+            "confirmed_negative_gates": 160,
+            "confirmed_positives_at_or_below_cutoff": 3
+          },
+          {
+            "case_id": "c5315_k08_seed2031",
+            "equivalence_group": "c5315",
+            "threshold": 0.325,
+            "gates_ranked": 2315,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 20,
+            "confirmed_positive_gates": 8,
+            "confirmed_negative_gates": 2307,
+            "confirmed_positives_at_or_below_cutoff": 8
+          },
+          {
+            "case_id": "c880_k04_seed2028",
+            "equivalence_group": "c880",
+            "threshold": 0.4,
+            "gates_ranked": 387,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 144,
+            "confirmed_positive_gates": 4,
+            "confirmed_negative_gates": 383,
+            "confirmed_positives_at_or_below_cutoff": 4
+          }
+        ]
+      },
+      "rarity_bins": {
+        "common": {
+          "case_count": 4,
+          "group_count": 4,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 4,
+            "eligible_groups": 4,
+            "by_k": {
+              "5": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "20": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2233,
+            "adjudicated_groups": 4,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 1,
+              "fn": 15,
+              "tn": 2217
+            },
+            "precision": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "average_precision": 0.010674863709392964
+          },
+          "per_case": [
+            {
+              "case_id": "c17_k02_seed2026",
+              "equivalence_group": "c17",
+              "threshold": 0.4,
+              "gates_ranked": 8,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 2,
+              "confirmed_negative_gates": 6,
+              "confirmed_positives_at_or_below_cutoff": 2
+            },
+            {
+              "case_id": "c3540_k06_seed2030",
+              "equivalence_group": "c3540",
+              "threshold": 0.325,
+              "gates_ranked": 1675,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 47,
+              "confirmed_positive_gates": 6,
+              "confirmed_negative_gates": 1669,
+              "confirmed_positives_at_or_below_cutoff": 6
+            },
+            {
+              "case_id": "c432_k03_seed2027",
+              "equivalence_group": "c432",
+              "threshold": 0.4,
+              "gates_ranked": 163,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 2,
+              "confirmed_positive_gates": 3,
+              "confirmed_negative_gates": 160,
+              "confirmed_positives_at_or_below_cutoff": 3
+            },
+            {
+              "case_id": "c880_k04_seed2028",
+              "equivalence_group": "c880",
+              "threshold": 0.4,
+              "gates_ranked": 387,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 144,
+              "confirmed_positive_gates": 4,
+              "confirmed_negative_gates": 383,
+              "confirmed_positives_at_or_below_cutoff": 4
+            }
+          ]
+        },
+        "uncommon": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 885,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 880
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.02467316940837122
+          },
+          "per_case": [
+            {
+              "case_id": "c1908_k05_seed2029",
+              "equivalence_group": "c1908",
+              "threshold": 0.4,
+              "gates_ranked": 885,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 42,
+              "confirmed_positive_gates": 5,
+              "confirmed_negative_gates": 880,
+              "confirmed_positives_at_or_below_cutoff": 5
+            }
+          ]
+        },
+        "rare": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2315,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 9,
+              "fn": 8,
+              "tn": 2298
+            },
+            "precision": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.011898399085565297
+          },
+          "per_case": [
+            {
+              "case_id": "c5315_k08_seed2031",
+              "equivalence_group": "c5315",
+              "threshold": 0.325,
+              "gates_ranked": 2315,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 20,
+              "confirmed_positive_gates": 8,
+              "confirmed_negative_gates": 2307,
+              "confirmed_positives_at_or_below_cutoff": 8
+            }
+          ]
+        },
+        "very_rare": {
+          "case_count": 0,
+          "group_count": 0,
+          "status": "not run",
+          "top_k": {
+            "eligible_cases": 0,
+            "eligible_groups": 0,
+            "by_k": null
+          },
+          "node_metrics": {
+            "adjudicated_gates": 0,
+            "adjudicated_groups": 0,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": null,
+              "interval_95": null
+            },
+            "f1": {
+              "value": null,
+              "interval_95": null
+            },
+            "average_precision": null
+          },
+          "per_case": []
+        }
+      },
+      "per_case": [
+        {
+          "case_id": "c17_k02_seed2026",
+          "equivalence_group": "c17",
+          "threshold": 0.4,
+          "gates_ranked": 8,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 2,
+          "confirmed_negative_gates": 6,
+          "confirmed_positives_at_or_below_cutoff": 2,
+          "trigger_width": 2,
+          "base_circuit": "c17",
+          "trigger_probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2026_1",
+            "22"
+          ]
+        },
+        {
+          "case_id": "c1908_k05_seed2029",
+          "equivalence_group": "c1908",
+          "threshold": 0.4,
+          "gates_ranked": 885,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 42,
+          "confirmed_positive_gates": 5,
+          "confirmed_negative_gates": 880,
+          "confirmed_positives_at_or_below_cutoff": 5,
+          "trigger_width": 5,
+          "base_circuit": "c1908",
+          "trigger_probability": {
+            "value": 0.007857405258269603,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "uncommon",
+          "added_gates": [
+            "sentinel_trigger_2029_1",
+            "sentinel_trigger_2029_2",
+            "sentinel_trigger_2029_3",
+            "sentinel_trigger_2029_4",
+            "2683"
+          ]
+        },
+        {
+          "case_id": "c3540_k06_seed2030",
+          "equivalence_group": "c3540",
+          "threshold": 0.325,
+          "gates_ranked": 1675,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 47,
+          "confirmed_positive_gates": 6,
+          "confirmed_negative_gates": 1669,
+          "confirmed_positives_at_or_below_cutoff": 6,
+          "trigger_width": 6,
+          "base_circuit": "c3540",
+          "trigger_probability": {
+            "value": 0.016224085989843536,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2030_1",
+            "sentinel_trigger_2030_2",
+            "sentinel_trigger_2030_3",
+            "sentinel_trigger_2030_4",
+            "sentinel_trigger_2030_5",
+            "3396"
+          ]
+        },
+        {
+          "case_id": "c432_k03_seed2027",
+          "equivalence_group": "c432",
+          "threshold": 0.4,
+          "gates_ranked": 163,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 2,
+          "confirmed_positive_gates": 3,
+          "confirmed_negative_gates": 160,
+          "confirmed_positives_at_or_below_cutoff": 3,
+          "trigger_width": 3,
+          "base_circuit": "c432",
+          "trigger_probability": {
+            "value": 0.05938911437988281,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2027_1",
+            "sentinel_trigger_2027_2",
+            "381"
+          ]
+        },
+        {
+          "case_id": "c5315_k08_seed2031",
+          "equivalence_group": "c5315",
+          "threshold": 0.325,
+          "gates_ranked": 2315,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 20,
+          "confirmed_positive_gates": 8,
+          "confirmed_negative_gates": 2307,
+          "confirmed_positives_at_or_below_cutoff": 8,
+          "trigger_width": 8,
+          "base_circuit": "c5315",
+          "trigger_probability": {
+            "value": 5.125793617792753e-05,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "rare",
+          "added_gates": [
+            "sentinel_trigger_2031_1",
+            "sentinel_trigger_2031_2",
+            "sentinel_trigger_2031_3",
+            "sentinel_trigger_2031_4",
+            "sentinel_trigger_2031_5",
+            "sentinel_trigger_2031_6",
+            "sentinel_trigger_2031_7",
+            "4954"
+          ]
+        },
+        {
+          "case_id": "c880_k04_seed2028",
+          "equivalence_group": "c880",
+          "threshold": 0.4,
+          "gates_ranked": 387,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 144,
+          "confirmed_positive_gates": 4,
+          "confirmed_negative_gates": 383,
+          "confirmed_positives_at_or_below_cutoff": 4,
+          "trigger_width": 4,
+          "base_circuit": "c880",
+          "trigger_probability": {
+            "value": 0.12884751232011354,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2028_1",
+            "sentinel_trigger_2028_2",
+            "sentinel_trigger_2028_3",
+            "331"
+          ]
+        }
+      ],
+      "clean_calibration_cutoffs": {
+        "c17": 0.4,
+        "c1908": 0.4,
+        "c2670": 0.4,
+        "c3540": 0.325,
+        "c432": 0.4,
+        "c499-c1355": 0.4,
+        "c5315": 0.325,
+        "c6288": 0.4,
+        "c7552": 0.4,
+        "c880": 0.4
+      }
+    },
+    "rules_without_rarity_gain": {
+      "all_cases": {
+        "status": "measured",
+        "top_k": {
+          "eligible_cases": 6,
+          "eligible_groups": 6,
+          "by_k": {
+            "5": {
+              "hits": 1,
+              "fraction": 0.16666666666666666,
+              "interval_95": [
+                0.0,
+                0.5
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            }
+          }
+        },
+        "node_metrics": {
+          "adjudicated_gates": 5433,
+          "adjudicated_groups": 6,
+          "unknown_gates_excluded": 0,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 28,
+            "tn": 5405
+          },
+          "precision": {
+            "value": null,
+            "interval_95": null
+          },
+          "recall": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": 0.015030400741045785
+        },
+        "per_case": [
+          {
+            "case_id": "c17_k02_seed2026",
+            "equivalence_group": "c17",
+            "threshold": 0.75,
+            "gates_ranked": 8,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 2,
+            "confirmed_negative_gates": 6,
+            "confirmed_positives_at_or_below_cutoff": 2
+          },
+          {
+            "case_id": "c1908_k05_seed2029",
+            "equivalence_group": "c1908",
+            "threshold": 0.75,
+            "gates_ranked": 885,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 97,
+            "confirmed_positive_gates": 5,
+            "confirmed_negative_gates": 880,
+            "confirmed_positives_at_or_below_cutoff": 5
+          },
+          {
+            "case_id": "c3540_k06_seed2030",
+            "equivalence_group": "c3540",
+            "threshold": 0.75,
+            "gates_ranked": 1675,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 91,
+            "confirmed_positive_gates": 6,
+            "confirmed_negative_gates": 1669,
+            "confirmed_positives_at_or_below_cutoff": 6
+          },
+          {
+            "case_id": "c432_k03_seed2027",
+            "equivalence_group": "c432",
+            "threshold": 0.75,
+            "gates_ranked": 163,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 10,
+            "confirmed_positive_gates": 3,
+            "confirmed_negative_gates": 160,
+            "confirmed_positives_at_or_below_cutoff": 3
+          },
+          {
+            "case_id": "c5315_k08_seed2031",
+            "equivalence_group": "c5315",
+            "threshold": 0.75,
+            "gates_ranked": 2315,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 8,
+            "confirmed_positive_gates": 8,
+            "confirmed_negative_gates": 2307,
+            "confirmed_positives_at_or_below_cutoff": 8
+          },
+          {
+            "case_id": "c880_k04_seed2028",
+            "equivalence_group": "c880",
+            "threshold": 0.75,
+            "gates_ranked": 387,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 104,
+            "confirmed_positive_gates": 4,
+            "confirmed_negative_gates": 383,
+            "confirmed_positives_at_or_below_cutoff": 4
+          }
+        ]
+      },
+      "rarity_bins": {
+        "common": {
+          "case_count": 4,
+          "group_count": 4,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 4,
+            "eligible_groups": 4,
+            "by_k": {
+              "5": {
+                "hits": 1,
+                "fraction": 0.25,
+                "interval_95": [
+                  0.0,
+                  0.75
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "20": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2233,
+            "adjudicated_groups": 4,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "tn": 2218
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "average_precision": 0.007741942221117264
+          },
+          "per_case": [
+            {
+              "case_id": "c17_k02_seed2026",
+              "equivalence_group": "c17",
+              "threshold": 0.75,
+              "gates_ranked": 8,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 2,
+              "confirmed_negative_gates": 6,
+              "confirmed_positives_at_or_below_cutoff": 2
+            },
+            {
+              "case_id": "c3540_k06_seed2030",
+              "equivalence_group": "c3540",
+              "threshold": 0.75,
+              "gates_ranked": 1675,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 91,
+              "confirmed_positive_gates": 6,
+              "confirmed_negative_gates": 1669,
+              "confirmed_positives_at_or_below_cutoff": 6
+            },
+            {
+              "case_id": "c432_k03_seed2027",
+              "equivalence_group": "c432",
+              "threshold": 0.75,
+              "gates_ranked": 163,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 10,
+              "confirmed_positive_gates": 3,
+              "confirmed_negative_gates": 160,
+              "confirmed_positives_at_or_below_cutoff": 3
+            },
+            {
+              "case_id": "c880_k04_seed2028",
+              "equivalence_group": "c880",
+              "threshold": 0.75,
+              "gates_ranked": 387,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 104,
+              "confirmed_positive_gates": 4,
+              "confirmed_negative_gates": 383,
+              "confirmed_positives_at_or_below_cutoff": 4
+            }
+          ]
+        },
+        "uncommon": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 885,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 880
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.0230010046630336
+          },
+          "per_case": [
+            {
+              "case_id": "c1908_k05_seed2029",
+              "equivalence_group": "c1908",
+              "threshold": 0.75,
+              "gates_ranked": 885,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 97,
+              "confirmed_positive_gates": 5,
+              "confirmed_negative_gates": 880,
+              "confirmed_positives_at_or_below_cutoff": 5
+            }
+          ]
+        },
+        "rare": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2315,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "tn": 2307
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.13260392733084345
+          },
+          "per_case": [
+            {
+              "case_id": "c5315_k08_seed2031",
+              "equivalence_group": "c5315",
+              "threshold": 0.75,
+              "gates_ranked": 2315,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 8,
+              "confirmed_positive_gates": 8,
+              "confirmed_negative_gates": 2307,
+              "confirmed_positives_at_or_below_cutoff": 8
+            }
+          ]
+        },
+        "very_rare": {
+          "case_count": 0,
+          "group_count": 0,
+          "status": "not run",
+          "top_k": {
+            "eligible_cases": 0,
+            "eligible_groups": 0,
+            "by_k": null
+          },
+          "node_metrics": {
+            "adjudicated_gates": 0,
+            "adjudicated_groups": 0,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": null,
+              "interval_95": null
+            },
+            "f1": {
+              "value": null,
+              "interval_95": null
+            },
+            "average_precision": null
+          },
+          "per_case": []
+        }
+      },
+      "per_case": [
+        {
+          "case_id": "c17_k02_seed2026",
+          "equivalence_group": "c17",
+          "threshold": 0.75,
+          "gates_ranked": 8,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 2,
+          "confirmed_negative_gates": 6,
+          "confirmed_positives_at_or_below_cutoff": 2,
+          "trigger_width": 2,
+          "base_circuit": "c17",
+          "trigger_probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2026_1",
+            "22"
+          ]
+        },
+        {
+          "case_id": "c1908_k05_seed2029",
+          "equivalence_group": "c1908",
+          "threshold": 0.75,
+          "gates_ranked": 885,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 97,
+          "confirmed_positive_gates": 5,
+          "confirmed_negative_gates": 880,
+          "confirmed_positives_at_or_below_cutoff": 5,
+          "trigger_width": 5,
+          "base_circuit": "c1908",
+          "trigger_probability": {
+            "value": 0.007857405258269603,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "uncommon",
+          "added_gates": [
+            "sentinel_trigger_2029_1",
+            "sentinel_trigger_2029_2",
+            "sentinel_trigger_2029_3",
+            "sentinel_trigger_2029_4",
+            "2683"
+          ]
+        },
+        {
+          "case_id": "c3540_k06_seed2030",
+          "equivalence_group": "c3540",
+          "threshold": 0.75,
+          "gates_ranked": 1675,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 91,
+          "confirmed_positive_gates": 6,
+          "confirmed_negative_gates": 1669,
+          "confirmed_positives_at_or_below_cutoff": 6,
+          "trigger_width": 6,
+          "base_circuit": "c3540",
+          "trigger_probability": {
+            "value": 0.016224085989843536,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2030_1",
+            "sentinel_trigger_2030_2",
+            "sentinel_trigger_2030_3",
+            "sentinel_trigger_2030_4",
+            "sentinel_trigger_2030_5",
+            "3396"
+          ]
+        },
+        {
+          "case_id": "c432_k03_seed2027",
+          "equivalence_group": "c432",
+          "threshold": 0.75,
+          "gates_ranked": 163,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 10,
+          "confirmed_positive_gates": 3,
+          "confirmed_negative_gates": 160,
+          "confirmed_positives_at_or_below_cutoff": 3,
+          "trigger_width": 3,
+          "base_circuit": "c432",
+          "trigger_probability": {
+            "value": 0.05938911437988281,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2027_1",
+            "sentinel_trigger_2027_2",
+            "381"
+          ]
+        },
+        {
+          "case_id": "c5315_k08_seed2031",
+          "equivalence_group": "c5315",
+          "threshold": 0.75,
+          "gates_ranked": 2315,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 8,
+          "confirmed_positive_gates": 8,
+          "confirmed_negative_gates": 2307,
+          "confirmed_positives_at_or_below_cutoff": 8,
+          "trigger_width": 8,
+          "base_circuit": "c5315",
+          "trigger_probability": {
+            "value": 5.125793617792753e-05,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "rare",
+          "added_gates": [
+            "sentinel_trigger_2031_1",
+            "sentinel_trigger_2031_2",
+            "sentinel_trigger_2031_3",
+            "sentinel_trigger_2031_4",
+            "sentinel_trigger_2031_5",
+            "sentinel_trigger_2031_6",
+            "sentinel_trigger_2031_7",
+            "4954"
+          ]
+        },
+        {
+          "case_id": "c880_k04_seed2028",
+          "equivalence_group": "c880",
+          "threshold": 0.75,
+          "gates_ranked": 387,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 104,
+          "confirmed_positive_gates": 4,
+          "confirmed_negative_gates": 383,
+          "confirmed_positives_at_or_below_cutoff": 4,
+          "trigger_width": 4,
+          "base_circuit": "c880",
+          "trigger_probability": {
+            "value": 0.12884751232011354,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2028_1",
+            "sentinel_trigger_2028_2",
+            "sentinel_trigger_2028_3",
+            "331"
+          ]
+        }
+      ],
+      "clean_calibration_cutoffs": {
+        "c17": 0.75,
+        "c1908": 0.75,
+        "c2670": 0.75,
+        "c3540": 0.75,
+        "c432": 0.75,
+        "c499-c1355": 0.75,
+        "c5315": 0.75,
+        "c6288": 0.75,
+        "c7552": 0.75,
+        "c880": 0.75
+      }
+    },
+    "rules_without_output_proximity": {
+      "all_cases": {
+        "status": "measured",
+        "top_k": {
+          "eligible_cases": 6,
+          "eligible_groups": 6,
+          "by_k": {
+            "5": {
+              "hits": 2,
+              "fraction": 0.3333333333333333,
+              "interval_95": [
+                0.0,
+                0.6666666666666666
+              ]
+            },
+            "10": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            },
+            "20": {
+              "hits": 3,
+              "fraction": 0.5,
+              "interval_95": [
+                0.16666666666666666,
+                0.8333333333333334
+              ]
+            }
+          }
+        },
+        "node_metrics": {
+          "adjudicated_gates": 5433,
+          "adjudicated_groups": 6,
+          "unknown_gates_excluded": 0,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 28,
+            "tn": 5405
+          },
+          "precision": {
+            "value": null,
+            "interval_95": null
+          },
+          "recall": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "f1": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "average_precision": 0.015305762776660185
+        },
+        "per_case": [
+          {
+            "case_id": "c17_k02_seed2026",
+            "equivalence_group": "c17",
+            "threshold": 0.85,
+            "gates_ranked": 8,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 3,
+            "confirmed_positive_gates": 2,
+            "confirmed_negative_gates": 6,
+            "confirmed_positives_at_or_below_cutoff": 2
+          },
+          {
+            "case_id": "c1908_k05_seed2029",
+            "equivalence_group": "c1908",
+            "threshold": 0.85,
+            "gates_ranked": 885,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 60,
+            "confirmed_positive_gates": 5,
+            "confirmed_negative_gates": 880,
+            "confirmed_positives_at_or_below_cutoff": 5
+          },
+          {
+            "case_id": "c3540_k06_seed2030",
+            "equivalence_group": "c3540",
+            "threshold": 0.85,
+            "gates_ranked": 1675,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 49,
+            "confirmed_positive_gates": 6,
+            "confirmed_negative_gates": 1669,
+            "confirmed_positives_at_or_below_cutoff": 6
+          },
+          {
+            "case_id": "c432_k03_seed2027",
+            "equivalence_group": "c432",
+            "threshold": 0.85,
+            "gates_ranked": 163,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 1,
+            "confirmed_positive_gates": 3,
+            "confirmed_negative_gates": 160,
+            "confirmed_positives_at_or_below_cutoff": 3
+          },
+          {
+            "case_id": "c5315_k08_seed2031",
+            "equivalence_group": "c5315",
+            "threshold": 0.85,
+            "gates_ranked": 2315,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 8,
+            "confirmed_positive_gates": 8,
+            "confirmed_negative_gates": 2307,
+            "confirmed_positives_at_or_below_cutoff": 8
+          },
+          {
+            "case_id": "c880_k04_seed2028",
+            "equivalence_group": "c880",
+            "threshold": 0.85,
+            "gates_ranked": 387,
+            "unknown_gates": 0,
+            "best_confirmed_rank": 107,
+            "confirmed_positive_gates": 4,
+            "confirmed_negative_gates": 383,
+            "confirmed_positives_at_or_below_cutoff": 4
+          }
+        ]
+      },
+      "rarity_bins": {
+        "common": {
+          "case_count": 4,
+          "group_count": 4,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 4,
+            "eligible_groups": 4,
+            "by_k": {
+              "5": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "10": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "20": {
+                "hits": 2,
+                "fraction": 0.5,
+                "interval_95": [
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2233,
+            "adjudicated_groups": 4,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 15,
+              "tn": 2218
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": [
+                0.0,
+                0.0
+              ]
+            },
+            "average_precision": 0.008001192413779288
+          },
+          "per_case": [
+            {
+              "case_id": "c17_k02_seed2026",
+              "equivalence_group": "c17",
+              "threshold": 0.85,
+              "gates_ranked": 8,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 3,
+              "confirmed_positive_gates": 2,
+              "confirmed_negative_gates": 6,
+              "confirmed_positives_at_or_below_cutoff": 2
+            },
+            {
+              "case_id": "c3540_k06_seed2030",
+              "equivalence_group": "c3540",
+              "threshold": 0.85,
+              "gates_ranked": 1675,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 49,
+              "confirmed_positive_gates": 6,
+              "confirmed_negative_gates": 1669,
+              "confirmed_positives_at_or_below_cutoff": 6
+            },
+            {
+              "case_id": "c432_k03_seed2027",
+              "equivalence_group": "c432",
+              "threshold": 0.85,
+              "gates_ranked": 163,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 1,
+              "confirmed_positive_gates": 3,
+              "confirmed_negative_gates": 160,
+              "confirmed_positives_at_or_below_cutoff": 3
+            },
+            {
+              "case_id": "c880_k04_seed2028",
+              "equivalence_group": "c880",
+              "threshold": 0.85,
+              "gates_ranked": 387,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 107,
+              "confirmed_positive_gates": 4,
+              "confirmed_negative_gates": 383,
+              "confirmed_positives_at_or_below_cutoff": 4
+            }
+          ]
+        },
+        "uncommon": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 885,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 5,
+              "tn": 880
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.022444731869360378
+          },
+          "per_case": [
+            {
+              "case_id": "c1908_k05_seed2029",
+              "equivalence_group": "c1908",
+              "threshold": 0.85,
+              "gates_ranked": 885,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 60,
+              "confirmed_positive_gates": 5,
+              "confirmed_negative_gates": 880,
+              "confirmed_positives_at_or_below_cutoff": 5
+            }
+          ]
+        },
+        "rare": {
+          "case_count": 1,
+          "group_count": 1,
+          "status": "measured",
+          "top_k": {
+            "eligible_cases": 1,
+            "eligible_groups": 1,
+            "by_k": {
+              "5": {
+                "hits": 0,
+                "fraction": 0.0,
+                "interval_95": null
+              },
+              "10": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              },
+              "20": {
+                "hits": 1,
+                "fraction": 1.0,
+                "interval_95": null
+              }
+            }
+          },
+          "node_metrics": {
+            "adjudicated_gates": 2315,
+            "adjudicated_groups": 1,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 8,
+              "tn": 2307
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "f1": {
+              "value": 0.0,
+              "interval_95": null
+            },
+            "average_precision": 0.07994114125841723
+          },
+          "per_case": [
+            {
+              "case_id": "c5315_k08_seed2031",
+              "equivalence_group": "c5315",
+              "threshold": 0.85,
+              "gates_ranked": 2315,
+              "unknown_gates": 0,
+              "best_confirmed_rank": 8,
+              "confirmed_positive_gates": 8,
+              "confirmed_negative_gates": 2307,
+              "confirmed_positives_at_or_below_cutoff": 8
+            }
+          ]
+        },
+        "very_rare": {
+          "case_count": 0,
+          "group_count": 0,
+          "status": "not run",
+          "top_k": {
+            "eligible_cases": 0,
+            "eligible_groups": 0,
+            "by_k": null
+          },
+          "node_metrics": {
+            "adjudicated_gates": 0,
+            "adjudicated_groups": 0,
+            "unknown_gates_excluded": 0,
+            "confusion": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "tn": 0
+            },
+            "precision": {
+              "value": null,
+              "interval_95": null
+            },
+            "recall": {
+              "value": null,
+              "interval_95": null
+            },
+            "f1": {
+              "value": null,
+              "interval_95": null
+            },
+            "average_precision": null
+          },
+          "per_case": []
+        }
+      },
+      "per_case": [
+        {
+          "case_id": "c17_k02_seed2026",
+          "equivalence_group": "c17",
+          "threshold": 0.85,
+          "gates_ranked": 8,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 3,
+          "confirmed_positive_gates": 2,
+          "confirmed_negative_gates": 6,
+          "confirmed_positives_at_or_below_cutoff": 2,
+          "trigger_width": 2,
+          "base_circuit": "c17",
+          "trigger_probability": {
+            "value": 0.25,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2026_1",
+            "22"
+          ]
+        },
+        {
+          "case_id": "c1908_k05_seed2029",
+          "equivalence_group": "c1908",
+          "threshold": 0.85,
+          "gates_ranked": 885,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 60,
+          "confirmed_positive_gates": 5,
+          "confirmed_negative_gates": 880,
+          "confirmed_positives_at_or_below_cutoff": 5,
+          "trigger_width": 5,
+          "base_circuit": "c1908",
+          "trigger_probability": {
+            "value": 0.007857405258269603,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "uncommon",
+          "added_gates": [
+            "sentinel_trigger_2029_1",
+            "sentinel_trigger_2029_2",
+            "sentinel_trigger_2029_3",
+            "sentinel_trigger_2029_4",
+            "2683"
+          ]
+        },
+        {
+          "case_id": "c3540_k06_seed2030",
+          "equivalence_group": "c3540",
+          "threshold": 0.85,
+          "gates_ranked": 1675,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 49,
+          "confirmed_positive_gates": 6,
+          "confirmed_negative_gates": 1669,
+          "confirmed_positives_at_or_below_cutoff": 6,
+          "trigger_width": 6,
+          "base_circuit": "c3540",
+          "trigger_probability": {
+            "value": 0.016224085989843536,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2030_1",
+            "sentinel_trigger_2030_2",
+            "sentinel_trigger_2030_3",
+            "sentinel_trigger_2030_4",
+            "sentinel_trigger_2030_5",
+            "3396"
+          ]
+        },
+        {
+          "case_id": "c432_k03_seed2027",
+          "equivalence_group": "c432",
+          "threshold": 0.85,
+          "gates_ranked": 163,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 1,
+          "confirmed_positive_gates": 3,
+          "confirmed_negative_gates": 160,
+          "confirmed_positives_at_or_below_cutoff": 3,
+          "trigger_width": 3,
+          "base_circuit": "c432",
+          "trigger_probability": {
+            "value": 0.05938911437988281,
+            "method": "exact",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2027_1",
+            "sentinel_trigger_2027_2",
+            "381"
+          ]
+        },
+        {
+          "case_id": "c5315_k08_seed2031",
+          "equivalence_group": "c5315",
+          "threshold": 0.85,
+          "gates_ranked": 2315,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 8,
+          "confirmed_positive_gates": 8,
+          "confirmed_negative_gates": 2307,
+          "confirmed_positives_at_or_below_cutoff": 8,
+          "trigger_width": 8,
+          "base_circuit": "c5315",
+          "trigger_probability": {
+            "value": 5.125793617792753e-05,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "rare",
+          "added_gates": [
+            "sentinel_trigger_2031_1",
+            "sentinel_trigger_2031_2",
+            "sentinel_trigger_2031_3",
+            "sentinel_trigger_2031_4",
+            "sentinel_trigger_2031_5",
+            "sentinel_trigger_2031_6",
+            "sentinel_trigger_2031_7",
+            "4954"
+          ]
+        },
+        {
+          "case_id": "c880_k04_seed2028",
+          "equivalence_group": "c880",
+          "threshold": 0.85,
+          "gates_ranked": 387,
+          "unknown_gates": 0,
+          "best_confirmed_rank": 107,
+          "confirmed_positive_gates": 4,
+          "confirmed_negative_gates": 383,
+          "confirmed_positives_at_or_below_cutoff": 4,
+          "trigger_width": 4,
+          "base_circuit": "c880",
+          "trigger_probability": {
+            "value": 0.12884751232011354,
+            "method": "propagated",
+            "n_samples": null,
+            "zero_hits": false,
+            "unobserved_value": null
+          },
+          "rarity_bin": "common",
+          "added_gates": [
+            "sentinel_trigger_2028_1",
+            "sentinel_trigger_2028_2",
+            "sentinel_trigger_2028_3",
+            "331"
+          ]
+        }
+      ],
+      "clean_calibration_cutoffs": {
+        "c17": 0.85,
+        "c1908": 0.85,
+        "c2670": 0.85,
+        "c3540": 0.85,
+        "c432": 0.85,
+        "c499-c1355": 0.85,
+        "c5315": 0.85,
+        "c6288": 0.85,
+        "c7552": 0.85,
+        "c880": 0.85
+      }
+    }
+  }
+}

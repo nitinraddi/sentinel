@@ -13,11 +13,13 @@ from .eval.dataset import build_dataset
 from .eval.evaluation import evaluate
 from .eval.report import write_evaluation
 from .eval.scalability import profile_suite, write_profile
+from .eval.synthetic_evaluation import evaluate_synthetic, write_synthetic_evaluation
 from .netlist import NetlistGraph, load_bench, parse_bench
 from .runs import run_metadata, write_json
 from .schemas import (
     Circuit, DetectionResult, DetectorConfig, Probability, ReviewAnnotation, VectorSuite, VerificationEvidence,
 )
+from .synthetic import DEFAULT_OUTPUT_DIR, build_synthetic_case
 from .sim import exact_probabilities, propagated_probabilities, sampled_probabilities
 from .sim.probability import DEFAULT_SEED, MAX_EXACT_INPUTS
 from .verify import parse_vector_suite, verify_vectors
@@ -59,7 +61,7 @@ def run_analysis(args: argparse.Namespace) -> None:
 
 def run_dataset(args: argparse.Namespace) -> None:
     """Validate the entire corpus before writing the grouped manifest."""
-    report = build_dataset(args.data_dir, args.review_dir, args.external_dir)
+    report = build_dataset(args.data_dir, args.review_dir, args.external_dir, args.netlist_dir)
     write_json(args.output, report)
     summary = report["summary"]
     print(
@@ -68,13 +70,15 @@ def run_dataset(args: argparse.Namespace) -> None:
     )
     if "external_feature_circuits" in summary:
         print(f"Included {summary['external_feature_circuits']} external cases with passive gate measurements.")
+    if summary.get("external_netlists"):
+        print(f"Parsed {summary['external_netlists']} external gate-level netlists and computed their features locally.")
 
 
 def run_evaluation(args: argparse.Namespace) -> None:
     """Evaluate the fixed rankings and publish the measured artifacts."""
     report = evaluate(
         load_detector_config(args.config), data_dir=args.data_dir, review_dir=args.review_dir, scope=args.scope,
-        external_dir=args.external_dir, target=args.alarm_target, resamples=args.bootstrap,
+        external_dir=args.external_dir, netlist_dir=args.netlist_dir, target=args.alarm_target, resamples=args.bootstrap,
     )
     write_evaluation(args.output_dir, report)
     print(f"Evaluated {len(report['cases'])} circuits in {len(report['folds'])} folds. Wrote {args.output_dir / 'REPORT.md'}.")
@@ -88,6 +92,41 @@ def run_profile(args: argparse.Namespace) -> None:
     )
     write_profile(args.output_dir, report)
     print(f"Measured {len(report['circuits'])} clean circuits. Wrote {args.output_dir / 'scalability.json'}.")
+
+
+def run_synthetic_build(args: argparse.Namespace) -> None:
+    """Create one labeled synthetic-only evaluation fixture."""
+    result = build_synthetic_case(
+        args.base_circuit,
+        seed=args.seed,
+        trigger_width=args.trigger_width,
+        data_dir=args.data_dir,
+        output_dir=args.output_dir,
+        probability_method=args.probability_method,
+        probability_samples=args.probability_samples,
+        verification_vectors=args.verification_vectors,
+    )
+    probability = result["record"]["trigger"]["probability"]
+    value = probability["value"]
+    rendered = f"{value:.8g}" if value is not None else f"unobserved at 1/{probability['n_samples']} samples"
+    print(f"Wrote synthetic-evaluation circuit: {result['circuit']}")
+    print(f"Wrote separate ground-truth labels: {result['labels']}")
+    print(f"Trigger probability: {rendered} ({probability['method']})")
+    print(f"Clean-equivalence check: {result['record']['verification']['status']} ({result['record']['verification']['vectors_checked']} non-triggering vectors)")
+
+
+def run_synthetic_evaluation(args: argparse.Namespace) -> None:
+    """Evaluate synthetic fixtures with clean-only grouped calibration."""
+    report = evaluate_synthetic(
+        load_detector_config(args.config), synthetic_dir=args.synthetic_dir, data_dir=args.data_dir,
+        target=args.alarm_target, resamples=args.bootstrap,
+    )
+    write_synthetic_evaluation(report, args.output_dir)
+    summary = report["summary"]
+    print(
+        f"Evaluated {summary['cases']} synthetic cases across {len(summary['equivalence_groups'])} groups. "
+        f"Wrote {args.output_dir / 'SYNTHETIC_REPORT.md'}; independent benchmark results remain separate."
+    )
 
 
 def run_demo(args: argparse.Namespace) -> None:
@@ -189,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
     dataset.add_argument("--data-dir", type=Path, default=DATA_DIR)
     dataset.add_argument("--review-dir", type=Path, help="an optional directory with circuits/ and reviews/")
     dataset.add_argument("--external-dir", type=Path, help="independent case, passive gate feature, and label CSV tables")
+    dataset.add_argument("--netlist-dir", type=Path, help="source netlists plus cases.csv metadata and labels.csv; features are computed locally")
     dataset.add_argument("--output", type=Path, default=Path("results/dataset.json"))
     evaluation = commands.add_parser("eval", help="measure held-out clean alarms and optional external detection")
     scopes = evaluation.add_mutually_exclusive_group()
@@ -198,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     evaluation.add_argument("--data-dir", type=Path, default=DATA_DIR)
     evaluation.add_argument("--review-dir", type=Path, help="an optional directory with independently reviewed cases")
     evaluation.add_argument("--external-dir", type=Path, help="independent case, passive gate feature, and label CSV tables")
+    evaluation.add_argument("--netlist-dir", type=Path, help="source netlists plus cases.csv metadata and labels.csv; features are computed locally")
     evaluation.add_argument("--config", type=Path, help="JSON detector settings")
     evaluation.add_argument("--alarm-target", type=float, default=.2, help="maximum observed training group alarm fraction")
     evaluation.add_argument("--bootstrap", type=int, default=2000, help="number of bootstrap draws")
@@ -209,6 +250,22 @@ def main(argv: list[str] | None = None) -> int:
     profile.add_argument("--vectors", type=int, default=16384, help="fixed packed and sampled vector count")
     profile.add_argument("--repeats", type=int, default=3, help="wall-time measurements per workload")
     profile.add_argument("--output-dir", type=Path, default=Path("results"))
+    synthetic = commands.add_parser("synthetic-build", help="build one textbook-pattern synthetic evaluation fixture")
+    synthetic.add_argument("base_circuit", help="pinned ISCAS'85 circuit name, e.g. c17")
+    synthetic.add_argument("--trigger-width", type=int, required=True, help="AND trigger width from 2 through 8")
+    synthetic.add_argument("--seed", type=int, required=True, help="fixed seed for reproducible placement and trigger inputs")
+    synthetic.add_argument("--probability-method", choices=("auto", "exact", "propagated", "sampled"), default="auto")
+    synthetic.add_argument("--probability-samples", type=int, default=1_000_000)
+    synthetic.add_argument("--verification-vectors", type=int, default=256)
+    synthetic.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    synthetic.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    synthetic_eval = commands.add_parser("eval-synthetic", help="evaluate synthetic fixtures separately from independent cases")
+    synthetic_eval.add_argument("--synthetic-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    synthetic_eval.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    synthetic_eval.add_argument("--config", type=Path, help="JSON detector settings")
+    synthetic_eval.add_argument("--alarm-target", type=float, default=.2)
+    synthetic_eval.add_argument("--bootstrap", type=int, default=2000)
+    synthetic_eval.add_argument("--output-dir", type=Path, default=Path("results"))
     demo = commands.add_parser("demo", help="start the local SENTINEL dashboard")
     demo.add_argument("--port", type=int, default=8000)
     demo.add_argument("--config", type=Path, help="JSON detector settings")
@@ -253,6 +310,10 @@ def main(argv: list[str] | None = None) -> int:
             run_evaluation(args)
         if args.command == "profile":
             run_profile(args)
+        if args.command == "synthetic-build":
+            run_synthetic_build(args)
+        if args.command == "eval-synthetic":
+            run_synthetic_evaluation(args)
         if args.command == "demo":
             run_demo(args)
         if args.command == "cache-demo":

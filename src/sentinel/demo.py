@@ -87,10 +87,11 @@ def review_circuit(
 
 
 def saved_results(results_dir: Path = RESULTS_DIR) -> dict:
-    """Load evaluation and scale records by their fixed report names."""
+    """Load saved evaluation, scale, and supplementary synthetic records."""
     return {
         "evaluation": read_result(results_dir / "evaluation.json"),
         "scalability": read_result(results_dir / "scalability.json"),
+        "synthetic": read_result(results_dir / "synthetic-evaluation.json"),
     }
 
 

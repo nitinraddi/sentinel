@@ -38,7 +38,8 @@ def _external_markdown(methods: dict) -> list[str]:
     lines.extend([
         f"Eligible cases: {top_k['eligible_cases']} across {top_k['eligible_groups']} groups. "
         f"Node metrics use {node['adjudicated_gates']} adjudicated gates and exclude {node['unknown_gates_excluded']} unknown gates.",
-        "The top-K ranking includes all measured gates. Parenthesized intervals resample whole equivalence groups.",
+        "The top-K ranking includes all measured gates. Parenthesized intervals resample whole equivalence groups. "
+        "The clean-alarm table above uses the same method-specific clean-only calibration protocol.",
         "", "| Method | " + " | ".join(f"Top {k}" for k in top_k["by_k"]) + " |",
         "| --- | " + " | ".join("---:" for _ in top_k["by_k"]) + " |",
     ])
@@ -67,6 +68,29 @@ def _external_markdown(methods: dict) -> list[str]:
     for case in misses:
         lines.append(f"- `{case['case_id']}`. First confirmed gate at rank {case['best_confirmed_rank']}. "
                      f"{case['confirmed_positives_at_or_below_cutoff']} of {case['confirmed_positive_gates']} confirmed gates were at or below the cutoff.")
+    return lines
+
+
+def _netlist_provenance(cases: dict) -> list[str]:
+    direct = [(case_id, case) for case_id, case in cases.items() if case.get("classification") == "external_netlist"]
+    if not direct:
+        return []
+    lines = [
+        "", "### Source netlists and label provenance", "",
+        "Features were computed by SENTINEL from each original gate-level file. Labels were loaded separately after scoring; unlisted gates remain unknown. "
+        "The supplied case metadata does not provide family labels, so seen-family versus unseen-family results are not available.",
+        "", "| Case | Base / group | Format / gates | Version | SHA-256 | Trigger / payload | Published description | Usage terms | Source |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+    ]
+    for case_id, case in direct:
+        clean = lambda value: str(value or "not stated").replace("|", "\\|").replace("\n", " ")
+        lines.append(
+            f"| `{case_id}` | {clean(case['base_circuit'])} / {clean(case['equivalence_group'])} "
+            f"| {clean(case['netlist_format'])} / {case['gate_count']} | {clean(case['version'])} "
+            f"| `{case['source_sha256']}` | {clean(case['trigger_type'])} / {clean(case['payload_type'])} "
+            f"| {clean(case['published_description'])} | {clean(case['usage_terms'])} "
+            f"| [source]({case['source_url']}) |"
+        )
     return lines
 
 
@@ -123,6 +147,7 @@ def _markdown(report: dict) -> str:
             lines.append(f"| {_TITLES[name]} | {counts} |")
 
     lines.extend(_external_markdown(methods))
+    lines.extend(_netlist_provenance(report["cases"]))
     lines.extend(["", "## Not run", ""])
     for metric, reason in report["not_run"].items():
         lines.append(f"- **{metric.replace('_', ' ').capitalize()}.** {reason}")

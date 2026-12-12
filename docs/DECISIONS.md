@@ -6,7 +6,7 @@
 - Used USC's BENCH mirror because it supplies the named circuit files and preserves the c17 net identifiers used in the study guide. The audit exposes the c6288 gate-count difference alongside the reference value.
 - Used a small adjacency index for combinational traversal. A graph-library dependency would add another data representation for the same validation and traversal.
 - Kept original benchmark bytes unchanged. The source listing records the SHA-256 of each downloaded file, including its original line endings.
-- Scoped the implementation to netlist review, simulation, and defensive reporting. Trojan generation, evasion, and automated trigger activation are outside this build.
+- Scoped the detector to blind, passive netlist review. A later, separate evaluation request added only a small synthetic-fixture builder: fixed textbook AND trigger plus one XOR payload, with no detector feedback, stealth optimization, or trigger-activation input generation. The generated circuits and their labels are evaluation-only and kept outside detector inputs.
 
 ## Phase 1
 
@@ -45,3 +45,14 @@
 - Used FastAPI with a compiled React and Cytoscape dashboard. The local Node build succeeded, so the repository ships the built assets for a checkout with no frontend build requirement. The service binds to loopback and reads figures and cached runs from the repository.
 - Kept live ranking, recorded replay, and standalone HTML available through the same analysis workflow. The dashboard bounds its graph by including only shortlisted gates and one layer of immediate context.
 - Added an opt-in evaluator for passive gate features and independent labels. The ranking receives feature values only. Unknown gates stay eligible for the shortlist and stay out of node-level performance. External cases use the same clean-only group cutoff and the same rule weights, baselines, and ablations.
+- Added a distinct `synthetic-evaluation` dataset path after reconsidering the earlier Phase 0 boundary at the user's request. It is not merged into independent-benchmark tables. Evaluation labels are loaded only after scoring; every derived case inherits its pinned base circuit's equivalence group, including the c499/c1355 shared group if either is used.
+
+
+### Independent source recheck (2026-12-12)
+
+- Rechecked Trust-Hub and found a public third-party archive release `v1.0.0`, but its repository root does not expose a license and its release files could not be inspected. The official Trust-Hub web route did not expose a downloadable case index in this environment, and a direct shell request failed. Do not import or redistribute unverified files. Leave independent positive detection unmeasured until exact case bytes, gate-level annotations, source hashes, base groups, and usable terms are supplied. The supported three-file feature-table handoff is documented in `PHASE_REPORTS/followup-data.md`.
+
+
+### Direct netlist intake (2026-12-12)
+
+- Followed the user's correction to accept source gate-level netlists and a separate published-gate `labels.csv`; do not require externally prepared `gates.csv`. The pipeline computes passive features from each checksum-pinned source file before evaluation labels are used. `cases.csv` contains provenance and equivalence-group metadata only. Unlisted gates remain unknown. Structural Verilog support is conservative and fails closed on unsupported/sequential cells. Independent results remain blocked until permitted source files and annotations are provided.

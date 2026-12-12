@@ -52,6 +52,10 @@ This regenerates the [evaluation report](results/REPORT.md) and [alarm chart](re
 
 If independent gate-level measurements and annotations are available, pass `--external-dir data/external` to `sentinel dataset` or `sentinel eval --all`. The [feature-table contract](docs/EVALUATION.md#independent-gate-level-feature-tables) describes the required files. The default evaluation uses the clean suite.
 
+For published gate-level Trojan netlists, use `--netlist-dir data/external`. SENTINEL accepts original `.bench` files or supported structural `.v`, computes ranking features itself, and reads only the separate `labels.csv` for source-confirmed Trojan gates. See the [direct netlist contract](docs/EVALUATION.md#direct-gate-level-netlists).
+
+For supplementary synthetic-only measurements, `sentinel synthetic-build c17 --trigger-width 4 --seed 2026` writes a textbook-pattern fixture and separate labels under `data/synthetic-eval/`. `sentinel eval-synthetic` reports rarity-binned results to [SYNTHETIC_REPORT.md](results/SYNTHETIC_REPORT.md). These results stay separate from independent benchmarks and do not establish performance on real attacks.
+
 Run `sentinel profile` for the [clean-circuit scalability measurements](results/scalability.json) and [chart](results/scalability.svg). The [profiling notes](docs/modules/scalability.md) define what is timed and what the memory values include.
 
 ## Check primary outputs against expected values

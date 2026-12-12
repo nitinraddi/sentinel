@@ -10,6 +10,7 @@ from sentinel.runs import run_metadata
 from sentinel.schemas import ReviewAnnotation
 
 from .external_data import ExternalData, load_external_data
+from .netlist_data import load_netlist_dataset
 
 
 def _reviewed_cases(root: Path, clean: dict) -> dict:
@@ -82,8 +83,9 @@ def _folds(cases: dict) -> list[dict]:
 
 def load_dataset(
     data_dir: Path = DATA_DIR, review_dir: Path | None = None, external_dir: Path | None = None,
-) -> tuple[dict, ExternalData | None]:
-    """Return a grouped manifest and retain any external tables for evaluation."""
+    netlist_dir: Path | None = None,
+) -> tuple[dict, ExternalData | None, dict[str, dict[str, str]]]:
+    """Return grouped provenance, optional feature tables, and netlist labels."""
     clean = audit_benchmarks(data_dir, require_checksums=True)["circuits"]
     cases = {
         name: {
@@ -102,10 +104,17 @@ def load_dataset(
     external = load_external_data(external_dir, cases) if external_dir is not None else None
     if external is not None:
         cases.update(external.cases)
+    netlist_labels = {}
+    annotation_hashes = {}
+    if netlist_dir is not None:
+        netlist_cases, netlist_labels, annotation_hashes = load_netlist_dataset(netlist_dir, clean, cases)
+        cases.update(netlist_cases)
     folds = _folds(cases)
     config = {
         "benchmark_dir": data_dir.as_posix(),
         "review_dir": review_dir.as_posix() if review_dir is not None else None,
+        "external_feature_dir": external_dir.as_posix() if external_dir is not None else None,
+        "netlist_dir": netlist_dir.as_posix() if netlist_dir is not None else None,
         "split": "leave_one_equivalence_group_out",
     }
     manifest = {
@@ -113,19 +122,24 @@ def load_dataset(
         "summary": {
             "clean_benchmarks": len(clean),
             "reviewed_circuits": len(reviewed),
+            "external_netlists": sum(case["classification"] == "external_netlist" for case in cases.values()),
             "groups": len(folds),
         },
         "cases": cases,
         "folds": folds,
     }
     if external is not None:
-        manifest["config"]["external_dir"] = external_dir.as_posix()
         manifest["summary"]["external_feature_circuits"] = len(external.cases)
         manifest["external_input_sha256"] = external.input_sha256
-    return manifest, external
+    if annotation_hashes:
+        manifest["annotation_input_sha256"] = annotation_hashes
+    return manifest, external, netlist_labels
 
 
-def build_dataset(data_dir: Path = DATA_DIR, review_dir: Path | None = None, external_dir: Path | None = None) -> dict:
+def build_dataset(
+    data_dir: Path = DATA_DIR, review_dir: Path | None = None, external_dir: Path | None = None,
+    netlist_dir: Path | None = None,
+) -> dict:
     """Return a deterministic manifest of validated inputs and grouped folds."""
-    manifest, _ = load_dataset(data_dir, review_dir, external_dir)
+    manifest, _, _ = load_dataset(data_dir, review_dir, external_dir, netlist_dir)
     return manifest
