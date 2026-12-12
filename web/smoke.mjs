@@ -52,6 +52,8 @@ try {
   await page.goto(base);
   await page.getByRole('heading', { name: 'Shortlisted subgraph' }).waitFor();
   await page.getByText('all-zero-inputs', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Vector evidence', exact: true }).click();
+  assert.equal(new URL(page.url()).hash, '#evidence-title');
   await page.getByRole('button', { name: '11', exact: true }).click();
   assert.match(await page.getByText('Net 11', { exact: true }).textContent(), /11/);
   if (process.env.SENTINEL_TEST_SCREENSHOT) {
@@ -81,6 +83,16 @@ try {
   });
   await page.getByRole('button', { name: 'Limitations', exact: true }).click();
   await page.getByRole('heading', { name: 'Limitations', exact: true }).waitFor();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Analysis', exact: true }).click();
+  await page.getByRole('heading', { name: 'Shortlisted subgraph' }).waitFor();
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  const dock = await page.getByRole('navigation', { name: 'Review views' }).boundingBox();
+  assert(dock && dock.y >= 0 && dock.y + dock.height <= 844);
+  if (process.env.SENTINEL_MOBILE_SCREENSHOT) {
+    await page.screenshot({ path: process.env.SENTINEL_MOBILE_SCREENSHOT });
+  }
 
   await page.context().setOffline(true);
   await page.goto(pathToFileURL(resolve(root, 'results', 'report-c17.html')).href);

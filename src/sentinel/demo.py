@@ -105,11 +105,12 @@ def cache_demo(config: DetectorConfig, *, data_dir: Path = DATA_DIR, results_dir
 
 
 _STATIC_CSS = """
-:root{color-scheme:light;font-family:system-ui,sans-serif;background:#f4f6f4;color:#152824}
-body{max-width:1050px;margin:0 auto;padding:40px 24px 64px}header{border-bottom:2px solid #8faaa4;padding-bottom:18px}
-h1{font-size:clamp(2rem,6vw,3.3rem);margin:.25em 0}h2{margin-top:1.8em}p{line-height:1.55}
-table{width:100%;border-collapse:collapse;background:#fff}td,th{text-align:left;padding:12px;border-bottom:1px solid #c9d7d3}
-th{background:#e3ede9}code{font-size:.95em}.scroll{overflow:auto}.muted{color:#526864}
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#e5e6e5;color:#212522}
+body{max-width:1050px;margin:0 auto;padding:34px 20px 64px}header{text-align:center;margin-bottom:28px}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.065em;margin:.22em 0}h2{margin:0 0 12px;font-size:1.2rem}p,li{line-height:1.55}
+section{margin-bottom:12px;padding:16px 19px;border:1px solid #d6d9d2;border-radius:9px;background:#f8f8f4}
+table{width:100%;min-width:530px;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid #d6d9d2;font-size:.88rem}
+th{font-family:monospace;font-weight:400;background:#eceee8}.scroll{overflow:auto}.muted{color:#555e59;font-family:monospace}
 """
 
 
@@ -145,11 +146,11 @@ def write_static_report(name: str, output: Path, config: DetectorConfig) -> None
 <title>SENTINEL · {escape(name)}</title><style>{_STATIC_CSS}</style><body>
 <header><div class="muted">SENTINEL · Offline report</div><h1>{escape(name)} circuit review</h1>
 <p>{detection['gates_examined']} gates screened · {len(gates)} gates shortlisted</p></header>
-<h2>Ranked gates</h2><div class="scroll"><table><thead><tr><th>Net</th><th>Score</th><th>Probability method</th><th>Reasons</th></tr></thead>
-<tbody>{''.join(gates)}</tbody></table></div>
-<h2>Explicit-vector verification</h2>{cases}
-<h2>Clean-benchmark evaluation</h2>{clean_results}
-<h2>Limitations</h2><p>Ranks prioritize review. Estimates assume uniform independent primary inputs. An unobserved sampled state has a rough resolution of 1/N.</p>
-<p>This review covers combinational digital netlists and supplied input vectors. Positive-case detection performance remains unmeasured.</p>
+<section><h2>Ranked gates</h2><div class="scroll"><table><thead><tr><th>Net</th><th>Score</th><th>Probability method</th><th>Reasons</th></tr></thead>
+<tbody>{''.join(gates)}</tbody></table></div></section>
+<section><h2>Explicit-vector verification</h2>{cases}</section>
+<section><h2>Clean-benchmark evaluation</h2>{clean_results}</section>
+<section><h2>Limitations</h2><p>Ranks prioritize review. Estimates assume uniform independent primary inputs. An unobserved sampled state has a rough resolution of 1/N.</p>
+<p>This review covers combinational digital netlists and supplied input vectors. Positive-case detection performance remains unmeasured.</p></section>
 </body></html>
 """)

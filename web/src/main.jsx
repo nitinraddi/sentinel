@@ -1,5 +1,7 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import './style.css';
 
 const GateGraph = lazy(() => import('./GateGraph.jsx'));
@@ -63,7 +65,7 @@ function Ranking({ ranked, selected, choose }) {
 
 function Evidence({ evidence }) {
   return <section className="panel" aria-labelledby="evidence-title">
-    <div className="panel-head"><h2 id="evidence-title">Verification evidence</h2><span className="tag">Explicit vectors</span></div>
+    <div className="panel-head"><h2 id="evidence-title" tabIndex={-1}>Verification evidence</h2><span className="tag">Explicit vectors</span></div>
     {!evidence ? <p className="muted empty">No saved verification suite for this circuit.</p> : <div className="table-scroll"><table>
       <thead><tr><th>Input case</th><th>Vector</th><th>Expected outputs</th><th>Scalar outputs</th><th>Packed outputs</th><th>Status</th></tr></thead>
       <tbody>{evidence.cases.map((row) => <tr key={row.case_id}>
@@ -76,24 +78,34 @@ function Evidence({ evidence }) {
 }
 
 function Metric({ title, value }) {
-  return <div className="metric"><div>{title}</div><strong>{value}</strong></div>;
+  return <div className="metric"><dt>{title}</dt><dd>{value}</dd></div>;
 }
 
-function Analysis({ review, selected, choose }) {
+function Analysis({ review, selected, choose, openResults }) {
   if (!review) return null;
   const ranked = review.detection.flagged;
   return <>
-    <div className="metrics">
-      <Metric title="Gates screened" value={formatNumber(review.detection.gates_examined)} />
-      <Metric title="Exact estimates" value={formatNumber(review.detection.probability_methods.exact)} />
-      <Metric title="Propagated estimates" value={formatNumber(review.detection.probability_methods.propagated)} />
-      <Metric title="Shortlisted gates" value={formatNumber(ranked.length)} />
-    </div>
-    <div className="analysis-grid">
-      <Suspense fallback={<p className="panel empty muted" role="status">Loading subgraph…</p>}>
-        <GateGraph graph={review.graph} selected={selected} onSelect={choose} />
-      </Suspense>
-      <Inspector gate={ranked.find(({ net }) => net === selected)} />
+    <div className="review-deck">
+      <button className="deck-link deck-results" onClick={openResults}>
+        <span>Benchmark evaluation</span><span aria-hidden="true">↗</span>
+      </button>
+      <a className="deck-link deck-evidence" href="#evidence-title">
+        <span>Vector evidence</span><span aria-hidden="true">↓</span>
+      </a>
+      <div className="deck-front">
+        <div className="analysis-grid">
+          <Suspense fallback={<p className="panel empty muted" role="status">Loading subgraph…</p>}>
+            <GateGraph graph={review.graph} selected={selected} onSelect={choose} />
+          </Suspense>
+          <Inspector gate={ranked.find(({ net }) => net === selected)} />
+        </div>
+        <dl className="metrics" aria-label="Analysis summary">
+          <Metric title="Gates screened" value={formatNumber(review.detection.gates_examined)} />
+          <Metric title="Exact estimates" value={formatNumber(review.detection.probability_methods.exact)} />
+          <Metric title="Propagated estimates" value={formatNumber(review.detection.probability_methods.propagated)} />
+          <Metric title="Shortlisted gates" value={formatNumber(ranked.length)} />
+        </dl>
+      </div>
     </div>
     <Ranking ranked={ranked} selected={selected} choose={choose} />
     <Evidence evidence={review.evidence} />
@@ -208,16 +220,21 @@ function App() {
     }
   }
 
+  function openPage(name) {
+    setPage(name);
+    window.scrollTo(0, 0);
+  }
+
   const choices = mode === 'cached' ? circuits.filter(({ id }) => cache?.reviews[id]) : circuits;
   return <>
-    <header className="masthead"><div className="masthead-inner">
-      <div className="brand"><span className="brand-mark" aria-hidden="true" />SENTINEL</div>
-      <nav aria-label="Review views">{['Analysis', 'Results', 'Limitations'].map((name) => <button key={name} className="nav-link"
-        aria-current={page === name ? 'page' : undefined} onClick={() => setPage(name)}>{name}</button>)}</nav>
-    </div></header>
+    <header className="masthead">
+      <div className="brand"><span className="brand-mark" aria-hidden="true" />Sentinel</div>
+      <nav className="dock" aria-label="Review views">{['Analysis', 'Results', 'Limitations'].map((name) => <button key={name} className="nav-link"
+        aria-current={page === name ? 'page' : undefined} onClick={() => openPage(name)}>{name}</button>)}</nav>
+    </header>
     <main className="layout">
       <div className="page-head"><h1>{page === 'Analysis' ? 'Circuit investigation' : page === 'Results' ? 'Evaluation results' : 'Review scope'}</h1>
-        {page === 'Analysis' && <p>Inspect ranked gates and review the output evidence for a clean benchmark.</p>}
+        {page === 'Analysis' && <p>Gate-level review of clean benchmarks</p>}
       </div>
       {error && <p role="alert" className="error">{error}</p>}
       {page === 'Analysis' && <>
@@ -233,7 +250,7 @@ function App() {
             {!busy && mode === 'cached' && cache && <small>Recorded {new Date(cache.recorded_at).toLocaleString()}</small>}
           </span>
         </section>
-        <Analysis review={review} selected={selected} choose={setSelected} />
+        <Analysis review={review} selected={selected} choose={setSelected} openResults={() => openPage('Results')} />
       </>}
       {page === 'Results' && <Results results={results} />}
       {page === 'Limitations' && <Limitations />}

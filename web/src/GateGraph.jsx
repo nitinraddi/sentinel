@@ -2,13 +2,13 @@ import React, { useEffect, useRef } from 'react';
 import cytoscape from 'cytoscape';
 
 const style = [
-  { selector: 'node', style: { width: 30, height: 30, label: 'data(net)', 'font-family': 'monospace',
-    'font-size': 10, color: '#bdd3ce', 'background-color': '#284d46', 'border-width': 1, 'border-color': '#41635d',
+  { selector: 'node', style: { width: 31, height: 31, label: 'data(net)', 'font-family': 'IBM Plex Mono, monospace',
+    'font-size': 10, color: '#ebf1f8', 'background-color': '#445c73', 'border-width': 1, 'border-color': '#728ba6',
     'text-valign': 'center', 'text-halign': 'center' } },
-  { selector: '.flagged', style: { 'background-color': '#9be4ca', 'border-color': '#c4ffea', color: '#102821', 'font-weight': 700 } },
-  { selector: '.input', style: { shape: 'round-rectangle', 'background-color': '#202f2e', 'border-color': '#6c8782' } },
-  { selector: '.active', style: { 'border-color': '#fff2b3', 'border-width': 4, 'z-index': 2 } },
-  { selector: 'edge', style: { width: 1, 'line-color': '#4d726b', 'target-arrow-color': '#4d726b',
+  { selector: '.flagged', style: { 'background-color': '#c8d8fb', 'border-color': '#e0eaff', color: '#17283c', 'font-weight': 700 } },
+  { selector: '.input', style: { shape: 'round-rectangle', 'background-color': '#26323e', 'border-color': '#8a9bb0' } },
+  { selector: '.active', style: { 'border-color': '#f5d28b', 'border-width': 4, 'z-index': 2 } },
+  { selector: 'edge', style: { width: 1.4, 'line-color': '#7490a7', 'target-arrow-color': '#7490a7',
     'target-arrow-shape': 'triangle', 'curve-style': 'bezier', 'arrow-scale': .75 } },
 ];
 
