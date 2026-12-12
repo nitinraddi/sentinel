@@ -19,3 +19,9 @@
 - Built intake for independently reviewed netlists alongside the clean benchmark suite. Each review is tied to the exact BENCH bytes by SHA-256 and stored separately from the circuit. The manifest references reviews without embedding their gate annotations.
 - Generate one held-out fold per known equivalence group. Every case inherits the group of its declared base circuit. This keeps equivalent benchmarks and derived cases together without using a random split.
 - Treat findings in external reviews as partial annotations. Unlisted gates have unknown status. The default manifest contains only the verified clean suite.
+
+## Phase 3
+
+- Shipped a rule ranker with rarity-only and seeded random baselines. The repository contains clean benchmark circuits and partial review support, so supervised performance and learned feature importances remain unmeasured.
+- Used sampled probabilities as a separately reported cross-check. This keeps the ranking steady when sampling misses a rare state. Exact constants and propagated endpoint estimates receive zero rarity points, and their explanations use the corresponding method.
+- Made each review region a connected component of the shortlisted gates. Reported links are real gate dependencies. This avoids giving any region a trigger or payload label without supporting evidence.

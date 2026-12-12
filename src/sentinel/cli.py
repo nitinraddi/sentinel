@@ -1,14 +1,16 @@
 """Run SENTINEL from a terminal."""
 
 import argparse
+from importlib.resources import files
 from pathlib import Path
 from time import perf_counter
 
 from .benchmarks import DATA_DIR, circuit_path, write_audit
+from .detect import analyse
 from .eval.dataset import build_dataset
 from .netlist import NetlistGraph, load_bench
 from .runs import run_metadata, write_json
-from .schemas import Circuit, Probability, ReviewAnnotation
+from .schemas import Circuit, DetectionResult, DetectorConfig, Probability, ReviewAnnotation
 from .sim import exact_probabilities, propagated_probabilities, sampled_probabilities
 from .sim.probability import DEFAULT_SEED, MAX_EXACT_INPUTS
 
@@ -18,6 +20,26 @@ def export_schemas(output_dir: Path) -> None:
     write_json(output_dir / "circuit.schema.json", Circuit.model_json_schema())
     write_json(output_dir / "probability.schema.json", Probability.model_json_schema())
     write_json(output_dir / "review-annotation.schema.json", ReviewAnnotation.model_json_schema())
+    write_json(output_dir / "detection.schema.json", DetectionResult.model_json_schema())
+    write_json(output_dir / "detector-config.schema.json", DetectorConfig.model_json_schema())
+
+
+def run_analysis(args: argparse.Namespace) -> None:
+    """Run a passive ranking and optionally record it as JSON."""
+    source = args.config or files("sentinel").joinpath("detector_defaults.json")
+    config = DetectorConfig.model_validate_json(source.read_text(encoding="utf-8"))
+    if args.top is not None:
+        config = DetectorConfig.model_validate({**config.model_dump(), "top_k": args.top})
+    circuit = load_bench(circuit_path(args.circuit))
+    result = analyse(circuit, config, method=args.method)
+    print(f"{result.circuit_id}: showing {len(result.flagged)} of {result.gates_examined} gates ({args.method} ranking)")
+    for gate in result.flagged:
+        print(f"{gate.net}\t{gate.score:.4f}\t{' '.join(gate.reasons)}")
+    if args.output is not None:
+        settings = {"method": args.method, **config.model_dump()}
+        report = run_metadata(seed=config.seed, config=settings)
+        report["detection"] = result.model_dump(mode="json")
+        write_json(args.output, report)
 
 
 def run_dataset(args: argparse.Namespace) -> None:
@@ -81,6 +103,12 @@ def main(argv: list[str] | None = None) -> int:
     dataset.add_argument("--output", type=Path, default=Path("results/dataset.json"))
     schemas = commands.add_parser("schemas", help="export versioned JSON schemas")
     schemas.add_argument("--output-dir", type=Path, default=Path("docs/schemas"))
+    analysis = commands.add_parser("analyse", aliases=["analyze"], help="rank gates for passive review")
+    analysis.add_argument("circuit", help="bundled circuit name or path to a BENCH file")
+    analysis.add_argument("--method", choices=("rules", "rarity", "random"), default="rules")
+    analysis.add_argument("--top", type=int, help="maximum number of gates to show")
+    analysis.add_argument("--config", type=Path, help="JSON detector settings")
+    analysis.add_argument("--output", type=Path, help="write machine-readable rankings and reasons")
     simulation = commands.add_parser("sim", help="calculate signal probabilities")
     simulation.add_argument("circuit", help="bundled circuit name or path to a BENCH file")
     methods = simulation.add_mutually_exclusive_group()
@@ -102,6 +130,8 @@ def main(argv: list[str] | None = None) -> int:
             run_dataset(args)
         if args.command == "sim":
             run_simulation(args)
+        if args.command in {"analyse", "analyze"}:
+            run_analysis(args)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"sentinel: {exc}\n")
     return 0

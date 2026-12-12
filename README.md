@@ -32,4 +32,14 @@ sentinel dataset
 
 This checks the clean benchmark files against their pinned checksums and writes a [dataset manifest](results/dataset.json) with grouped holdouts. Use `sentinel dataset --review-dir <directory>` to index existing netlists with independently reviewed gate annotations. The [dataset module](docs/modules/dataset.md) describes the expected files and the limits of the resulting labels.
 
+## Rank gates for review
+
+```text
+sentinel analyse c17 --output results/detection-c17.json
+sentinel analyse c7552 --top 10
+sentinel analyse c7552 --method rarity
+```
+
+`analyse` prints the shortlist and reasons. The JSON includes probability methods, structural features, score contributions, and connected regions. The scores are review priorities. See the [detector module](docs/modules/detect.md) for the rules and how to read them.
+
 The project plan and phase checkpoints are in [Decisions](docs/DECISIONS.md) and [Phase reports](docs/PHASE_REPORTS).

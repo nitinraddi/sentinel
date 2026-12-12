@@ -1,0 +1,115 @@
+"""Apply transparent ranking rules and collect connected review regions."""
+
+from collections import Counter
+from math import log2
+from random import Random
+
+from sentinel.netlist import NetlistGraph
+from sentinel.schemas import (
+    Circuit, DetectionModelInfo, DetectionResult, DetectorConfig, FlaggedGate, GateFeatures,
+    RankingMethod, RegionEdge, SuspiciousRegion,
+)
+
+from .features import extract_features
+
+
+def _rarity(feature: GateFeatures, config: DetectorConfig) -> float:
+    probability = feature.minority_probability
+    if not probability:
+        return 0.0
+    return min((-log2(probability) - 1) / config.rarity_bits_ceiling, 1.0)
+
+
+def _rule_score(feature: GateFeatures, config: DetectorConfig) -> dict[str, float]:
+    rarity = _rarity(feature, config)
+    distance = feature.distance_to_output
+    proximity = rarity / (1 + distance) if distance is not None else 0.0
+    return {
+        "rarity": rarity * config.weights.rarity,
+        "rarity_gain": min(feature.rarity_gain_bits / config.gain_bits_ceiling, 1.0) * config.weights.rarity_gain,
+        "output_proximity": proximity * config.weights.output_proximity,
+    }
+
+
+def _reasons(feature: GateFeatures, contributions: dict[str, float]) -> tuple[str, ...]:
+    if "random" in contributions:
+        return ("Seeded random order for baseline comparison.",)
+    if not feature.minority_probability:
+        if feature.probability.method == "exact":
+            return ("Exact enumeration found a constant signal under the input model.",)
+        return ("Propagation estimated an endpoint probability. A zero estimate gives no rarity points.",)
+    distance = feature.distance_to_output
+    steps = "step" if distance == 1 else "steps"
+    route = "The gate drives a primary output." if distance == 0 else f"The nearest primary output is {distance} gate {steps} away."
+    messages = {
+        "rarity": f"Minority-state probability {feature.minority_probability:.5g} ({feature.probability.method}).",
+        "rarity_gain": "The output minority state is rarer than the minority states of inputs with two nonzero estimates.",
+        "output_proximity": route,
+    }
+    ordered = sorted(contributions, key=contributions.__getitem__, reverse=True)
+    reasons = tuple(messages[name] for name in ordered if contributions[name] > 0)
+    sample = feature.sampled_probability
+    if reasons and sample.zero_hits:
+        reasons += (f"The sample did not observe logic {sample.unobserved_value} across {sample.n_samples} draws.",)
+    return reasons or ("No positive contribution from the configured ranking method.",)
+
+
+def _regions(graph: NetlistGraph, flagged: list[FlaggedGate]) -> tuple[SuspiciousRegion, ...]:
+    """Group adjacent shortlisted gates, preserving directed edges in each group."""
+    remaining = {gate.net for gate in flagged}
+    rank = {gate.net: index for index, gate in enumerate(flagged)}
+    regions = []
+    for gate in flagged:
+        if gate.net not in remaining:
+            continue
+        remaining.remove(gate.net)
+        component = [gate.net]
+        frontier = [gate.net]
+        while frontier:
+            net = frontier.pop()
+            neighbors = [node for node in graph.fan_in[net] + graph.fan_out[net] if node in remaining]
+            remaining.difference_update(neighbors)
+            frontier.extend(neighbors)
+            component.extend(neighbors)
+        nets = tuple(sorted(component, key=rank.__getitem__))
+        component_set = set(component)
+        edges = tuple(
+            RegionEdge(source=source, target=target)
+            for source in nets for target in sorted(graph.fan_out[source]) if target in component_set
+        )
+        regions.append(SuspiciousRegion(nets=nets, edges=edges))
+    return tuple(regions)
+
+
+def analyse(circuit: Circuit, config: DetectorConfig, *, method: RankingMethod = "rules") -> DetectionResult:
+    """Produce a review shortlist using only the observed circuit and configuration."""
+    if method not in ("rules", "rarity", "random"):
+        raise ValueError(f"unknown ranking method {method!r}")
+    graph = NetlistGraph(circuit)
+    features = extract_features(graph, config)
+    rng = Random(config.seed)
+    ranked = []
+    for net in sorted(features):
+        feature = features[net]
+        if method == "random":
+            contributions = {"random": rng.random()}
+        elif method == "rarity":
+            minority = feature.minority_probability
+            contributions = {"rarity": 1 - 2 * minority if minority > 0 else 0.0}
+        else:
+            contributions = _rule_score(feature, config)
+        score = min(sum(contributions.values()), 1.0)
+        ranked.append(FlaggedGate(
+            net=net, score=score, reasons=_reasons(feature, contributions), features=feature,
+            contributions=contributions,
+        ))
+    ordered = sorted(ranked, key=lambda gate: (-gate.score, gate.net))[:config.top_k]
+    counts = Counter(feature.probability.method for feature in features.values())
+    return DetectionResult(
+        circuit_id=circuit.name,
+        gates_examined=len(features),
+        flagged=tuple(ordered),
+        regions=_regions(graph, ordered),
+        model_info=DetectionModelInfo(method=method, config=config),
+        probability_methods={"exact": counts["exact"], "propagated": counts["propagated"], "sampled": len(features)},
+    )

@@ -1,0 +1,81 @@
+{
+  "$defs": {
+    "RuleWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "rarity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rarity",
+          "type": "number"
+        },
+        "rarity_gain": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rarity Gain",
+          "type": "number"
+        },
+        "output_proximity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Output Proximity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rarity",
+        "rarity_gain",
+        "output_proximity"
+      ],
+      "title": "RuleWeights",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "max_exact_inputs": {
+      "exclusiveMinimum": 0,
+      "title": "Max Exact Inputs",
+      "type": "integer"
+    },
+    "sample_count": {
+      "exclusiveMinimum": 0,
+      "title": "Sample Count",
+      "type": "integer"
+    },
+    "seed": {
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "top_k": {
+      "exclusiveMinimum": 0,
+      "title": "Top K",
+      "type": "integer"
+    },
+    "rarity_bits_ceiling": {
+      "exclusiveMinimum": 0,
+      "title": "Rarity Bits Ceiling",
+      "type": "number"
+    },
+    "gain_bits_ceiling": {
+      "exclusiveMinimum": 0,
+      "title": "Gain Bits Ceiling",
+      "type": "number"
+    },
+    "weights": {
+      "$ref": "#/$defs/RuleWeights"
+    }
+  },
+  "required": [
+    "max_exact_inputs",
+    "sample_count",
+    "seed",
+    "top_k",
+    "rarity_bits_ceiling",
+    "gain_bits_ceiling",
+    "weights"
+  ],
+  "title": "DetectorConfig",
+  "type": "object"
+}

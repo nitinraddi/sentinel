@@ -1,0 +1,13 @@
+{
+  "max_exact_inputs": 12,
+  "sample_count": 16384,
+  "seed": 2026,
+  "top_k": 10,
+  "rarity_bits_ceiling": 8.0,
+  "gain_bits_ceiling": 4.0,
+  "weights": {
+    "rarity": 0.6,
+    "rarity_gain": 0.25,
+    "output_proximity": 0.15
+  }
+}

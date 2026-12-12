@@ -3,7 +3,7 @@
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class GateType(str, Enum):
@@ -78,4 +78,86 @@ class ReviewAnnotation(Contract):
         if len(set(names)) != len(names):
             raise ValueError("flagged gates must be unique")
         return names
+
+
+RankingMethod = Literal["rules", "rarity", "random"]
+
+
+class RuleWeights(Contract):
+    rarity: float = Field(ge=0, le=1)
+    rarity_gain: float = Field(ge=0, le=1)
+    output_proximity: float = Field(ge=0, le=1)
+
+    @model_validator(mode="after")
+    def validate_weights(self) -> "RuleWeights":
+        if abs(self.rarity + self.rarity_gain + self.output_proximity - 1) > 1e-9:
+            raise ValueError("rule weights must add up to 1")
+        return self
+
+
+class DetectorConfig(Contract):
+    max_exact_inputs: int = Field(gt=0)
+    sample_count: int = Field(gt=0)
+    seed: int = Field(ge=0)
+    top_k: int = Field(gt=0)
+    rarity_bits_ceiling: float = Field(gt=0, allow_inf_nan=False)
+    gain_bits_ceiling: float = Field(gt=0, allow_inf_nan=False)
+    weights: RuleWeights
+
+
+class GateFeatures(Contract):
+    gate_type: GateType
+    probability: Probability
+    sampled_probability: Probability
+    sample_difference: float | None
+    minority_probability: float
+    minority_log10: float | None
+    rarity_gain_bits: float
+    fan_in: int
+    fan_out: int
+    level: int
+    distance_to_output: int | None
+    cone_primary_inputs: int
+    cone_size: int
+    shared_cone_fraction: float
+    neighbor_gate_counts: dict[GateType, int]
+    reachable_outputs: int
+    output_paths: int
+    output_paths_capped: bool
+    all_paths_via_parity: bool
+    all_paths_via_and_or: bool
+
+
+class FlaggedGate(Contract):
+    net: str
+    score: float = Field(ge=0, le=1)
+    reasons: tuple[str, ...]
+    features: GateFeatures
+    contributions: dict[str, float]
+
+
+class RegionEdge(Contract):
+    source: str
+    target: str
+
+
+class SuspiciousRegion(Contract):
+    nets: tuple[str, ...]
+    edges: tuple[RegionEdge, ...]
+
+
+class DetectionModelInfo(Contract):
+    method: RankingMethod
+    config: DetectorConfig
+    fitted: Literal[False] = False
+
+
+class DetectionResult(Contract):
+    schema_version: Literal[1] = 1
+    circuit_id: str
+    gates_examined: int
+    flagged: tuple[FlaggedGate, ...]
+    regions: tuple[SuspiciousRegion, ...]
+    model_info: DetectionModelInfo
+    probability_methods: dict[str, int]
 

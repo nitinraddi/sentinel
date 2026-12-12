@@ -1,0 +1,463 @@
+{
+  "$defs": {
+    "DetectionModelInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "rules",
+            "rarity",
+            "random"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "config": {
+          "$ref": "#/$defs/DetectorConfig"
+        },
+        "fitted": {
+          "const": false,
+          "default": false,
+          "title": "Fitted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method",
+        "config"
+      ],
+      "title": "DetectionModelInfo",
+      "type": "object"
+    },
+    "DetectorConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "max_exact_inputs": {
+          "exclusiveMinimum": 0,
+          "title": "Max Exact Inputs",
+          "type": "integer"
+        },
+        "sample_count": {
+          "exclusiveMinimum": 0,
+          "title": "Sample Count",
+          "type": "integer"
+        },
+        "seed": {
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "top_k": {
+          "exclusiveMinimum": 0,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "rarity_bits_ceiling": {
+          "exclusiveMinimum": 0,
+          "title": "Rarity Bits Ceiling",
+          "type": "number"
+        },
+        "gain_bits_ceiling": {
+          "exclusiveMinimum": 0,
+          "title": "Gain Bits Ceiling",
+          "type": "number"
+        },
+        "weights": {
+          "$ref": "#/$defs/RuleWeights"
+        }
+      },
+      "required": [
+        "max_exact_inputs",
+        "sample_count",
+        "seed",
+        "top_k",
+        "rarity_bits_ceiling",
+        "gain_bits_ceiling",
+        "weights"
+      ],
+      "title": "DetectorConfig",
+      "type": "object"
+    },
+    "FlaggedGate": {
+      "additionalProperties": false,
+      "properties": {
+        "net": {
+          "title": "Net",
+          "type": "string"
+        },
+        "score": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reasons",
+          "type": "array"
+        },
+        "features": {
+          "$ref": "#/$defs/GateFeatures"
+        },
+        "contributions": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Contributions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "net",
+        "score",
+        "reasons",
+        "features",
+        "contributions"
+      ],
+      "title": "FlaggedGate",
+      "type": "object"
+    },
+    "GateFeatures": {
+      "additionalProperties": false,
+      "properties": {
+        "gate_type": {
+          "$ref": "#/$defs/GateType"
+        },
+        "probability": {
+          "$ref": "#/$defs/Probability"
+        },
+        "sampled_probability": {
+          "$ref": "#/$defs/Probability"
+        },
+        "sample_difference": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sample Difference"
+        },
+        "minority_probability": {
+          "title": "Minority Probability",
+          "type": "number"
+        },
+        "minority_log10": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Minority Log10"
+        },
+        "rarity_gain_bits": {
+          "title": "Rarity Gain Bits",
+          "type": "number"
+        },
+        "fan_in": {
+          "title": "Fan In",
+          "type": "integer"
+        },
+        "fan_out": {
+          "title": "Fan Out",
+          "type": "integer"
+        },
+        "level": {
+          "title": "Level",
+          "type": "integer"
+        },
+        "distance_to_output": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Distance To Output"
+        },
+        "cone_primary_inputs": {
+          "title": "Cone Primary Inputs",
+          "type": "integer"
+        },
+        "cone_size": {
+          "title": "Cone Size",
+          "type": "integer"
+        },
+        "shared_cone_fraction": {
+          "title": "Shared Cone Fraction",
+          "type": "number"
+        },
+        "neighbor_gate_counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/GateType"
+          },
+          "title": "Neighbor Gate Counts",
+          "type": "object"
+        },
+        "reachable_outputs": {
+          "title": "Reachable Outputs",
+          "type": "integer"
+        },
+        "output_paths": {
+          "title": "Output Paths",
+          "type": "integer"
+        },
+        "output_paths_capped": {
+          "title": "Output Paths Capped",
+          "type": "boolean"
+        },
+        "all_paths_via_parity": {
+          "title": "All Paths Via Parity",
+          "type": "boolean"
+        },
+        "all_paths_via_and_or": {
+          "title": "All Paths Via And Or",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "gate_type",
+        "probability",
+        "sampled_probability",
+        "sample_difference",
+        "minority_probability",
+        "minority_log10",
+        "rarity_gain_bits",
+        "fan_in",
+        "fan_out",
+        "level",
+        "distance_to_output",
+        "cone_primary_inputs",
+        "cone_size",
+        "shared_cone_fraction",
+        "neighbor_gate_counts",
+        "reachable_outputs",
+        "output_paths",
+        "output_paths_capped",
+        "all_paths_via_parity",
+        "all_paths_via_and_or"
+      ],
+      "title": "GateFeatures",
+      "type": "object"
+    },
+    "GateType": {
+      "enum": [
+        "AND",
+        "NAND",
+        "OR",
+        "NOR",
+        "XOR",
+        "XNOR",
+        "NOT",
+        "BUFF"
+      ],
+      "title": "GateType",
+      "type": "string"
+    },
+    "Probability": {
+      "additionalProperties": false,
+      "description": "Describe P(1), including samples with a missing signal state.",
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "method": {
+          "enum": [
+            "exact",
+            "propagated",
+            "sampled"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "n_samples": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Samples"
+        },
+        "zero_hits": {
+          "default": false,
+          "title": "Zero Hits",
+          "type": "boolean"
+        },
+        "unobserved_value": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unobserved Value"
+        }
+      },
+      "required": [
+        "value",
+        "method"
+      ],
+      "title": "Probability",
+      "type": "object"
+    },
+    "RegionEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "target"
+      ],
+      "title": "RegionEdge",
+      "type": "object"
+    },
+    "RuleWeights": {
+      "additionalProperties": false,
+      "properties": {
+        "rarity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rarity",
+          "type": "number"
+        },
+        "rarity_gain": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Rarity Gain",
+          "type": "number"
+        },
+        "output_proximity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Output Proximity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "rarity",
+        "rarity_gain",
+        "output_proximity"
+      ],
+      "title": "RuleWeights",
+      "type": "object"
+    },
+    "SuspiciousRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "nets": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nets",
+          "type": "array"
+        },
+        "edges": {
+          "items": {
+            "$ref": "#/$defs/RegionEdge"
+          },
+          "title": "Edges",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nets",
+        "edges"
+      ],
+      "title": "SuspiciousRegion",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "circuit_id": {
+      "title": "Circuit Id",
+      "type": "string"
+    },
+    "gates_examined": {
+      "title": "Gates Examined",
+      "type": "integer"
+    },
+    "flagged": {
+      "items": {
+        "$ref": "#/$defs/FlaggedGate"
+      },
+      "title": "Flagged",
+      "type": "array"
+    },
+    "regions": {
+      "items": {
+        "$ref": "#/$defs/SuspiciousRegion"
+      },
+      "title": "Regions",
+      "type": "array"
+    },
+    "model_info": {
+      "$ref": "#/$defs/DetectionModelInfo"
+    },
+    "probability_methods": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Probability Methods",
+      "type": "object"
+    }
+  },
+  "required": [
+    "circuit_id",
+    "gates_examined",
+    "flagged",
+    "regions",
+    "model_info",
+    "probability_methods"
+  ],
+  "title": "DetectionResult",
+  "type": "object"
+}
