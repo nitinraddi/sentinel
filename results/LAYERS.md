@@ -1,0 +1,28 @@
+# Model comparison
+
+No independent Trojan benchmark has been evaluated.
+Top-K and pooled average precision use synthetic fixtures only. These are not independent cases.
+See [JSON](layers.json) for group intervals, thresholds, misses and toggle disagreements.
+
+| Ranking | Clean alarms | Top 5 | Top 10 | Top 20 | AP |
+|---|---:|---:|---:|---:|---:|
+| rules | 2/11 | 2/6 | 3/6 | 3/6 | 0.01523 |
+| rarity | 2/11 | 2/6 | 3/6 | 3/6 | 0.08496 |
+| random | 2/11 | 1/6 | 1/6 | 1/6 | 0.00582 |
+| power | 2/11 | 2/6 | 3/6 | 3/6 | 0.01563 |
+| power_without_share | 2/11 | 2/6 | 3/6 | 3/6 | 0.01550 |
+| power_without_dormant | 2/11 | 2/6 | 3/6 | 3/6 | 0.01557 |
+| power_without_power_outlier | 2/11 | 2/6 | 3/6 | 3/6 | 0.01541 |
+
+## ground-truth comparison (evaluation mode only)
+
+Relative units, model estimate, not measured power
+
+| Fixture | Dynamic change | Leakage change | Total change | Planted total | Clean region range | change above range? |
+|---|---:|---:|---:|---:|---:|---|
+| c17_k02_seed2026 | 1.329 | 2.700 | 4.029 | 3.931 | 8.171 | False |
+| c1908_k05_seed2029 | 1.403 | 6.000 | 7.403 | 6.996 | 8.171 | False |
+| c3540_k06_seed2030 | 3.139 | 7.100 | 10.239 | 9.812 | 8.171 | True |
+| c432_k03_seed2027 | 1.524 | 3.800 | 5.324 | 5.184 | 8.171 | False |
+| c5315_k08_seed2031 | 1.533 | 9.300 | 10.833 | 10.234 | 8.171 | True |
+| c880_k04_seed2028 | 2.319 | 4.900 | 7.219 | 6.979 | 8.171 | False |

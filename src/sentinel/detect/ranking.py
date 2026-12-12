@@ -13,6 +13,7 @@ from sentinel.schemas import (
 )
 
 from .features import extract_features
+from .power import power_model
 
 
 class RankingInputs(Protocol):
@@ -121,6 +122,11 @@ def analyse(circuit: Circuit, config: DetectorConfig, *, method: RankingMethod =
     """Produce a review shortlist using only the observed circuit and configuration."""
     graph = NetlistGraph(circuit)
     features = extract_features(graph, config)
+    return rank_graph(graph, features, config, method)
+
+
+def rank_graph(graph, features, config, method="rules"):
+    """Reuse the same blind features when comparing ranking variants."""
     contributions = score_contributions(features, config, method)
     scores = {net: total_score(terms) for net, terms in contributions.items()}
     shortlist = sorted(scores, key=lambda net: (-scores[net], net))[:config.top_k]
@@ -132,11 +138,13 @@ def analyse(circuit: Circuit, config: DetectorConfig, *, method: RankingMethod =
         for net in shortlist
     ]
     counts = Counter(feature.probability.method for feature in features.values())
+    regions = _regions(graph, ordered)
     return DetectionResult(
-        circuit_id=circuit.name,
+        circuit_id=graph.circuit.name,
         gates_examined=len(features),
         flagged=tuple(ordered),
-        regions=_regions(graph, ordered),
+        regions=regions,
+        power=power_model(graph, features, regions, config),
         model_info=DetectionModelInfo(method=method, config=config),
         probability_methods={"exact": counts["exact"], "propagated": counts["propagated"], "sampled": len(features)},
     )

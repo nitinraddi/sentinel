@@ -442,6 +442,11 @@
     "model_info": {
       "$ref": "#/$defs/DetectionModelInfo"
     },
+    "power": {
+      "additionalProperties": true,
+      "title": "Power",
+      "type": "object"
+    },
     "probability_methods": {
       "additionalProperties": {
         "type": "integer"
@@ -456,6 +461,7 @@
     "flagged",
     "regions",
     "model_info",
+    "power",
     "probability_methods"
   ],
   "title": "DetectionResult",

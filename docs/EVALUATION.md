@@ -88,3 +88,9 @@ data/external/
 Structural Verilog conversion is deliberately conservative: it accepts flat scalar gate primitives, common AND/NAND/OR/NOR/XOR/XNOR/INV/BUF named-pin cells, and scalar continuous Boolean assignments. It rejects sequential logic, hierarchy, constants, and unmapped technology cells rather than guessing their function. The internal Circuit keeps the source output-net names so published gate labels remain stable. Every parsed circuit is graph-validated before scoring.
 
 The threshold is trained on clean groups only. Clean alarm measurements use the same method-specific group cutoffs. Top-K and positive-gate recall can be measured with positive-only published labels; precision, F1, and average precision remain undefined when the source provides no confirmed negatives. Unknown gates stay in the ranking and are excluded from node metrics. Family-wise results are reported only when family labels are present; otherwise they cannot be separated.
+
+## Extra model terms
+
+Run `sentinel eval-layers` to regenerate [the comparison](../results/LAYERS.md). The original rule shortlist determines connected regions. Other gates count as singleton regions. Add total power share, the dormant flag and capped outlier magnitude divided by three. Each bounded term has fixed weight 0.05 alongside unit weight for rules. Divide by the sum of active weights, including in each leave-one-term-out comparison. Refit only cutoffs on clean training groups. Intervals use whole groups. All six fixtures remain fixed.
+
+Evaluation alone compares fixture minus clean totals, including changes to existing gates, and separately sums the planted gates. The clean reference spread is max minus min across all original shortlisted regions. Region sizes vary, so this descriptive check cannot establish significance.

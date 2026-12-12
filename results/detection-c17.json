@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "git_commit": "c2cd6ce075b88674b7a9553b9b58b7efc3564085",
+  "git_commit": "6dc93e5d85bfdae69c11cc2c81751611ced520d1",
   "seed": 2026,
   "config": {
     "method": "rules",
@@ -372,6 +372,113 @@
         }
       },
       "fitted": false
+    },
+    "power": {
+      "units": "Relative units, model estimate, not measured power",
+      "pairs": 16384,
+      "gates": {
+        "10": {
+          "toggle": 0.37255859375,
+          "method": "sampled",
+          "expected": 0.375,
+          "expected_method": "exact",
+          "difference": 0.00244140625,
+          "dynamic": 0.4470703125,
+          "leakage": 1.0,
+          "dormant": false,
+          "log_toggle_z": -4.047733353661169,
+          "cone_z": -0.6744907594765952,
+          "outlier": 4.047733353661169,
+          "region": 0
+        },
+        "11": {
+          "toggle": 0.3707275390625,
+          "method": "sampled",
+          "expected": 0.375,
+          "expected_method": "exact",
+          "difference": 0.0042724609375,
+          "dynamic": 0.5190185546875,
+          "leakage": 1.0,
+          "dormant": false,
+          "log_toggle_z": -4.132481252949309,
+          "cone_z": -0.6744907594765952,
+          "outlier": 4.132481252949309,
+          "region": 0
+        },
+        "16": {
+          "toggle": 0.47259521484375,
+          "method": "sampled",
+          "expected": 0.46875,
+          "expected_method": "exact",
+          "difference": 0.00384521484375,
+          "dynamic": 0.6616333007812499,
+          "leakage": 1.0,
+          "dormant": false,
+          "log_toggle_z": 0.04342843366188857,
+          "cone_z": 0.0,
+          "outlier": 0.04342843366188857,
+          "region": 0
+        },
+        "19": {
+          "toggle": 0.47021484375,
+          "method": "sampled",
+          "expected": 0.46875,
+          "expected_method": "exact",
+          "difference": 0.00146484375,
+          "dynamic": 0.5642578125,
+          "leakage": 1.0,
+          "dormant": false,
+          "log_toggle_z": -0.04342843366188857,
+          "cone_z": 0.0,
+          "outlier": 0.04342843366188857,
+          "region": 0
+        },
+        "22": {
+          "toggle": 0.48724365234375,
+          "method": "sampled",
+          "expected": 0.4921875,
+          "expected_method": "exact",
+          "difference": 0.00494384765625,
+          "dynamic": 0.48724365234375,
+          "leakage": 1.0,
+          "dormant": false,
+          "log_toggle_z": 0.5684890802964431,
+          "cone_z": 1.011736139214893,
+          "outlier": 1.011736139214893,
+          "region": 0
+        },
+        "23": {
+          "toggle": 0.4932861328125,
+          "method": "sampled",
+          "expected": 0.4921875,
+          "expected_method": "exact",
+          "difference": 0.0010986328125,
+          "dynamic": 0.4932861328125,
+          "leakage": 1.0,
+          "dormant": false,
+          "log_toggle_z": 0.7804924386567474,
+          "cone_z": 1.011736139214893,
+          "outlier": 1.011736139214893,
+          "region": 0
+        }
+      },
+      "circuit": {
+        "dynamic": 3.172509765625,
+        "leakage": 6.0,
+        "total": 9.172509765625
+      },
+      "regions": [
+        {
+          "dynamic": 3.172509765625,
+          "leakage": 6.0,
+          "total": 9.172509765625,
+          "dynamic_share": 1.0,
+          "leakage_share": 1.0,
+          "total_share": 1.0,
+          "dormant": false
+        }
+      ],
+      "disagreements": []
     },
     "probability_methods": {
       "exact": 6,

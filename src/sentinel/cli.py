@@ -221,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
     """Dispatch the selected command and report validation problems plainly."""
     parser = argparse.ArgumentParser(prog="sentinel", description="Defensive gate-level netlist review")
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("eval-layers", help="compare fixed model terms on clean and synthetic cases")
     audit = commands.add_parser("benchmarks", help="validate the ISCAS’85 suite and write its audit")
     audit.add_argument("--data-dir", type=Path, default=DATA_DIR)
     audit.add_argument("--output", type=Path, default=Path("results/benchmarks.json"))
@@ -299,6 +300,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "eval-layers":
+            from .eval.layers import evaluate_layers
+            evaluate_layers(load_detector_config(None))
         if args.command == "benchmarks":
             report = write_audit(args.output, args.data_dir)
             print(f"Validated {len(report['circuits'])} circuits; c17 round trip passed. Wrote {args.output}.")
