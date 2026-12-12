@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
+import LayerResults from './LayerResults.jsx';
 import './style.css';
 import './theme.css';
 
@@ -247,6 +248,7 @@ function Results({ results }) {
       </table></div>
       <p className="muted empty">{synthetic.summary?.cases ?? 0} fixtures across {synthetic.summary?.equivalence_groups?.length ?? 0} base groups. Top-K intervals resample whole groups; threshold recall uses clean-only calibration.</p>
     </section>}
+    <LayerResults data={results.layers} />
     <section className="panel"><div className="panel-head"><h2>Scalability</h2></div>
       {scalability ? <>
         <p className="empty muted">Recorded {new Date(scalability.measured_at).toLocaleString()} · {formatNumber(scalability.config.vector_count)} vectors per sampling workload</p>

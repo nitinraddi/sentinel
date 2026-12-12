@@ -53,5 +53,5 @@ def test_api_keeps_labels_out_and_lists_saved_results(config, tmp_path):
     assert client.get("/api/cache").json() == stored
     assert stored["recorded_at"].endswith("+00:00")
     assert set(stored["reviews"]) == {"c17", "c7552"}
-    assert client.get("/api/results").json() == {"evaluation": None, "scalability": None, "synthetic": None}
+    assert client.get("/api/results").json() == {"evaluation": None, "scalability": None, "synthetic": None, "layers": None}
     assert client.get("/api/figures/unlisted").status_code == 404

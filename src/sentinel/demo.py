@@ -91,6 +91,7 @@ def saved_results(results_dir: Path = RESULTS_DIR) -> dict:
     return {
         "evaluation": read_result(results_dir / "evaluation.json"),
         "scalability": read_result(results_dir / "scalability.json"),
+        "layers": read_result(results_dir / "layers.json"),
         "synthetic": read_result(results_dir / "synthetic-evaluation.json"),
     }
 

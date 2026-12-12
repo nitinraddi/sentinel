@@ -13,6 +13,19 @@ See [JSON](layers.json) for group intervals, thresholds, misses and toggle disag
 | power_without_share | 2/11 | 2/6 | 3/6 | 3/6 | 0.01550 |
 | power_without_dormant | 2/11 | 2/6 | 3/6 | 3/6 | 0.01557 |
 | power_without_power_outlier | 2/11 | 2/6 | 3/6 | 3/6 | 0.01541 |
+| combined | 2/11 | 2/6 | 3/6 | 3/6 | 0.01585 |
+| combined_without_share | 2/11 | 2/6 | 3/6 | 3/6 | 0.01570 |
+| combined_without_dormant | 2/11 | 2/6 | 3/6 | 3/6 | 0.01579 |
+| combined_without_power_outlier | 2/11 | 2/6 | 3/6 | 3/6 | 0.01562 |
+| combined_without_rare_output | 2/11 | 2/6 | 3/6 | 3/6 | 0.01586 |
+| combined_without_region_delay | 2/11 | 2/6 | 3/6 | 3/6 | 0.01587 |
+| combined_without_slack_outlier | 2/11 | 2/6 | 3/6 | 3/6 | 0.01562 |
+
+Compared with rules, power changed top-10 hits by +0 and AP by +0.00040.
+
+Compared with rules, combined changed top-10 hits by +0 and AP by +0.00062.
+
+Small fixture counts limit inference. There is no independent evidence of improvement.
 
 ## ground-truth comparison (evaluation mode only)
 

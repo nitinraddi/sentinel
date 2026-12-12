@@ -29,6 +29,18 @@ def variants(circuit, checksum, config):
         terms[n] = {"share": region["total_share"], "dormant": float(gate["dormant"]),
                     "power_outlier": min(1., gate["outlier"] / cfg.OUTLIER_Z)}
     add_variants(scores, terms, "power")
+    for n, values in terms.items():
+        row = result.timing["nets"][n]
+        index = power["gates"][n].get("region")
+        if index is None:
+            peer = result.timing["peer_delays"][features[n].gate_type.value]
+            unusual = (row["slack"] is not None and cfg.PEER_MULTIPLE * peer <= row["delay"]
+                       <= cfg.SMALL_FRACTION * result.timing["critical_delay"])
+        else:
+            unusual = result.timing["regions"][index]["unusual_delay"]
+        values.update(rare_output=float(row["rare_at_output"]), region_delay=float(unusual),
+                      slack_outlier=float(row["outlier"]))
+    add_variants(scores, terms, "combined")
     return scores, result
 
 
@@ -115,6 +127,13 @@ def render(report):
         hits = " | ".join(f"{v['hits']}/{top['eligible_cases']}" for v in top["by_k"].values())
         ap = row["synthetic"]["node_metrics"]["average_precision"]
         lines.append(f"| {method} | {clean['alarmed_circuits']}/{clean['circuits']} | {hits} | {ap:.5f} |")
+    baseline = report["methods"]["rules"]["synthetic"]
+    for name in ("power", "combined"):
+        current = report["methods"][name]["synthetic"]
+        change = current["node_metrics"]["average_precision"] - baseline["node_metrics"]["average_precision"]
+        hits = current["top_k"]["by_k"]["10"]["hits"] - baseline["top_k"]["by_k"]["10"]["hits"]
+        lines += ["", f"Compared with rules, {name} changed top-10 hits by {hits:+d} and AP by {change:+.5f}."]
+    lines += ["", "Small fixture counts limit inference. There is no independent evidence of improvement."]
     lines += ["", "## " + report["comparison_label"], "", report["power_units"], "",
               "| Fixture | Dynamic change | Leakage change | Total change | Planted total | Clean region range | change above range? |",
               "|---|---:|---:|---:|---:|---:|---|"]
