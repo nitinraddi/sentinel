@@ -108,7 +108,7 @@ def _figure(report: dict) -> str:
             axes.set_axisbelow(True)
         buffer = StringIO()
         figure.savefig(buffer, format="svg", metadata={"Date": None, "Title": "Held-out clean benchmark alarms"})
-    return buffer.getvalue()
+    return "\n".join(line.rstrip() for line in buffer.getvalue().splitlines()) + "\n"
 
 
 def write_evaluation(output_dir: Path, report: dict) -> None:
