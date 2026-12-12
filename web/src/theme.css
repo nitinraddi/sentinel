@@ -123,3 +123,13 @@ th,td { border-color: #ece9e2; }
   .probability-row { grid-template-columns: 1fr auto; }
   .probability-row .tag { justify-self: start; }
 }
+
+.combined .why { padding: 16px; line-height: 1.5; }
+.signals { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:#edf1eb; gap:1px; }
+.signals > div { background:#f7f9f5; padding:16px; overflow-wrap:anywhere; }
+.signals h3 { margin:0 0 12px; color:#476354; font: .75rem var(--mono); }
+.signals strong { font-size:1.15rem; font-weight:550; letter-spacing:-.02em; }
+.signals p, .combined .empty { font-size:.82rem; margin-top:6px; color:#505e56; line-height:1.45; }
+.combined .net-button { white-space:nowrap; }
+@media(max-width:1000px) { .signals { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:430px) { .signals > div { padding:10px; } .signals strong { font-size:1rem; } }

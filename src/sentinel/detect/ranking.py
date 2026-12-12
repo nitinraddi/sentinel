@@ -140,13 +140,39 @@ def rank_graph(graph, features, config, method="rules"):
     ]
     counts = Counter(feature.probability.method for feature in features.values())
     regions = _regions(graph, ordered)
+    power = power_model(graph, features, regions, config)
+    timing = timing_model(graph, features, regions)
+    review = {}
+    for gate in ordered:
+        n, f = gate.net, gate.features
+        activity = power["gates"][n]
+        i = activity["region"]
+        region = power["regions"][i]
+        delay = timing["regions"][i]
+        t = timing["nets"][n]
+        reason = ("includes quiet logic with modeled leakage" if region["dormant"]
+                  else "contains a near-critical path segment" if delay["near"]
+                  else "groups adjacent shortlisted gates" if len(regions[i].nets) > 1
+                  else "contains one shortlisted gate")
+        review[n] = {
+            "region": i + 1, "members": regions[i].nets,
+            "why": f"Region {i + 1} {reason}. " + gate.reasons[0],
+            "minority_probability": f.minority_probability, "gain_bits": f.rarity_gain_bits,
+            "method": f.probability.method, "type": f.gate_type.value, "cone": f.cone_size,
+            "reachable_outputs": f.reachable_outputs, "functional_influence": "not checked",
+            "power_units": power["units"], "region_share": region["total_share"],
+            "dormant": activity["dormant"], "power_outlier": activity["outlier"],
+            "delay_units": timing["units"], "slack": t["slack"], "region_delay": delay["added_delay"],
+            "timing_outlier": t["outlier"], "rare_at_output": t["rare_at_output"],
+            "unusual_delay": delay["unusual_delay"],
+        }
     return DetectionResult(
         circuit_id=graph.circuit.name,
         gates_examined=len(features),
         flagged=tuple(ordered),
         regions=regions,
-        timing=timing_model(graph, features, regions),
-        power=power_model(graph, features, regions, config),
+        review=review, timing=timing,
+        power=power,
         model_info=DetectionModelInfo(method=method, config=config),
         probability_methods={"exact": counts["exact"], "propagated": counts["propagated"], "sampled": len(features)},
     )

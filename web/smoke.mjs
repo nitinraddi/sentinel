@@ -55,6 +55,7 @@ try {
   await page.getByRole('link', { name: 'Vector evidence', exact: true }).click();
   assert.equal(new URL(page.url()).hash, '#evidence-title');
   await page.getByRole('button', { name: '11', exact: true }).click();
+  await page.getByRole('heading', {name: /Region .*net 11/}).waitFor();
   assert.match(await page.getByText('Net 11', { exact: true }).textContent(), /11/);
   if (process.env.SENTINEL_TEST_SCREENSHOT) {
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -94,6 +95,8 @@ try {
     await page.screenshot({ path: process.env.SENTINEL_MOBILE_SCREENSHOT });
   }
 
+  await page.setViewportSize({ width: 320, height: 720 });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   await page.context().setOffline(true);
   await page.goto(pathToFileURL(resolve(root, 'results', 'report-c17.html')).href);
   await page.getByRole('heading', { name: 'c17 circuit review' }).waitFor();

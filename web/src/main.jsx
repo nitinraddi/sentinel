@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/instrument-sans/wght.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
+import Review from './Review.jsx';
 import LayerResults from './LayerResults.jsx';
 import './style.css';
 import './theme.css';
@@ -153,6 +154,7 @@ function Analysis({ review, selected, choose, openResults }) {
         </dl>
       </div>
     </div>
+    <Review detection={review.detection} selected={selected} choose={choose} />
     <Ranking ranked={ranked} selected={selected} choose={choose} />
     <Evidence evidence={review.evidence} />
   </>;
