@@ -31,3 +31,8 @@
 - Calibrated each method with the maximum gate score from every training equivalence group. A strict cutoff handles ties consistently. Record when that cutoff reaches the score ceiling and prevents any alarm.
 - Resampled held-out equivalence groups to calculate uncertainty. Report circuit-weighted alarm fractions and gate counts. Keep the optional overlap with independently reviewed annotations apart from clean alarm counts.
 - Reused the same feature extraction and scoring path for analysis and evaluation. The evaluator supplies a separate fixed random seed for each circuit and computes its counts from all gates.
+
+## Phase 5
+
+- Used explicit primary-input vectors and optional expected primary outputs for functional checks. Evidence records the exact file fingerprints and both simulators’ outputs. An observed vector and a passing assertion have separate statuses.
+- Report a disagreement between simulators before interpreting assertions. Preserve both output maps so the team can debug the mismatch. Each verifier invocation works from the selected circuit and supplied suite.

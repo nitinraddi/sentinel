@@ -50,4 +50,12 @@ python -m sentinel.cli eval --all
 
 This regenerates the [evaluation report](results/REPORT.md) and [alarm chart](results/clean-false-alarms.svg). The [evaluation notes](docs/EVALUATION.md) explain the held-out folds, threshold, and bootstrap intervals.
 
+## Check primary outputs against expected values
+
+```text
+sentinel verify c17 --vectors data/checks/c17-vectors.json --output results/verification-c17.json
+```
+
+The verifier runs each supplied vector through both simulators and records the primary outputs, any unmet expectations, and any simulator disagreement. See the [verification module](docs/modules/verify.md) and the [saved c17 evidence](results/verification-c17.json).
+
 The project plan and phase checkpoints are in [Decisions](docs/DECISIONS.md) and [Phase reports](docs/PHASE_REPORTS).

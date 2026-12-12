@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "circuit_id": "c17",
+  "cases": [
+    {
+      "case_id": "all-zero-inputs",
+      "inputs": {"1": 0, "2": 0, "3": 0, "6": 0, "7": 0},
+      "expected_outputs": {"22": 0, "23": 0}
+    },
+    {
+      "case_id": "first-output-high",
+      "inputs": {"1": 1, "2": 0, "3": 1, "6": 0, "7": 0},
+      "expected_outputs": {"22": 1, "23": 0}
+    },
+    {
+      "case_id": "second-output-high",
+      "inputs": {"1": 0, "2": 0, "3": 0, "6": 0, "7": 1},
+      "expected_outputs": {"22": 0, "23": 1}
+    },
+    {
+      "case_id": "both-outputs-high",
+      "inputs": {"1": 0, "2": 1, "3": 0, "6": 0, "7": 0},
+      "expected_outputs": {"22": 1, "23": 1}
+    }
+  ]
+}

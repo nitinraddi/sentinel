@@ -1,7 +1,7 @@
 """Versioned data contracts shared by the netlist and its consumers."""
 
 from enum import Enum
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -160,4 +160,51 @@ class DetectionResult(Contract):
     regions: tuple[SuspiciousRegion, ...]
     model_info: DetectionModelInfo
     probability_methods: dict[str, int]
+
+
+LogicBit = Annotated[int, Field(strict=True, ge=0, le=1)]
+
+
+class VectorCase(Contract):
+    case_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+    inputs: dict[str, LogicBit]
+    expected_outputs: dict[str, LogicBit] | None = Field(default=None, min_length=1)
+
+
+class VectorSuite(Contract):
+    schema_version: Literal[1] = 1
+    circuit_id: str = Field(min_length=1)
+    cases: tuple[VectorCase, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def require_unique_case_ids(self) -> "VectorSuite":
+        if len({case.case_id for case in self.cases}) != len(self.cases):
+            raise ValueError("verification case IDs must be unique")
+        return self
+
+
+VerificationStatus = Literal["passed", "output_mismatch", "observed", "simulator_disagreement"]
+
+
+class VectorEvidence(VectorCase):
+    status: VerificationStatus
+    scalar_outputs: dict[str, LogicBit]
+    packed_outputs: dict[str, LogicBit]
+    mismatched_outputs: tuple[str, ...]
+    simulator_disagreements: tuple[str, ...]
+
+
+class VerificationSummary(Contract):
+    passed: int = Field(ge=0)
+    output_mismatch: int = Field(ge=0)
+    observed: int = Field(ge=0)
+    simulator_disagreement: int = Field(ge=0)
+
+
+class VerificationEvidence(Contract):
+    schema_version: Literal[1] = 1
+    circuit_id: str
+    mode: Literal["explicit_vectors"] = "explicit_vectors"
+    summary: VerificationSummary
+    cases: tuple[VectorEvidence, ...]
 

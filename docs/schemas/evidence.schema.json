@@ -1,0 +1,163 @@
+{
+  "$defs": {
+    "VectorEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "expected_outputs": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minProperties": 1,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Outputs"
+        },
+        "status": {
+          "enum": [
+            "passed",
+            "output_mismatch",
+            "observed",
+            "simulator_disagreement"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "scalar_outputs": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Scalar Outputs",
+          "type": "object"
+        },
+        "packed_outputs": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Packed Outputs",
+          "type": "object"
+        },
+        "mismatched_outputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Mismatched Outputs",
+          "type": "array"
+        },
+        "simulator_disagreements": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Simulator Disagreements",
+          "type": "array"
+        }
+      },
+      "required": [
+        "case_id",
+        "inputs",
+        "status",
+        "scalar_outputs",
+        "packed_outputs",
+        "mismatched_outputs",
+        "simulator_disagreements"
+      ],
+      "title": "VectorEvidence",
+      "type": "object"
+    },
+    "VerificationSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "passed": {
+          "minimum": 0,
+          "title": "Passed",
+          "type": "integer"
+        },
+        "output_mismatch": {
+          "minimum": 0,
+          "title": "Output Mismatch",
+          "type": "integer"
+        },
+        "observed": {
+          "minimum": 0,
+          "title": "Observed",
+          "type": "integer"
+        },
+        "simulator_disagreement": {
+          "minimum": 0,
+          "title": "Simulator Disagreement",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "passed",
+        "output_mismatch",
+        "observed",
+        "simulator_disagreement"
+      ],
+      "title": "VerificationSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "circuit_id": {
+      "title": "Circuit Id",
+      "type": "string"
+    },
+    "mode": {
+      "const": "explicit_vectors",
+      "default": "explicit_vectors",
+      "title": "Mode",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/VerificationSummary"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/VectorEvidence"
+      },
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "circuit_id",
+    "summary",
+    "cases"
+  ],
+  "title": "VerificationEvidence",
+  "type": "object"
+}

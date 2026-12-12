@@ -1,0 +1,75 @@
+{
+  "$defs": {
+    "VectorCase": {
+      "additionalProperties": false,
+      "properties": {
+        "case_id": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+          "title": "Case Id",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Inputs",
+          "type": "object"
+        },
+        "expected_outputs": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minProperties": 1,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Outputs"
+        }
+      },
+      "required": [
+        "case_id",
+        "inputs"
+      ],
+      "title": "VectorCase",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "circuit_id": {
+      "minLength": 1,
+      "title": "Circuit Id",
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/VectorCase"
+      },
+      "minItems": 1,
+      "title": "Cases",
+      "type": "array"
+    }
+  },
+  "required": [
+    "circuit_id",
+    "cases"
+  ],
+  "title": "VectorSuite",
+  "type": "object"
+}

@@ -1,6 +1,7 @@
 """Run SENTINEL from a terminal."""
 
 import argparse
+from hashlib import sha256
 from importlib.resources import files
 from pathlib import Path
 from time import perf_counter
@@ -10,11 +11,14 @@ from .detect import analyse
 from .eval.dataset import build_dataset
 from .eval.evaluation import evaluate
 from .eval.report import write_evaluation
-from .netlist import NetlistGraph, load_bench
+from .netlist import NetlistGraph, load_bench, parse_bench
 from .runs import run_metadata, write_json
-from .schemas import Circuit, DetectionResult, DetectorConfig, Probability, ReviewAnnotation
+from .schemas import (
+    Circuit, DetectionResult, DetectorConfig, Probability, ReviewAnnotation, VectorSuite, VerificationEvidence,
+)
 from .sim import exact_probabilities, propagated_probabilities, sampled_probabilities
 from .sim.probability import DEFAULT_SEED, MAX_EXACT_INPUTS
+from .verify import parse_vector_suite, verify_vectors
 
 
 def export_schemas(output_dir: Path) -> None:
@@ -24,6 +28,8 @@ def export_schemas(output_dir: Path) -> None:
     write_json(output_dir / "review-annotation.schema.json", ReviewAnnotation.model_json_schema())
     write_json(output_dir / "detection.schema.json", DetectionResult.model_json_schema())
     write_json(output_dir / "detector-config.schema.json", DetectorConfig.model_json_schema())
+    write_json(output_dir / "vector-suite.schema.json", VectorSuite.model_json_schema())
+    write_json(output_dir / "evidence.schema.json", VerificationEvidence.model_json_schema())
 
 
 def load_detector_config(path: Path | None) -> DetectorConfig:
@@ -68,6 +74,44 @@ def run_evaluation(args: argparse.Namespace) -> None:
     )
     write_evaluation(args.output_dir, report)
     print(f"Evaluated {len(report['cases'])} circuits in {len(report['folds'])} folds. Wrote {args.output_dir / 'REPORT.md'}.")
+
+
+def run_verification(args: argparse.Namespace) -> int:
+    """Verify explicit test vectors and preserve failures in the output report."""
+    path = circuit_path(args.circuit)
+    if args.output is not None and args.output.resolve() in {path.resolve(), args.vectors.resolve()}:
+        raise ValueError("choose an output file different from the circuit and vector suite")
+    contents = path.read_bytes()
+    vector_bytes = args.vectors.read_bytes()
+    circuit = parse_bench(contents.decode("utf-8-sig"), name=path.stem)
+    suite = parse_vector_suite(vector_bytes)
+    evidence = verify_vectors(circuit, suite)
+    for case in evidence.cases:
+        outputs = ", ".join(f"{net}={value}" for net, value in case.scalar_outputs.items())
+        print(f"{case.case_id}\t{case.status}\t{outputs}")
+        expected = case.expected_outputs or {}
+        for net in case.mismatched_outputs:
+            print(f"  {net} expected {expected[net]}, observed {case.scalar_outputs[net]}")
+        for net in case.simulator_disagreements:
+            print(f"  {net} is {case.scalar_outputs[net]} in scalar simulation and {case.packed_outputs[net]} in packed simulation")
+
+    if args.output is not None:
+        report = run_metadata(seed=None, config={
+            "circuit": path.as_posix(), "circuit_sha256": sha256(contents).hexdigest(),
+            "vectors": args.vectors.as_posix(), "vectors_sha256": sha256(vector_bytes).hexdigest(),
+            "simulators": ["scalar", "bit_parallel"],
+        })
+        report["evidence"] = evidence.model_dump(mode="json")
+        write_json(args.output, report)
+        print(f"Wrote {args.output}.")
+    summary = evidence.summary
+    print(
+        f"{summary.passed} passed, {summary.output_mismatch} output mismatches, "
+        f"{summary.observed} observations, {summary.simulator_disagreement} simulator disagreements."
+    )
+    if summary.simulator_disagreement:
+        return 2
+    return int(summary.output_mismatch > 0)
 
 
 def run_simulation(args: argparse.Namespace) -> None:
@@ -137,6 +181,10 @@ def main(argv: list[str] | None = None) -> int:
     analysis.add_argument("--top", type=int, help="maximum number of gates to show")
     analysis.add_argument("--config", type=Path, help="JSON detector settings")
     analysis.add_argument("--output", type=Path, help="write machine-readable rankings and reasons")
+    verification = commands.add_parser("verify", help="check primary outputs for supplied test vectors")
+    verification.add_argument("circuit", help="bundled circuit name or path to a BENCH file")
+    verification.add_argument("--vectors", type=Path, required=True, help="JSON file with explicit primary input assignments")
+    verification.add_argument("--output", type=Path, help="write the test evidence as JSON")
     simulation = commands.add_parser("sim", help="calculate signal probabilities")
     simulation.add_argument("circuit", help="bundled circuit name or path to a BENCH file")
     methods = simulation.add_mutually_exclusive_group()
@@ -162,6 +210,8 @@ def main(argv: list[str] | None = None) -> int:
             run_simulation(args)
         if args.command in {"analyse", "analyze"}:
             run_analysis(args)
+        if args.command == "verify":
+            return run_verification(args)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"sentinel: {exc}\n")
     return 0
