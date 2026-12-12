@@ -50,6 +50,8 @@ python -m sentinel.cli eval --all
 
 This regenerates the [evaluation report](results/REPORT.md) and [alarm chart](results/clean-false-alarms.svg). The [evaluation notes](docs/EVALUATION.md) explain the held-out folds, threshold, and bootstrap intervals.
 
+If independent gate-level measurements and annotations are available, pass `--external-dir data/external` to `sentinel dataset` or `sentinel eval --all`. The [feature-table contract](docs/EVALUATION.md#independent-gate-level-feature-tables) describes the required files. The default evaluation uses the clean suite.
+
 Run `sentinel profile` for the [clean-circuit scalability measurements](results/scalability.json) and [chart](results/scalability.svg). The [profiling notes](docs/modules/scalability.md) define what is timed and what the memory values include.
 
 ## Check primary outputs against expected values

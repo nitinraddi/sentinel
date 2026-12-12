@@ -1,8 +1,10 @@
 """Apply transparent ranking rules and collect connected review regions."""
 
 from collections import Counter
+from collections.abc import Mapping
 from math import log2
 from random import Random
+from typing import Protocol
 
 from sentinel.netlist import NetlistGraph
 from sentinel.schemas import (
@@ -13,14 +15,22 @@ from sentinel.schemas import (
 from .features import extract_features
 
 
-def _rarity(feature: GateFeatures, config: DetectorConfig) -> float:
+class RankingInputs(Protocol):
+    """The passive per-gate measurements used by the fixed ranking rules."""
+
+    minority_probability: float
+    rarity_gain_bits: float
+    distance_to_output: int | None
+
+
+def _rarity(feature: RankingInputs, config: DetectorConfig) -> float:
     probability = feature.minority_probability
     if not probability:
         return 0.0
     return min((-log2(probability) - 1) / config.rarity_bits_ceiling, 1.0)
 
 
-def _rule_score(feature: GateFeatures, config: DetectorConfig) -> dict[str, float]:
+def _rule_score(feature: RankingInputs, config: DetectorConfig) -> dict[str, float]:
     rarity = _rarity(feature, config)
     distance = feature.distance_to_output
     proximity = rarity / (1 + distance) if distance is not None else 0.0
@@ -82,7 +92,7 @@ def _regions(graph: NetlistGraph, flagged: list[FlaggedGate]) -> tuple[Suspiciou
 
 
 def score_contributions(
-    features: dict[str, GateFeatures], config: DetectorConfig, method: RankingMethod,
+    features: Mapping[str, RankingInputs], config: DetectorConfig, method: RankingMethod,
 ) -> dict[str, dict[str, float]]:
     """Score all gates before any shortlist or alarm threshold is applied."""
     if method not in ("rules", "rarity", "random"):

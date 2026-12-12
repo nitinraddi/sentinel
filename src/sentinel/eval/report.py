@@ -16,6 +16,60 @@ def _percent(value: float) -> str:
     return f"{value:.1%}"
 
 
+def _rate_with_interval(rate: dict) -> str:
+    if rate["value"] is None:
+        return "Undefined"
+    value = _percent(rate["value"])
+    if rate["interval_95"] is None:
+        return value
+    low, high = rate["interval_95"]
+    return f"{value} ({_percent(low)} to {_percent(high)})"
+
+
+def _external_markdown(methods: dict) -> list[str]:
+    rules = methods["rules"].get("external_detection")
+    if rules is None:
+        return []
+    lines = ["", "## Independent gate-level detection", ""]
+    top_k = rules["top_k"]
+    if top_k["by_k"] is None:
+        return [*lines, "Not run. The supplied external cases contain no independently confirmed positive gates."]
+    node = rules["node_metrics"]
+    lines.extend([
+        f"Eligible cases: {top_k['eligible_cases']} across {top_k['eligible_groups']} groups. "
+        f"Node metrics use {node['adjudicated_gates']} adjudicated gates and exclude {node['unknown_gates_excluded']} unknown gates.",
+        "The top-K ranking includes all measured gates. Parenthesized intervals resample whole equivalence groups.",
+        "", "| Method | " + " | ".join(f"Top {k}" for k in top_k["by_k"]) + " |",
+        "| --- | " + " | ".join("---:" for _ in top_k["by_k"]) + " |",
+    ])
+    for method, result in methods.items():
+        metrics = result["external_detection"]["top_k"]
+        cells = [
+            f"{row['hits']}/{metrics['eligible_cases']} " + _rate_with_interval({"value": row["fraction"], "interval_95": row["interval_95"]})
+            for row in metrics["by_k"].values()
+        ]
+        lines.append(f"| {_TITLES[method]} | " + " | ".join(cells) + " |")
+    lines.extend([
+        "", "| Method | Precision | Recall | F1 | Average precision |", "| --- | ---: | ---: | ---: | ---: |",
+    ])
+    for method, result in methods.items():
+        metrics = result["external_detection"]["node_metrics"]
+        cells = [_rate_with_interval(metrics[name]) for name in ("precision", "recall", "f1")]
+        ap = metrics["average_precision"]
+        lines.append(f"| {_TITLES[method]} | " + " | ".join([*cells, "Undefined" if ap is None else _percent(ap)]) + " |")
+    lines.extend(["", "### Rule misses and cutoff effects", ""])
+    least_k = int(next(iter(top_k["by_k"])))
+    misses = [row for row in rules["per_case"] if row["best_confirmed_rank"] is not None and (
+        row["best_confirmed_rank"] > least_k or row["confirmed_positives_at_or_below_cutoff"]
+    )]
+    if not misses:
+        lines.append("Every eligible case had a confirmed gate in the shortest shortlist. All adjudicated positives exceeded their cutoff.")
+    for case in misses:
+        lines.append(f"- `{case['case_id']}`. First confirmed gate at rank {case['best_confirmed_rank']}. "
+                     f"{case['confirmed_positives_at_or_below_cutoff']} of {case['confirmed_positive_gates']} confirmed gates were at or below the cutoff.")
+    return lines
+
+
 def _markdown(report: dict) -> str:
     settings = report["config"]
     methods = report["methods"]
@@ -68,6 +122,7 @@ def _markdown(report: dict) -> str:
             counts = " | ".join(f"{count}/{overlap['circuits']}" for count in overlap["top_k_hits"].values())
             lines.append(f"| {_TITLES[name]} | {counts} |")
 
+    lines.extend(_external_markdown(methods))
     lines.extend(["", "## Not run", ""])
     for metric, reason in report["not_run"].items():
         lines.append(f"- **{metric.replace('_', ' ').capitalize()}.** {reason}")

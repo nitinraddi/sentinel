@@ -11,3 +11,5 @@ No compatible gate-level data release was verified. To continue the confirmed-po
 When compatible data is available, place the case manifest in `data/external/cases.csv`, the per-gate data in `data/external/gates.csv`, and independent annotations in `data/external/labels.csv`. This is a handoff layout for a future import, since the current evaluator consumes checksum-bound BENCH reviews.
 
 The inspected HT-Pred release file was `short_csv_latest_11-10-21.csv` with SHA-256 `36a7f4bebb882894a6226fb64a35f4dcfe4f375a03396ec71bbae943e5d53714`. Its header identifies records with `Circuit Name` and `Label`. [Author-published CSV](https://github.com/AkshatRastogi-1nC0re/HTPRED/blob/main/short_csv_latest_11-10-21.csv)
+
+The handoff is now supported by `sentinel dataset --external-dir data/external` and `sentinel eval --all --external-dir data/external`. See the [table contract](../EVALUATION.md#independent-gate-level-feature-tables) for required columns. No compatible inputs are bundled.

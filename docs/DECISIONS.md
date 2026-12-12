@@ -44,3 +44,4 @@
 - Profiled timing and allocator-tracked peak memory in separate passes on the same clean workload to avoid mixing tracing overhead with elapsed time.
 - Used FastAPI with a compiled React and Cytoscape dashboard. The local Node build succeeded, so the repository ships the built assets for a checkout with no frontend build requirement. The service binds to loopback and reads figures and cached runs from the repository.
 - Kept live ranking, recorded replay, and standalone HTML available through the same analysis workflow. The dashboard bounds its graph by including only shortlisted gates and one layer of immediate context.
+- Added an opt-in evaluator for passive gate features and independent labels. The ranking receives feature values only. Unknown gates stay eligible for the shortlist and stay out of node-level performance. External cases use the same clean-only group cutoff and the same rule weights, baselines, and ablations.

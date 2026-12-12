@@ -105,6 +105,28 @@ const resultLabels = {
   rules_without_rarity_gain: 'Rules without rarity gain', rules_without_output_proximity: 'Rules without output proximity',
 };
 
+function ExternalDetection({ methods }) {
+  const rules = methods.rules.external_detection;
+  if (!rules) return null;
+  const kValues = Object.keys(rules.top_k.by_k ?? {});
+  const formatMetric = (value) => value === null ? 'Undefined' : `${(value * 100).toFixed(1)}%`;
+  return <section className="panel">
+    <div className="panel-head"><h2>Independent gate-level detection</h2></div>
+    {!kValues.length ? <p className="empty muted">No confirmed positive gates in the supplied cases.</p> : <>
+      <p className="empty muted">{formatNumber(rules.top_k.eligible_cases)} eligible cases · {formatNumber(rules.node_metrics.adjudicated_gates)} adjudicated gates · {formatNumber(rules.node_metrics.unknown_gates_excluded)} unknown gates excluded from node metrics</p>
+      <div className="table-scroll"><table>
+        <thead><tr><th>Method</th>{kValues.map((k) => <th key={k}>Top {k}</th>)}<th>Precision</th><th>Recall</th><th>F1</th><th>Average precision</th></tr></thead>
+        <tbody>{Object.entries(methods).map(([method, { external_detection: result }]) => <tr key={method}>
+          <td>{resultLabels[method]}</td>
+          {kValues.map((k) => <td key={k}>{result.top_k.by_k[k].hits} / {result.top_k.eligible_cases}</td>)}
+          {['precision', 'recall', 'f1'].map((metric) => <td key={metric}>{formatMetric(result.node_metrics[metric].value)}</td>)}
+          <td>{formatMetric(result.node_metrics.average_precision)}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </>}
+  </section>;
+}
+
 function Results({ results }) {
   if (!results) return <p className="muted" role="status">Loading saved measurements…</p>;
   const { evaluation, scalability } = results;
@@ -121,6 +143,7 @@ function Results({ results }) {
         <figure><img src="/api/figures/clean-false-alarms" alt="Clean circuit alarm rates and grouped bootstrap intervals" /></figure>
       </> : <p className="empty muted">No evaluation results saved.</p>}
     </section>
+    {evaluation && <ExternalDetection methods={evaluation.methods} />}
     <section className="panel"><div className="panel-head"><h2>Scalability</h2></div>
       {scalability ? <>
         <p className="empty muted">Recorded {new Date(scalability.measured_at).toLocaleString()} · {formatNumber(scalability.config.vector_count)} vectors per sampling workload</p>

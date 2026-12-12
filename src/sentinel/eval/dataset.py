@@ -9,6 +9,8 @@ from sentinel.netlist import parse_bench
 from sentinel.runs import run_metadata
 from sentinel.schemas import ReviewAnnotation
 
+from .external_data import ExternalData, load_external_data
+
 
 def _reviewed_cases(root: Path, clean: dict) -> dict:
     """Bind each sidecar to one netlist and verify its referenced gate outputs."""
@@ -78,8 +80,10 @@ def _folds(cases: dict) -> list[dict]:
     ]
 
 
-def build_dataset(data_dir: Path = DATA_DIR, review_dir: Path | None = None) -> dict:
-    """Return a deterministic manifest of validated inputs and grouped folds."""
+def load_dataset(
+    data_dir: Path = DATA_DIR, review_dir: Path | None = None, external_dir: Path | None = None,
+) -> tuple[dict, ExternalData | None]:
+    """Return a grouped manifest and retain any external tables for evaluation."""
     clean = audit_benchmarks(data_dir, require_checksums=True)["circuits"]
     cases = {
         name: {
@@ -95,13 +99,16 @@ def build_dataset(data_dir: Path = DATA_DIR, review_dir: Path | None = None) -> 
     }
     reviewed = _reviewed_cases(review_dir, clean) if review_dir is not None else {}
     cases.update(reviewed)
+    external = load_external_data(external_dir, cases) if external_dir is not None else None
+    if external is not None:
+        cases.update(external.cases)
     folds = _folds(cases)
     config = {
         "benchmark_dir": data_dir.as_posix(),
         "review_dir": review_dir.as_posix() if review_dir is not None else None,
         "split": "leave_one_equivalence_group_out",
     }
-    return {
+    manifest = {
         **run_metadata(seed=None, config=config),
         "summary": {
             "clean_benchmarks": len(clean),
@@ -111,3 +118,14 @@ def build_dataset(data_dir: Path = DATA_DIR, review_dir: Path | None = None) -> 
         "cases": cases,
         "folds": folds,
     }
+    if external is not None:
+        manifest["config"]["external_dir"] = external_dir.as_posix()
+        manifest["summary"]["external_feature_circuits"] = len(external.cases)
+        manifest["external_input_sha256"] = external.input_sha256
+    return manifest, external
+
+
+def build_dataset(data_dir: Path = DATA_DIR, review_dir: Path | None = None, external_dir: Path | None = None) -> dict:
+    """Return a deterministic manifest of validated inputs and grouped folds."""
+    manifest, _ = load_dataset(data_dir, review_dir, external_dir)
+    return manifest

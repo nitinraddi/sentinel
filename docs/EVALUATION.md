@@ -25,6 +25,25 @@ Calibration is specific to the clean benchmarks in each training fold. The confi
 
 The baselines are rarity-only and seeded random gate order. The random run derives a separate reproducible seed per circuit. Each ablation removes one weighted rule term and recalibrates its cutoff without refitting weights. Removing the direct rarity term preserves the existing rarity factor in the output-proximity term.
 
+## Independent gate-level feature tables
+
+```text
+sentinel dataset --external-dir data/external --output results/dataset-external.json
+sentinel eval --all --external-dir data/external
+```
+
+| File | Required columns |
+| --- | --- |
+| `cases.csv` | `case_id`, `base_circuit`, `equivalence_group`, `gate_count`, `source_url`, `version`, `source_sha256`, `usage_terms` |
+| `gates.csv` | `case_id`, `gate_id`, `minority_probability`, `rarity_gain_bits`, `distance_to_output` |
+| `labels.csv` | `case_id`, `gate_id`, `label`, `gates_sha256` |
+
+Supply a row for every gate eligible for ranking and use unique, stable, opaque gate IDs within each case. A label is `positive`, `negative`, or `unknown`. An omitted label is unknown. Each annotation’s `gates_sha256` must match the SHA-256 of the unchanged `gates.csv` file. `minority_probability` is the smaller of the probabilities of both logic values under independent, uniform primary inputs. `rarity_gain_bits` is the positive increase in rarity relative to the rarest modeled input, as defined in the [detector notes](modules/detect.md). `distance_to_output` is the shortest gate distance to a primary output. Leave it blank for a gate with no structural path. Producers should document how they measured these features so their values are comparable to the clean calibration features.
+
+The manifest records the declared source digest separately from the verified SHA-256 of each supplied CSV. It requires consistent equivalence groups across variants with a shared base and enforces the catalog group for known benchmarks. Rows are scored using passive measurements before labels enter metric calculations. Each method uses a cutoff set from the other groups’ clean benchmarks. The external tables have no effect on clean calibration.
+
+Top-K ranks all supplied gates, including gates of unknown status. Its denominator includes only cases with independently confirmed positives. Precision, recall, F1, and average precision pool adjudicated gates across those held-out folds. Unknown gates are excluded and counted. Precision and F1 require both classes, precision is undefined when no adjudicated gate is flagged, and AP requires both classes and groups tied scores together. Recall requires at least one confirmed positive. Top-K and thresholded node metrics get percentile intervals from whole-group bootstrap samples when enough groups are available. Undefined draws are excluded. Average precision is a point estimate. Case-level cutoff and shortest-shortlist misses are listed in the report.
+
 ## Unmeasured outcomes
 
-The default evaluation contains the clean ISCAS’85 benchmarks. Trust-Hub and other external positive benchmarks were not evaluated. Node precision, recall, F1, average precision, Trojan top-K detection, precision–recall curves, family holdouts, the stealth curve, and supervised baselines are not run. They need independent confirmed examples with the corresponding annotations. The clean comparison also cannot measure generator bias. A detector trained on generated examples could learn the generator’s habits, so supervised results would need separately sourced positives and circuit- and family-level holdouts.
+The default evaluation contains the clean ISCAS’85 benchmarks. Trust-Hub and other external positive benchmarks were not evaluated. The checkout contains no positive-case performance measurements. Precision–recall curves, family holdouts, the stealth curve, and supervised baselines remain unimplemented. The clean comparison also cannot measure generator bias. A detector trained on generated examples could learn the generator’s habits, so supervised results would need separately sourced positives and circuit- and family-level holdouts.

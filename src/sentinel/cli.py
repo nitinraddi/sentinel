@@ -59,20 +59,22 @@ def run_analysis(args: argparse.Namespace) -> None:
 
 def run_dataset(args: argparse.Namespace) -> None:
     """Validate the entire corpus before writing the grouped manifest."""
-    report = build_dataset(args.data_dir, args.review_dir)
+    report = build_dataset(args.data_dir, args.review_dir, args.external_dir)
     write_json(args.output, report)
     summary = report["summary"]
     print(
         f"Validated {summary['clean_benchmarks']} clean benchmarks and {summary['reviewed_circuits']} reviewed circuits "
         f"in {summary['groups']} evaluation groups. Wrote {args.output}."
     )
+    if "external_feature_circuits" in summary:
+        print(f"Included {summary['external_feature_circuits']} external cases with passive gate measurements.")
 
 
 def run_evaluation(args: argparse.Namespace) -> None:
     """Evaluate the fixed rankings and publish the measured artifacts."""
     report = evaluate(
         load_detector_config(args.config), data_dir=args.data_dir, review_dir=args.review_dir, scope=args.scope,
-        target=args.alarm_target, resamples=args.bootstrap,
+        external_dir=args.external_dir, target=args.alarm_target, resamples=args.bootstrap,
     )
     write_evaluation(args.output_dir, report)
     print(f"Evaluated {len(report['cases'])} circuits in {len(report['folds'])} folds. Wrote {args.output_dir / 'REPORT.md'}.")
@@ -186,14 +188,16 @@ def main(argv: list[str] | None = None) -> int:
     dataset = commands.add_parser("dataset", help="validate the evaluation corpus and create grouped folds")
     dataset.add_argument("--data-dir", type=Path, default=DATA_DIR)
     dataset.add_argument("--review-dir", type=Path, help="an optional directory with circuits/ and reviews/")
+    dataset.add_argument("--external-dir", type=Path, help="independent case, passive gate feature, and label CSV tables")
     dataset.add_argument("--output", type=Path, default=Path("results/dataset.json"))
-    evaluation = commands.add_parser("eval", help="measure held-out clean-circuit alarms")
+    evaluation = commands.add_parser("eval", help="measure held-out clean alarms and optional external detection")
     scopes = evaluation.add_mutually_exclusive_group()
     scopes.add_argument("--all", dest="scope", action="store_const", const="all", help="evaluate every available group")
     scopes.add_argument("--smoke", dest="scope", action="store_const", const="smoke", help="evaluate the small smoke subset")
     evaluation.set_defaults(scope="all")
     evaluation.add_argument("--data-dir", type=Path, default=DATA_DIR)
     evaluation.add_argument("--review-dir", type=Path, help="an optional directory with independently reviewed cases")
+    evaluation.add_argument("--external-dir", type=Path, help="independent case, passive gate feature, and label CSV tables")
     evaluation.add_argument("--config", type=Path, help="JSON detector settings")
     evaluation.add_argument("--alarm-target", type=float, default=.2, help="maximum observed training group alarm fraction")
     evaluation.add_argument("--bootstrap", type=int, default=2000, help="number of bootstrap draws")

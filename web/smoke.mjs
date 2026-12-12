@@ -71,6 +71,10 @@ try {
   await page.getByRole('button', { name: 'Results', exact: true }).click();
   await page.getByRole('heading', { name: 'Held-out clean alarms' }).waitFor();
   await page.getByRole('heading', { name: 'Scalability', exact: true }).waitFor();
+  if (process.env.SENTINEL_EXPECT_EXTERNAL) {
+    await page.getByRole('heading', { name: 'Independent gate-level detection' }).waitFor();
+    await page.getByRole('columnheader', { name: 'Average precision', exact: true }).waitFor();
+  }
   await page.waitForFunction(() => {
     const figures = Array.from(document.querySelectorAll('figure img'));
     return figures.length === 2 && figures.every((image) => image.complete && image.naturalWidth > 0);
