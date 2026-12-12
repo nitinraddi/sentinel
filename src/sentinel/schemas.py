@@ -36,3 +36,21 @@ class Circuit(Contract):
     outputs: tuple[str, ...] = Field(min_length=1)
     gates: tuple[Gate, ...]
 
+
+class Probability(Contract):
+    """Describe P(1), including samples with a missing signal state."""
+
+    value: float | None = Field(ge=0, le=1)
+    method: Literal["exact", "propagated", "sampled"]
+    n_samples: int | None = Field(default=None, gt=0)
+    zero_hits: bool = False
+    unobserved_value: Literal[0, 1] | None = None
+
+    def display(self) -> str:
+        """Format P(1), using an approximate resolution for an unseen state."""
+        if self.value is not None:
+            return f"{self.value:.8g}"
+        if self.unobserved_value == 0:
+            return f"above about 1 - 1/{self.n_samples}"
+        return f"below about 1/{self.n_samples}"
+

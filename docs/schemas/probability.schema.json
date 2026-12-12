@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "description": "Describe P(1), including samples with a missing signal state.",
+  "properties": {
+    "value": {
+      "anyOf": [
+        {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Value"
+    },
+    "method": {
+      "enum": [
+        "exact",
+        "propagated",
+        "sampled"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "n_samples": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "N Samples"
+    },
+    "zero_hits": {
+      "default": false,
+      "title": "Zero Hits",
+      "type": "boolean"
+    },
+    "unobserved_value": {
+      "anyOf": [
+        {
+          "enum": [
+            0,
+            1
+          ],
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unobserved Value"
+    }
+  },
+  "required": [
+    "value",
+    "method"
+  ],
+  "title": "Probability",
+  "type": "object"
+}

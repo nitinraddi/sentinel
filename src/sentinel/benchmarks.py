@@ -10,6 +10,14 @@ from .runs import run_metadata, write_json
 DATA_DIR = Path("data/iscas85")
 
 
+def circuit_path(name: str, data_dir: Path = DATA_DIR) -> Path:
+    """Resolve a bundled circuit name or an explicit BENCH path."""
+    path = Path(name)
+    if path.suffix.lower() == ".bench":
+        return path
+    return data_dir / f"{name}.bench"
+
+
 def catalog(data_dir: Path = DATA_DIR) -> dict:
     """Load reference counts and equivalence groups for the clean suite."""
     return json.loads((data_dir / "catalog.json").read_text(encoding="utf-8"))

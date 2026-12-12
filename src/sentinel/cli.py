@@ -2,15 +2,57 @@
 
 import argparse
 from pathlib import Path
+from time import perf_counter
 
-from .benchmarks import DATA_DIR, write_audit
-from .runs import write_json
-from .schemas import Circuit
+from .benchmarks import DATA_DIR, circuit_path, write_audit
+from .netlist import NetlistGraph, load_bench
+from .runs import run_metadata, write_json
+from .schemas import Circuit, Probability
+from .sim import exact_probabilities, propagated_probabilities, sampled_probabilities
+from .sim.probability import DEFAULT_SEED, MAX_EXACT_INPUTS
 
 
 def export_schemas(output_dir: Path) -> None:
     """Export JSON contracts from the same models used at runtime."""
     write_json(output_dir / "circuit.schema.json", Circuit.model_json_schema())
+    write_json(output_dir / "probability.schema.json", Probability.model_json_schema())
+
+
+def run_simulation(args: argparse.Namespace) -> None:
+    """Compute signal probabilities and optionally record the exact run."""
+    graph = NetlistGraph(load_bench(circuit_path(args.circuit)))
+    start = perf_counter()
+    if args.exact:
+        probabilities = exact_probabilities(graph, max_inputs=args.max_inputs)
+        method = "exact"
+    elif args.sampled is not None:
+        probabilities = sampled_probabilities(graph, n_samples=args.sampled, seed=args.seed)
+        method = "sampled"
+    else:
+        probabilities = propagated_probabilities(graph)
+        method = "propagated"
+    elapsed = perf_counter() - start
+
+    if not args.summary:
+        print("Net\tP(1)\tMethod")
+        for net in graph.drivers:
+            probability = probabilities.get(net)
+            if probability is None:
+                print(f"{net}\tNot run (cone has more than {args.max_inputs} inputs)\t-")
+            else:
+                print(f"{net}\t{probability.display()}\t{probability.method}")
+    if method == "sampled" and not args.summary:
+        print("An unobserved state is reported at the sample resolution (about 1/N).")
+    print(f"{graph.circuit.name}: {len(probabilities)} signals using {method} in {elapsed:.3f} s")
+    if args.output is not None:
+        config = {"circuit": graph.circuit.name, "method": method, "max_inputs": args.max_inputs, "n_samples": args.sampled}
+        report = run_metadata(seed=args.seed if method == "sampled" else None, config=config)
+        report["elapsed_seconds"] = elapsed
+        report["signals_computed"] = len(probabilities)
+        if not args.summary:
+            report["probabilities"] = {net: probability.model_dump() for net, probability in probabilities.items()}
+            report["uncomputed_nets"] = [net for net in graph.order if net not in probabilities]
+        write_json(args.output, report)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,6 +64,15 @@ def main(argv: list[str] | None = None) -> int:
     audit.add_argument("--output", type=Path, default=Path("results/benchmarks.json"))
     schemas = commands.add_parser("schemas", help="export versioned JSON schemas")
     schemas.add_argument("--output-dir", type=Path, default=Path("docs/schemas"))
+    simulation = commands.add_parser("sim", help="calculate signal probabilities")
+    simulation.add_argument("circuit", help="bundled circuit name or path to a BENCH file")
+    methods = simulation.add_mutually_exclusive_group()
+    methods.add_argument("--exact", action="store_true", help="exhaustively enumerate small fan-in cones")
+    methods.add_argument("--sampled", type=int, metavar="VECTORS", help="estimate from sampled input vectors")
+    simulation.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    simulation.add_argument("--max-inputs", type=int, default=MAX_EXACT_INPUTS)
+    simulation.add_argument("--summary", action="store_true", help="omit per-net values in the terminal and JSON")
+    simulation.add_argument("--output", type=Path, help="write machine-readable probabilities and timing")
     args = parser.parse_args(argv)
 
     try:
@@ -30,6 +81,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Validated {len(report['circuits'])} circuits; c17 round trip passed. Wrote {args.output}.")
         if args.command == "schemas":
             export_schemas(args.output_dir)
+        if args.command == "sim":
+            run_simulation(args)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"sentinel: {exc}\n")
     return 0
